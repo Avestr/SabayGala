@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "117067964006",
+    "project_id": "sabaygala",
+    "storage_bucket": "sabaygala.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:117067964006:android:d94154e176df57d6d2d7a7",
+        "android_client_info": {
+          "package_name": "com.example.sabaygala"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCPiRea_G9GRG_Ds4FU59ViDokA3SqoajY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

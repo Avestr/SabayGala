@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F5F5">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="30dp">
+
+        <!-- Logo/Title -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Create Account"
+            android:textSize="32sp"
+            android:textStyle="bold"
+            android:textColor="#2D5016"
+            android:layout_marginBottom="30dp" />
+
+        <!-- Full Name Input -->
+        <EditText
+            android:id="@+id/signup_fullname"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:hint="Full Name"
+            android:padding="10dp"
+            android:background="#FFFFFF"
+            android:layout_marginBottom="15dp" />
+
+        <!-- Email Input -->
+        <EditText
+            android:id="@+id/signup_email"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:hint="Email"
+            android:padding="10dp"
+            android:background="#FFFFFF"
+            android:inputType="textEmailAddress"
+            android:layout_marginBottom="15dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="15dp">
+
+            <EditText
+                android:id="@+id/signup_age"
+                android:layout_width="0dp"
+                android:layout_height="50dp"
+                android:layout_weight="1"
+                android:hint="Age"
+                android:padding="10dp"
+                android:background="#FFFFFF"
+                android:inputType="number"
+                android:layout_marginEnd="10dp" />
+
+            <Spinner
+                android:id="@+id/signup_gender"
+                android:layout_width="0dp"
+                android:layout_height="50dp"
+                android:layout_weight="1"
+                android:background="#FFFFFF" />
+        </LinearLayout>
+
+        <EditText
+            android:id="@+id/signup_location"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:hint="Location (From)"
+            android:padding="10dp"
+            android:background="#FFFFFF"
+            android:layout_marginBottom="15dp" />
+
+        <!-- Destination Spinner -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Preferred Destination"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#2D5016"
+            android:layout_marginBottom="5dp" />
+
+        <Spinner
+            android:id="@+id/signup_destination"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:background="#FFFFFF"
+            android:padding="10dp"
+            android:layout_marginBottom="15dp" />
+
+        <!-- Skill Level Spinner -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Skill Level"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#2D5016"
+            android:layout_marginBottom="5dp" />
+
+        <Spinner
+            android:id="@+id/signup_skill_level"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:background="#FFFFFF"
+            android:padding="10dp"
+            android:layout_marginBottom="20dp" />
+
+        <!-- Password Input -->
+        <EditText
+            android:id="@+id/signup_password"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:hint="Password"
+            android:padding="10dp"
+            android:background="#FFFFFF"
+            android:inputType="textPassword"
+            android:layout_marginBottom="15dp" />
+
+        <!-- Confirm Password Input -->
+        <EditText
+            android:id="@+id/signup_confirm_password"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:hint="Confirm Password"
+            android:padding="10dp"
+            android:background="#FFFFFF"
+            android:inputType="textPassword"
+            android:layout_marginBottom="20dp" />
+
+        <!-- Sign Up Button -->
+        <Button
+            android:id="@+id/signup_btn"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:text="Sign Up"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:background="#7CB342"
+            android:layout_marginBottom="15dp" />
+
+        <!-- Login Link -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Already have an account? "
+                android:textSize="14sp"
+                android:textColor="#333333" />
+
+            <TextView
+                android:id="@+id/login_link"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Login"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="#2D5016" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

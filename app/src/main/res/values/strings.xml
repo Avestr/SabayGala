@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">SabayGala</string>
+    <string name="hiker_dashboard">Hiker Dashboard</string>
+    <string name="logout">Logout</string>
+    <string name="map_placeholder">Map View / Navigation</string>
+    <string name="emergency_alert">Emergency Alert</string>
+    <string name="start_active_hike">Start Active Hike</string>
+    <string name="verify_checkpoint">Verify Checkpoint</string>
+    <string name="match_partner_knn">Match Partner (KNN)</string>
+    <string name="responder_dashboard">Responder Dashboard</string>
+    <string name="active_hikers_map">Active Hikers Map View</string>
+    <string name="alert_notifications">Alert Notifications</string>
+
+    <string name="all_hikes">All Hikes</string>
+    <string name="upcoming">Upcoming</string>
+    <string name="create_hike_invitation">Create Hike Invitation</string>
+    <string name="trail_name">Trail Name</string>
+    <string name="trail_location">Trail Location</string>
+    <string name="date">Date</string>
+    <string name="time">Time</string>
+    <string name="difficulty">Difficulty</string>
+    <string name="description">Description</string>
+    <string name="post_invitation">Post Invitation</string>
+
+    <string name="joined">JOINED</string>
+    <string name="join_hike">JOIN HIKE</string>
+    <string name="first_to_join">Be the first to join!</string>
+    <string name="participants_going">+%1$d going</string>
+</resources>
