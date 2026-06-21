@@ -1,12 +1,12 @@
-package com.example.sabaygala
+package com.sabaygala.app
 
 import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.example.sabaygala.adapters.ChatAdapter
-import com.example.sabaygala.databinding.ActivityChatBinding
-import com.example.sabaygala.models.ChatMessage
+import com.sabaygala.app.adapters.ChatAdapter
+import com.sabaygala.app.databinding.ActivityChatBinding
+import com.sabaygala.app.models.ChatMessage
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.*
 
@@ -33,7 +33,13 @@ class ChatActivity : AppCompatActivity() {
             return
         }
 
-        binding.chatUserName.text = otherUserName
+        // Clean up the name if it contains "SabayGala"
+        val displayName = if (otherUserName.startsWith("SabayGala ")) {
+            otherUserName.replaceFirst("SabayGala ", "")
+        } else {
+            otherUserName
+        }
+        binding.chatUserName.text = displayName
         
         // Consistent ChatRoom ID generation
         chatRoomId = if (currentUserId < otherUserId) "${currentUserId}_${otherUserId}" else "${otherUserId}_${currentUserId}"

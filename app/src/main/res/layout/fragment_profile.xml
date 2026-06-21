@@ -39,24 +39,25 @@
                     android:orientation="vertical"
                     android:padding="16dp">
 
-                    <LinearLayout
+                    <RelativeLayout
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical">
+                        android:layout_height="wrap_content">
 
-                        <ImageView
+                        <com.google.android.material.imageview.ShapeableImageView
                             android:id="@+id/profile_image_large"
                             android:layout_width="70dp"
                             android:layout_height="70dp"
                             android:src="@drawable/ic_avatar_placeholder"
-                            android:background="@drawable/circle_border_green"
-                            android:scaleType="centerCrop" />
+                            android:padding="2dp"
+                            android:scaleType="centerCrop"
+                            app:shapeAppearanceOverlay="@style/ShapeAppearance.MaterialComponents.SmallComponent"
+                            app:strokeColor="@color/forest_green"
+                            app:strokeWidth="2dp" />
 
                         <LinearLayout
-                            android:layout_width="0dp"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_weight="1"
+                            android:layout_toEndOf="@+id/profile_image_large"
                             android:layout_marginStart="16dp"
                             android:orientation="vertical">
 
@@ -78,7 +79,22 @@
                                 android:textSize="13sp"
                                 android:textColor="@color/gray" />
                         </LinearLayout>
-                    </LinearLayout>
+
+                        <!-- Edit Button (Visible only on own profile) -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn_edit_profile_main"
+                            style="@style/Widget.MaterialComponents.Button.TextButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentEnd="true"
+                            android:text="Edit"
+                            android:textColor="@color/forest_green"
+                            android:textSize="12sp"
+                            android:visibility="gone"
+                            app:icon="@android:drawable/ic_menu_edit"
+                            app:iconSize="14dp"
+                            app:iconTint="@color/forest_green" />
+                    </RelativeLayout>
 
                     <!-- User Info Row (Age, Gender, Location) -->
                     <LinearLayout
@@ -180,6 +196,40 @@
                         </LinearLayout>
                     </LinearLayout>
                 </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- ACHIEVEMENTS SECTION -->
+            <TextView
+                android:id="@+id/tv_achievements_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="8dp"
+                android:text="Achievement Badges"
+                android:textStyle="bold"
+                android:textColor="@color/forest_green"
+                android:visibility="gone" />
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/achievements_card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="1dp"
+                android:visibility="gone">
+
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="12dp"
+                    android:scrollbars="none">
+
+                    <LinearLayout
+                        android:id="@+id/achievements_container"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal" />
+                </HorizontalScrollView>
             </androidx.cardview.widget.CardView>
 
             <!-- Post Composer (Visible only on YOUR profile) -->

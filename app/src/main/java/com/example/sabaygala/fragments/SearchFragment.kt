@@ -1,37 +1,36 @@
-package com.example.sabaygala.fragments
+package com.sabaygala.app.fragments
 
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
-import androidx.fragment.app.Fragment
+import androidx.core.os.bundleOf
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.example.sabaygala.R
-import com.example.sabaygala.adapters.UserAdapter
-import com.example.sabaygala.adapters.UserSearchModel
-import com.example.sabaygala.databinding.FragmentSearchBinding
+import com.sabaygala.app.R
+import com.sabaygala.app.adapters.UserAdapter
+import com.sabaygala.app.adapters.UserSearchModel
+import com.sabaygala.app.databinding.FragmentSearchBinding
+import com.sabaygala.app.ui.BaseFragment
 import com.google.firebase.database.*
 
-class SearchFragment : Fragment() {
+/**
+ * Fragment that allows users to search for other hikers.
+ * Requirement: Smart Search & Zero-State UI (Phase 5)
+ */
+class SearchFragment : BaseFragment<FragmentSearchBinding>(FragmentSearchBinding::inflate) {
 
-    private var _binding: FragmentSearchBinding? = null
-    private val binding get() = _binding!!
     private lateinit var userAdapter: UserAdapter
     private val userList = mutableListOf<UserSearchModel>()
-    private val database = FirebaseDatabase.getInstance("https://sabaygala-default-rtdb.asia-southeast1.firebasedatabase.app/").reference
-
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View {
-        _binding = FragmentSearchBinding.inflate(inflater, container, false)
-        return binding.root
-    }
+    // Unified URL format (no trailing slash)
+    private val database = FirebaseDatabase.getInstance("https://sabaygala-default-rtdb.asia-southeast1.firebasedatabase.app").reference
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        binding.searchToolbar.setNavigationOnClickListener {
+            findNavController().popBackStack()
+        }
 
         setupRecyclerView()
 
@@ -46,28 +45,33 @@ class SearchFragment : Fragment() {
 
     private fun setupRecyclerView() {
         userAdapter = UserAdapter(userList) { user ->
-            val fragment = UserTimelineFragment.newInstance(user.userId, user.fullname)
-            parentFragmentManager.beginTransaction()
-                .replace(R.id.fragment_container, fragment)
-                .addToBackStack(null)
-                .commit()
+            val bundle = bundleOf("userId" to user.userId, "userName" to user.fullname)
+            findNavController().navigate(R.id.nav_profile, bundle)
         }
         binding.rvSearchResults.layoutManager = LinearLayoutManager(requireContext())
         binding.rvSearchResults.adapter = userAdapter
     }
 
+    /**
+     * Performs a prefix search on the 'fullname' field in Firebase.
+     * Toggles visibility of the empty state based on results.
+     */
     private fun searchUsers(query: String) {
         if (query.isEmpty()) {
             userList.clear()
             userAdapter.updateUsers(userList)
+            binding.searchEmptyState.visibility = View.GONE
             return
         }
 
-        database.child("users").orderByChild("fullname")
+        // FIXED: Changed "users" to "hikers"
+        database.child("hikers").orderByChild("fullname")
             .startAt(query)
             .endAt(query + "\uf8ff")
             .addListenerForSingleValueEvent(object : ValueEventListener {
                 override fun onDataChange(snapshot: DataSnapshot) {
+                    if (!isAdded) return
+                    
                     userList.clear()
                     for (userSnapshot in snapshot.children) {
                         val name = userSnapshot.child("fullname").getValue(String::class.java) ?: ""
@@ -77,15 +81,21 @@ class SearchFragment : Fragment() {
                         
                         userList.add(UserSearchModel(userId, name, avatar, dest))
                     }
+                    
                     userAdapter.updateUsers(userList)
+                    
+                    if (userList.isEmpty()) {
+                        binding.searchEmptyState.visibility = View.VISIBLE
+                        binding.rvSearchResults.visibility = View.GONE
+                    } else {
+                        binding.searchEmptyState.visibility = View.GONE
+                        binding.rvSearchResults.visibility = View.VISIBLE
+                    }
                 }
 
-                override fun onCancelled(error: DatabaseError) {}
+                override fun onCancelled(error: DatabaseError) {
+                    binding.searchEmptyState.visibility = View.VISIBLE
+                }
             })
-    }
-
-    override fun onDestroyView() {
-        super.onDestroyView()
-        _binding = null
     }
 }

@@ -12,7 +12,8 @@
         android:layout_height="?attr/actionBarSize"
         android:background="@color/forest_green"
         android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
-        app:title="Account Settings" />
+        app:title="Account Settings"
+        app:navigationIcon="@drawable/ic_arrow_back" />
 
     <LinearLayout
         android:layout_width="match_parent"

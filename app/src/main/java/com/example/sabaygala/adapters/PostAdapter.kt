@@ -1,6 +1,7 @@
-package com.example.sabaygala.adapters
+package com.sabaygala.app.adapters
 
 import android.graphics.PorterDuff
+import android.text.format.DateUtils
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -8,25 +9,34 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.content.ContextCompat
+import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
-import com.example.sabaygala.R
-import com.example.sabaygala.models.HikePost
+import com.sabaygala.app.R
+import com.sabaygala.app.models.HikePost
 import com.google.firebase.auth.FirebaseAuth
 
 class PostAdapter(
-    private var posts: List<HikePost>,
+    initialPosts: List<HikePost>,
     private val onLikeClick: (HikePost) -> Unit,
     private val onCommentClick: (HikePost) -> Unit,
-    private val onShareClick: (HikePost) -> Unit,
+    private val onPostClick: (HikePost) -> Unit,
     private val onAvatarClick: (HikePost) -> Unit
 ) : RecyclerView.Adapter<PostAdapter.ViewHolder>() {
 
+    private var posts: List<HikePost> = initialPosts.toList()
     private val currentUserId = FirebaseAuth.getInstance().currentUser?.uid ?: ""
 
     fun updatePosts(newPosts: List<HikePost>) {
-        posts = newPosts
-        notifyDataSetChanged()
+        val oldList = posts
+        // Create a copy of the new list to ensure DiffUtil works correctly
+        val newList = newPosts.toList()
+        
+        val diffCallback = PostDiffCallback(oldList, newList)
+        val diffResult = DiffUtil.calculateDiff(diffCallback)
+        
+        posts = newList
+        diffResult.dispatchUpdatesTo(this)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -60,8 +70,19 @@ class PostAdapter(
 
         fun bind(post: HikePost) {
             tvUserName.text = post.userName
-            tvDateTime.text = if (post.hikeDate.isNotEmpty()) "${post.hikeDate} · ${post.hikeTime}" else "Just now"
+            
+            // Format Timestamp or Hike Schedule
+            if (post.hikeDate.isNotEmpty()) {
+                tvDateTime.text = "${post.hikeDate} · ${post.hikeTime}"
+            } else {
+                tvDateTime.text = getRelativeTime(post.getTimestampLong())
+            }
+
             tvContent.text = post.getDisplayContent()
+
+            // Click image to maximize
+            heroImageContainer.setOnClickListener { onPostClick(post) }
+            tvContent.setOnClickListener { onPostClick(post) }
 
             // Profile Click Handlers
             ivUserAvatar.setOnClickListener { onAvatarClick(post) }
@@ -122,7 +143,29 @@ class PostAdapter(
 
             llLike.setOnClickListener { onLikeClick(post) }
             llComment.setOnClickListener { onCommentClick(post) }
-            llShare.setOnClickListener { onShareClick(post) }
+            llShare.setOnClickListener { /* share logic */ }
+        }
+
+        private fun getRelativeTime(timestamp: Long): String {
+            if (timestamp == 0L) return "Just now"
+            val now = System.currentTimeMillis()
+            return DateUtils.getRelativeTimeSpanString(timestamp, now, DateUtils.MINUTE_IN_MILLIS).toString()
+        }
+    }
+
+    class PostDiffCallback(
+        private val oldList: List<HikePost>,
+        private val newList: List<HikePost>
+    ) : DiffUtil.Callback() {
+        override fun getOldListSize(): Int = oldList.size
+        override fun getNewListSize(): Int = newList.size
+
+        override fun areItemsTheSame(oldItemPosition: Int, newItemPosition: Int): Boolean {
+            return oldList[oldItemPosition].postId == newList[newItemPosition].postId
+        }
+
+        override fun areContentsTheSame(oldItemPosition: Int, newItemPosition: Int): Boolean {
+            return oldList[oldItemPosition] == newList[newItemPosition]
         }
     }
 }

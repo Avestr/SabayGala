@@ -9,7 +9,7 @@
             <InsightsFilterSettings>
               <option name="connection">
                 <ConnectionSetting>
-                  <option name="appId" value="com.example.sabaygala" />
+                  <option name="appId" value="com.sabaygala.app" />
                   <option name="mobileSdkAppId" value="1:117067964006:android:d94154e176df57d6d2d7a7" />
                   <option name="projectId" value="sabaygala" />
                   <option name="projectNumber" value="117067964006" />

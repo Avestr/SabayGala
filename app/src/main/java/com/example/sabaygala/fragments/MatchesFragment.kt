@@ -1,35 +1,28 @@
-package com.example.sabaygala.fragments
+package com.sabaygala.app.fragments
 
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
-import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.example.sabaygala.adapters.MatchesAdapter
-import com.example.sabaygala.databinding.FragmentMatchesBinding
-import com.example.sabaygala.models.UserMatch
+import com.sabaygala.app.adapters.MatchesAdapter
+import com.sabaygala.app.databinding.FragmentMatchesBinding
+import com.sabaygala.app.models.UserMatch
+import com.sabaygala.app.ui.BaseFragment
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.*
 
-class MatchesFragment : Fragment() {
+class MatchesFragment : BaseFragment<FragmentMatchesBinding>(FragmentMatchesBinding::inflate) {
 
-    private var _binding: FragmentMatchesBinding? = null
-    private val binding get() = _binding!!
     private val matchesList = mutableListOf<UserMatch>()
     private lateinit var adapter: MatchesAdapter
-    private val DB_URL = "https://sabaygala-default-rtdb.asia-southeast1.firebasedatabase.app/"
-
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View {
-        _binding = FragmentMatchesBinding.inflate(inflater, container, false)
-        return binding.root
-    }
+    private val DB_URL = "https://sabaygala-default-rtdb.asia-southeast1.firebasedatabase.app"
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        binding.matchesToolbar.setNavigationOnClickListener {
+            findNavController().navigateUp()
+        }
 
         adapter = MatchesAdapter(matchesList)
         binding.matchesRecyclerView.layoutManager = LinearLayoutManager(requireContext())
@@ -42,9 +35,9 @@ class MatchesFragment : Fragment() {
         val currentUserId = FirebaseAuth.getInstance().currentUser?.uid ?: return
         val database = FirebaseDatabase.getInstance(DB_URL).reference
         
-        // A "Match" is when both users have liked each other
         database.child("likes").child(currentUserId).addValueEventListener(object : ValueEventListener {
             override fun onDataChange(snapshot: DataSnapshot) {
+                if (!isAdded) return
                 matchesList.clear()
                 val totalLikes = snapshot.childrenCount.toInt()
                 if (totalLikes == 0) {
@@ -55,12 +48,13 @@ class MatchesFragment : Fragment() {
                 for (likeSnap in snapshot.children) {
                     val targetUserId = likeSnap.key ?: continue
                     
-                    // Check if they liked me back
                     database.child("likes").child(targetUserId).child(currentUserId).get().addOnSuccessListener { backLikeSnap ->
+                        if (!isAdded) return@addOnSuccessListener
                         if (backLikeSnap.exists()) {
-                            // It's a match! Fetch their name
-                            database.child("users").child(targetUserId).child("fullname").get().addOnSuccessListener { nameSnap ->
-                                val name = nameSnap.getValue(String::class.java) ?: "User"
+                            // FIXED: Changed "users" to "hikers"
+                            database.child("hikers").child(targetUserId).child("fullname").get().addOnSuccessListener { nameSnap ->
+                                if (!isAdded) return@addOnSuccessListener
+                                val name = nameSnap.getValue(String::class.java) ?: "Hiker"
                                 matchesList.add(UserMatch(targetUserId, name, "Tap to chat", 0L))
                                 adapter.notifyDataSetChanged()
                             }
@@ -70,10 +64,5 @@ class MatchesFragment : Fragment() {
             }
             override fun onCancelled(error: DatabaseError) {}
         })
-    }
-
-    override fun onDestroyView() {
-        super.onDestroyView()
-        _binding = null
     }
 }

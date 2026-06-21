@@ -1,4 +1,4 @@
-package com.example.sabaygala.data
+package com.sabaygala.app.data
 
 import androidx.room.Embedded
 import androidx.room.Entity
@@ -8,26 +8,36 @@ import com.google.android.gms.maps.model.LatLng
 
 @Entity(tableName = "trails")
 data class TrailEntity(
-    @PrimaryKey val id: String,
-    val name: String,
-    val location: String,
-    val elevation: Int,
-    val distanceKm: Double,
-    val estimatedTime: String,
-    val difficulty: String,
+    @PrimaryKey var id: String = "",
+    val name: String = "",
+    val location: String = "",
+    val elevation: Int = 0,
+    val distanceKm: Double = 0.0,
+    val estimatedTime: String = "",
+    val difficulty: String = "",
+    val difficultyScale: Int = 1, // REQUIREMENT: 1/9 to 9/9 scale
+    val description: String = "",
     val imageUrl: String? = null,
-    val isSynced: Boolean = false
+    @JvmField
+    val isSynced: Boolean = false,
+    @JvmField
+    val isValidated: Boolean = false,
+    val creatorId: String? = null,
+    @JvmField
+    val isDownloaded: Boolean = false,
+    val color: String = "#4CAF50" // Hex color for the trail
 )
 
 @Entity(tableName = "trail_nodes")
 data class TrailNodeEntity(
-    @PrimaryKey val id: String,
-    val trailId: String,
-    val name: String,
-    val latitude: Double,
-    val longitude: Double,
-    val isCheckpoint: Boolean,
-    val description: String
+    @PrimaryKey val id: String = "",
+    val trailId: String = "",
+    val name: String = "",
+    val latitude: Double = 0.0,
+    val longitude: Double = 0.0,
+    val elevation: Int = 0, 
+    val isCheckpoint: Boolean = false,
+    val description: String = ""
 ) {
     fun toLatLng() = LatLng(latitude, longitude)
 }
@@ -35,11 +45,39 @@ data class TrailNodeEntity(
 @Entity(tableName = "trail_edges")
 data class TrailEdgeEntity(
     @PrimaryKey(autoGenerate = true) val edgeId: Long = 0,
-    val trailId: String,
-    val startNodeId: String,
-    val endNodeId: String,
-    val distanceMeters: Double,
-    val difficultyMultiplier: Double
+    val trailId: String = "",
+    val startNodeId: String = "",
+    val endNodeId: String = "",
+    val distanceMeters: Double = 0.0,
+    val difficultyMultiplier: Double = 1.0,
+    val hazardMultiplier: Double = 1.0,
+    val lastHazardUpdate: Long = 0L
+)
+
+@Entity(tableName = "cached_posts")
+data class PostEntity(
+    @PrimaryKey val postId: String,
+    val userId: String,
+    val userName: String,
+    val userAvatar: String?,
+    val trailName: String,
+    val trailLocation: String,
+    val content: String,
+    val imageUrl: String?,
+    val timestamp: Long,
+    val likesCount: Int,
+    val participantsCount: Int,
+    val visibility: String = "public"
+)
+
+@Entity(tableName = "buddy_locations")
+data class BuddyEntity(
+    @PrimaryKey val userId: String,
+    val fullName: String,
+    val lastLat: Double,
+    val lastLon: Double,
+    val lastElevation: Int,
+    val timestamp: Long
 )
 
 data class TrailWithNodesAndEdges(

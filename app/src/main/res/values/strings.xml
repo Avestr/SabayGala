@@ -26,4 +26,7 @@
     <string name="join_hike">JOIN HIKE</string>
     <string name="first_to_join">Be the first to join!</string>
     <string name="participants_going">+%1$d going</string>
+    <string name="google_maps_key">AIzaSyCDjWfmvTE3eZerzfiLn8PIiT_oPFOHfOY</string>
+
+    <string name="default_notification_channel_id" translatable="false">default_channel</string>
 </resources>

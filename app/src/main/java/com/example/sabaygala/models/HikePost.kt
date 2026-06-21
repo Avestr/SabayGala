@@ -1,8 +1,9 @@
-package com.example.sabaygala.models
+package com.sabaygala.app.models
 
 import com.google.firebase.database.Exclude
-import com.google.firebase.database.ServerValue
+import com.google.firebase.database.IgnoreExtraProperties
 
+@IgnoreExtraProperties
 data class HikePost(
     val postId: String = "",
     val userId: String = "",
@@ -11,17 +12,20 @@ data class HikePost(
     val trailName: String = "",
     val trailLocation: String = "",
     val trailImageUrl: String? = null,
-    val imageUrl: String? = null, // Support both names if needed during transition
+    val imageUrl: String? = null, 
     val hikeDate: String = "",
     val hikeTime: String = "",
     val difficulty: String = "Beginner",
     val description: String = "",
-    val content: String = "", // User's requested field name
+    val content: String = "", 
+    val visibility: String = "public",
     val participants: Map<String, Boolean> = emptyMap(),
     val likes: Map<String, Boolean> = emptyMap(),
     val comments: Map<String, Any>? = emptyMap(),
-    val timestamp: Any = System.currentTimeMillis()
+    val timestamp: Any? = null
 ) {
+    // Firebase needs this no-arg constructor which is provided by default values above
+    
     @Exclude
     fun getParticipantCount(): Int = participants.size
     
@@ -32,10 +36,10 @@ data class HikePost(
     fun getCommentCount(): Int = comments?.size ?: 0
     
     @Exclude
-    fun isUserJoined(userId: String): Boolean = participants.containsKey(userId)
+    fun isUserJoined(uid: String): Boolean = participants.containsKey(uid)
     
     @Exclude
-    fun isUserLiked(userId: String): Boolean = likes.containsKey(userId)
+    fun isUserLiked(uid: String): Boolean = likes.containsKey(uid)
 
     @Exclude
     fun getDisplayContent(): String = if (content.isNotEmpty()) content else description
@@ -45,6 +49,12 @@ data class HikePost(
     
     @Exclude
     fun getTimestampLong(): Long {
-        return if (timestamp is Long) timestamp else 0L
+        return when (val t = timestamp) {
+            is Long -> t
+            is Double -> t.toLong()
+            is Number -> t.toLong()
+            is Map<*, *> -> (t["timestamp"] as? Long) ?: 0L
+            else -> 0L
+        }
     }
 }

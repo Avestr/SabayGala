@@ -1,39 +1,30 @@
-package com.example.sabaygala.fragments
+package com.sabaygala.app.fragments
 
 import android.content.Intent
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
-import androidx.fragment.app.Fragment
-import com.example.sabaygala.LoginActivity
-import com.example.sabaygala.R
-import com.example.sabaygala.databinding.FragmentSettingsBinding
+import androidx.navigation.fragment.findNavController
+import com.sabaygala.app.LoginActivity
+import com.sabaygala.app.R
+import com.sabaygala.app.databinding.FragmentSettingsBinding
+import com.sabaygala.app.ui.BaseFragment
 import com.google.firebase.auth.FirebaseAuth
 
-class SettingsFragment : Fragment() {
+class SettingsFragment : BaseFragment<FragmentSettingsBinding>(FragmentSettingsBinding::inflate) {
 
-    private var _binding: FragmentSettingsBinding? = null
-    private val binding get() = _binding!!
     private lateinit var auth: FirebaseAuth
-
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View {
-        _binding = FragmentSettingsBinding.inflate(inflater, container, false)
-        return binding.root
-    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         auth = FirebaseAuth.getInstance()
 
+        // Setup Toolbar Navigation
+        binding.settingsToolbar.setNavigationOnClickListener {
+            findNavController().popBackStack()
+        }
+
         binding.btnEditProfileSettings.setOnClickListener {
-            parentFragmentManager.beginTransaction()
-                .replace(R.id.fragment_container, EditProfileFragment())
-                .addToBackStack(null)
-                .commit()
+            findNavController().navigate(R.id.nav_edit_profile)
         }
 
         binding.btnLogoutSettings.setOnClickListener {
@@ -42,10 +33,5 @@ class SettingsFragment : Fragment() {
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             startActivity(intent)
         }
-    }
-
-    override fun onDestroyView() {
-        super.onDestroyView()
-        _binding = null
     }
 }

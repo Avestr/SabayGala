@@ -29,14 +29,49 @@
             android:src="@drawable/ic_trail_placeholder" />
     </com.google.android.material.card.MaterialCardView>
 
-    <TextView
-        android:id="@+id/detail_trail_name"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Mount Tarak Ridge"
-        android:textColor="@color/forest_green"
-        android:textSize="24sp"
-        android:textStyle="bold" />
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:layout_toStartOf="@+id/btn_download_offline"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/detail_trail_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Mount Tarak Ridge"
+                android:textColor="@color/forest_green"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+
+            <ImageView
+                android:id="@+id/iv_validation_badge"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginStart="8dp"
+                android:src="@drawable/ic_verified"
+                android:visibility="gone"
+                app:tint="@color/forest_green" />
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/btn_download_offline"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_download"
+            android:contentDescription="Download for offline"
+            app:tint="@color/forest_green" />
+
+    </RelativeLayout>
 
     <TextView
         android:id="@+id/detail_trail_location"
@@ -58,7 +93,7 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:orientation="vertical">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Elevation" android:textSize="12sp" android:textColor="@color/gray"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Elevation Gain" android:textSize="12sp" android:textColor="@color/gray"/>
             <TextView android:id="@+id/detail_trail_elevation" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1,135m" android:textStyle="bold" android:textSize="18sp"/>
         </LinearLayout>
 
@@ -92,6 +127,22 @@
         android:text="Major Climb"
         android:textColor="@android:color/white"
         android:textStyle="bold" />
+
+    <!-- REQUIREMENT: Graphical Elevation Profile -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="Elevation Profile"
+        android:textStyle="bold"
+        android:textSize="16sp" />
+
+    <com.sabaygala.app.ui.ElevationProfileView
+        android:id="@+id/elevation_profile_view"
+        android:layout_width="match_parent"
+        android:layout_height="120dp"
+        android:layout_marginTop="8dp"
+        android:background="#F9F9F9" />
 
     <TextView
         android:layout_width="wrap_content"

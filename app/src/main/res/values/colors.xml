@@ -20,6 +20,7 @@
     <color name="leaf_green">#4CAF50</color>         <!-- Positive actions, beginner difficulty -->
     <color name="moss_green">#81C784</color>         <!-- Secondary accents, chips selected -->
     <color name="pale_green">#E8F5E9</color>         <!-- Backgrounds, dividers -->
+    <color name="hiker_green">#2D5016</color>
 
     <!-- Neutral & Feedback -->
     <color name="soft_off_white">#F5F7FA</color>

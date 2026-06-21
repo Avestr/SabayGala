@@ -7,11 +7,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.sabaygala"
+    namespace = "com.sabaygala.app"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.example.sabaygala"
+        applicationId = "com.sabaygala.app"
         minSdk = 24
         targetSdk = 36
         versionCode = 1
@@ -67,6 +67,7 @@ dependencies {
     implementation(libs.firebase.database)
     implementation(libs.firebase.firestore)
     implementation(libs.firebase.storage)
+    implementation(libs.firebase.messaging)
 
     // Play Services
     implementation(libs.play.services.maps)

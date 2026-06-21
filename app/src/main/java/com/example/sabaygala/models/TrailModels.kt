@@ -1,4 +1,4 @@
-package com.example.sabaygala.models
+package com.sabaygala.app.models
 
 import com.google.android.gms.maps.model.LatLng
 
@@ -25,7 +25,8 @@ data class TrailEdge(
     val startNodeId: String = "",
     val endNodeId: String = "",
     val distanceMeters: Double = 0.0,
-    val difficultyMultiplier: Double = 1.0 // 1.0 is normal, higher is harder/slower
+    val difficultyMultiplier: Double = 1.0, // 1.0 is normal, higher is harder/slower
+    val hazardMultiplier: Double = 1.0     // Added for dynamic safety (closures, hazards, etc.)
 )
 
 /**

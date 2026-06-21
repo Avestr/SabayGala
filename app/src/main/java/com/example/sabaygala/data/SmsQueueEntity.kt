@@ -1,4 +1,4 @@
-package com.example.sabaygala.data
+package com.sabaygala.app.data
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
@@ -10,5 +10,6 @@ data class SmsQueueEntity(
     val message: String,
     val timestamp: Long = System.currentTimeMillis(),
     val isSent: Boolean = false,
-    val retryCount: Int = 0
+    val retryCount: Int = 0,
+    val isHighPriority: Boolean = false
 )

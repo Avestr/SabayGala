@@ -7,25 +7,25 @@
 
     <fragment
         android:id="@+id/navigation_home"
-        android:name="com.example.sabaygala.HomeFragment"
+        android:name="com.sabaygala.app.fragments.HomeFragment"
         android:label="Home"
         tools:layout="@layout/fragment_home" />
 
     <fragment
         android:id="@+id/navigation_matching"
-        android:name="com.example.sabaygala.MatchingFragment"
+        android:name="com.sabaygala.app.fragments.MatchingFragment"
         android:label="Matching"
         tools:layout="@layout/fragment_matching" />
 
     <fragment
         android:id="@+id/navigation_map"
-        android:name="com.example.sabaygala.MapFragment"
+        android:name="com.sabaygala.app.fragments.MapFragment"
         android:label="Map"
         tools:layout="@layout/fragment_map" />
 
     <fragment
         android:id="@+id/navigation_safety"
-        android:name="com.example.sabaygala.SafetyDashboardFragment"
+        android:name="com.sabaygala.app.fragments.SafetyDashboardFragment"
         android:label="Safety"
-        tools:layout="@layout/fragment_safety" />
+        tools:layout="@layout/fragment_safety_dashboard" />
 </navigation>

@@ -12,13 +12,13 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
-    <!-- Top Search Bar Container -->
+    <!-- Top Search Bar Container (Higher Position) -->
     <androidx.cardview.widget.CardView
         android:id="@+id/search_card"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
-        android:layout_marginTop="60dp"
+        android:layout_marginTop="20dp"
         android:layout_marginEnd="16dp"
         app:cardCornerRadius="24dp"
         app:cardElevation="8dp">
@@ -51,22 +51,50 @@
         </LinearLayout>
     </androidx.cardview.widget.CardView>
 
-    <!-- Container for sliding panels -->
+    <!-- Side Buttons (Only Gear Store & Custom Location) -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end|center_vertical"
+        android:layout_marginEnd="16dp"
+        android:orientation="vertical">
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/btn_find_gear"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_gear_store"
+            app:fabSize="mini"
+            app:backgroundTint="@android:color/white"
+            app:tint="@color/forest_green"
+            android:contentDescription="Find Gear Stores" />
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/btn_my_location"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:src="@drawable/ic_location_white"
+            app:fabSize="mini"
+            app:backgroundTint="@android:color/white"
+            app:tint="@color/gray"
+            android:contentDescription="My Location" />
+    </LinearLayout>
+
+    <!-- Bottom Panel container -->
     <FrameLayout
         android:id="@+id/panel_container"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom">
 
-        <!-- Bottom Panel (Select/Start Trail) -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/bottom_panel"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_margin="16dp"
             app:cardCornerRadius="24dp"
-            app:cardElevation="16dp"
-            app:cardBackgroundColor="@android:color/white">
+            app:cardElevation="16dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -74,114 +102,160 @@
                 android:orientation="vertical"
                 android:padding="20dp">
 
-                <!-- Row 1: Title and Icon Group -->
                 <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content">
-
                     <TextView
                         android:id="@+id/mtn_name"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_centerVertical="true"
-                        android:layout_alignParentStart="true"
-                        android:layout_toStartOf="@+id/button_group"
-                        android:layout_marginEnd="12dp"
                         android:text="Select a trail"
                         android:textColor="@color/forest_green"
                         android:textSize="18sp"
                         android:textStyle="bold" />
 
                     <LinearLayout
-                        android:id="@+id/button_group"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_alignParentEnd="true"
-                        android:layout_centerVertical="true"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical">
+                        android:orientation="horizontal">
 
-                        <!-- Plus Button -->
+                        <com.google.android.material.floatingactionbutton.FloatingActionButton
+                            android:id="@+id/btn_download_map"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="8dp"
+                            android:src="@drawable/ic_download"
+                            android:visibility="gone"
+                            app:backgroundTint="@android:color/white"
+                            app:elevation="2dp"
+                            app:fabSize="mini"
+                            app:tint="@color/forest_green" />
+
                         <com.google.android.material.floatingactionbutton.FloatingActionButton
                             android:id="@+id/btn_open_record_panel"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="8dp"
-                            app:fabSize="mini"
-                            app:elevation="2dp"
-                            app:backgroundTint="@color/forest_green"
-                            app:tint="@android:color/white"
                             android:src="@drawable/ic_add"
-                            android:contentDescription="Open Record Mode" />
-
-                        <!-- My Location Button -->
-                        <com.google.android.material.floatingactionbutton.FloatingActionButton
-                            android:id="@+id/btn_my_location"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginEnd="8dp"
-                            app:fabSize="mini"
+                            app:backgroundTint="@color/forest_green"
                             app:elevation="2dp"
-                            app:backgroundTint="@android:color/white"
-                            app:tint="@color/gray"
-                            android:src="@drawable/ic_location_white"
-                            android:contentDescription="My Location" />
+                            app:fabSize="mini"
+                            app:tint="@android:color/white" />
 
-                        <!-- Safety/SOS Button -->
                         <com.google.android.material.floatingactionbutton.FloatingActionButton
                             android:id="@+id/emergency_fab"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            app:fabSize="mini"
-                            app:elevation="2dp"
-                            app:backgroundTint="#D32F2F"
-                            app:tint="@android:color/white"
                             android:src="@drawable/ic_safety"
-                            android:contentDescription="SOS" />
+                            app:backgroundTint="#D32F2F"
+                            app:fabSize="mini"
+                            app:tint="@android:color/white" />
                     </LinearLayout>
                 </RelativeLayout>
 
-                <!-- Row 2: Trail Stats -->
+                <!-- Trail Stats Container -->
                 <LinearLayout
                     android:id="@+id/trail_stats_container"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
+                    android:layout_marginTop="12dp"
                     android:orientation="horizontal"
                     android:visibility="gone">
-
-                    <LinearLayout
+                    <TextView
+                        android:id="@+id/mtn_elevation"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:gravity="center"
-                        android:orientation="vertical">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Elevation" android:textSize="11sp" android:textColor="@color/gray"/>
-                        <TextView android:id="@+id/mtn_elevation" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--" android:textStyle="bold" android:textColor="@color/dark_gray"/>
-                    </LinearLayout>
-
-                    <LinearLayout
+                        android:text="0m"
+                        android:textSize="12sp"
+                        android:textColor="@color/gray" />
+                    <TextView
+                        android:id="@+id/mtn_distance"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:gravity="center"
-                        android:orientation="vertical">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Distance" android:textSize="11sp" android:textColor="@color/gray"/>
-                        <TextView android:id="@+id/mtn_distance" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--" android:textStyle="bold" android:textColor="@color/dark_gray"/>
-                    </LinearLayout>
-
-                    <LinearLayout
+                        android:text="0.0 km"
+                        android:textSize="12sp"
+                        android:textColor="@color/gray" />
+                    <TextView
+                        android:id="@+id/mtn_difficulty"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:gravity="center"
-                        android:orientation="vertical">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Difficulty" android:textSize="11sp" android:textColor="@color/gray"/>
-                        <TextView android:id="@+id/mtn_difficulty" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="--" android:textStyle="bold" android:textColor="@color/dark_gray"/>
-                    </LinearLayout>
+                        android:text="Easy"
+                        android:textSize="12sp"
+                        android:textColor="@color/gray" />
                 </LinearLayout>
 
-                <!-- Row 3: Navigation Status -->
+                <!-- REQUIREMENT: Graphical Elevation Profile -->
+                <com.sabaygala.app.ui.ElevationProfileView
+                    android:id="@+id/elevation_profile_view"
+                    android:layout_width="match_parent"
+                    android:layout_height="60dp"
+                    android:layout_marginTop="12dp"
+                    android:visibility="gone" />
+
+                <!-- REQUIREMENT #5: SOS Response Status Card -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/sos_status_card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:visibility="gone"
+                    app:cardBackgroundColor="#FFEBEE"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="1dp"
+                    app:strokeColor="#FFCDD2">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="12dp"
+                        android:gravity="center_vertical">
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:src="@drawable/ic_safety"
+                            app:tint="#D32F2F" />
+                        <TextView
+                            android:id="@+id/tv_sos_status"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="8dp"
+                            android:text="LGU is responding to your SOS..."
+                            android:textColor="#D32F2F"
+                            android:textStyle="bold"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- REQUIREMENT #7: Hiking Progress Bar -->
+                <LinearLayout
+                    android:id="@+id/hiking_progress_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginTop="12dp"
+                    android:visibility="gone">
+                    <ProgressBar
+                        android:id="@+id/progressBar_hiking"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:progress="0"
+                        android:progressTint="@color/forest_green" />
+                    <TextView
+                        android:id="@+id/tv_progress_percentage"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="end"
+                        android:text="0%"
+                        android:textSize="10sp"
+                        android:textColor="@color/forest_green" />
+                </LinearLayout>
+
                 <TextView
                     android:id="@+id/trail_status_text"
                     android:layout_width="match_parent"
@@ -190,22 +264,15 @@
                     android:background="@drawable/bg_status_pill"
                     android:padding="12dp"
                     android:text="📍 Select a trail to begin"
-                    android:textColor="@color/dark_gray"
-                    android:textSize="14sp"
                     android:gravity="center" />
 
-                <!-- Row 4: Start/Stop Button -->
                 <Button
                     android:id="@+id/start_hike_btn"
                     android:layout_width="match_parent"
                     android:layout_height="56dp"
                     android:layout_marginTop="16dp"
                     android:text="Start Active Hike"
-                    android:textAllCaps="false"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
                     android:backgroundTint="@color/forest_green"
-                    android:textColor="@android:color/white"
                     app:cornerRadius="28dp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -352,6 +419,6 @@
                     app:cornerRadius="28dp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
-    </FrameLayout>
 
+    </FrameLayout>
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

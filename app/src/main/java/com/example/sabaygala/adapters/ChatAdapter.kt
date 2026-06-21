@@ -1,4 +1,4 @@
-package com.example.sabaygala.adapters
+package com.sabaygala.app.adapters
 
 import android.view.Gravity
 import android.view.LayoutInflater
@@ -7,8 +7,8 @@ import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
-import com.example.sabaygala.R
-import com.example.sabaygala.models.ChatMessage
+import com.sabaygala.app.R
+import com.sabaygala.app.models.ChatMessage
 import com.google.firebase.auth.FirebaseAuth
 
 class ChatAdapter(private val messages: List<ChatMessage>) :

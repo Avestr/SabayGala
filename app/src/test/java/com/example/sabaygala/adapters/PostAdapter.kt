@@ -4,15 +4,15 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
-import com.example.sabaygala.R
+import com.sabaygala.app.R
 import com.example.sabaygala.models.Post
 
 class PostAdapter(private val posts: List<Post>) :
     RecyclerView.Adapter<PostAdapter.PostViewHolder>() {
 
     class PostViewHolder(itemView: android.view.View) : RecyclerView.ViewHolder(itemView) {
-        val userName: TextView = itemView.findViewById(R.id.post_user_name)
-        val caption: TextView = itemView.findViewById(R.id.post_caption)
+        val userName: TextView = itemView.findViewById(R.id.tvUserName)
+        val caption: TextView = itemView.findViewById(R.id.tvContent)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): PostViewHolder {

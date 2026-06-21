@@ -1,11 +1,15 @@
-package com.example.sabaygala.data
+package com.sabaygala.app.data
 
 import androidx.room.*
+import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface TrailDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertTrail(trail: TrailEntity)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertTrail(trails: List<TrailEntity>)
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertNodes(nodes: List<TrailNodeEntity>)
@@ -16,6 +20,10 @@ interface TrailDao {
     @Transaction
     @Query("SELECT * FROM trails")
     suspend fun getAllTrailsWithNodesAndEdges(): List<TrailWithNodesAndEdges>
+
+    @Transaction
+    @Query("SELECT * FROM trails")
+    fun getAllTrailsFlow(): Flow<List<TrailWithNodesAndEdges>>
 
     @Transaction
     @Query("SELECT * FROM trails WHERE id = :trailId")
@@ -34,11 +42,50 @@ interface TrailDao {
     @Query("UPDATE trails SET isSynced = :status WHERE id = :trailId")
     suspend fun updateTrailSyncStatus(trailId: String, status: Boolean)
 
+    @Query("UPDATE trails SET isDownloaded = :status WHERE id = :trailId")
+    suspend fun updateDownloadStatus(trailId: String, status: Boolean)
+
+    // HikePost Caching
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertPosts(posts: List<PostEntity>)
+
+    @Query("SELECT * FROM cached_posts ORDER BY timestamp DESC")
+    fun getAllPostsFlow(): Flow<List<PostEntity>>
+
+    @Query("DELETE FROM cached_posts")
+    suspend fun clearAllPosts()
+
+    // Buddy Location Caching
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertBuddyLocation(buddy: BuddyEntity)
+
+    @Query("SELECT * FROM buddy_locations")
+    suspend fun getAllBuddyLocations(): List<BuddyEntity>
+
+    @Query("DELETE FROM buddy_locations")
+    suspend fun clearAllBuddyLocations()
+
+    // LGU Admin: Trail Validation
+    @Query("UPDATE trails SET isValidated = :status WHERE id = :trailId")
+    suspend fun updateTrailValidation(trailId: String, status: Boolean)
+
+    // LGU Admin: Route Maintenance
+    @Query("UPDATE trail_edges SET hazardMultiplier = :multiplier, lastHazardUpdate = :timestamp WHERE startNodeId = :startId AND endNodeId = :endId")
+    suspend fun updateRouteHazard(startId: String, endId: String, multiplier: Double, timestamp: Long)
+
+    @Query("SELECT trailId FROM trail_edges WHERE startNodeId = :startId AND endNodeId = :endId LIMIT 1")
+    suspend fun getTrailIdForEdge(startId: String, endId: String): String?
+
+    // Dynamic Hazard Expiration: Reset hazards older than threshold
+    @Query("UPDATE trail_edges SET hazardMultiplier = 1.0, lastHazardUpdate = 0 WHERE hazardMultiplier > 1.0 AND lastHazardUpdate > 0 AND lastHazardUpdate < :threshold")
+    suspend fun expireOldHazards(threshold: Long)
+
     // SMS Queue Operations
     @Insert
     suspend fun enqueueSms(sms: SmsQueueEntity)
 
-    @Query("SELECT * FROM sms_queue WHERE isSent = 0")
+    // Optimized: High priority first, then oldest first
+    @Query("SELECT * FROM sms_queue WHERE isSent = 0 ORDER BY isHighPriority DESC, timestamp ASC")
     suspend fun getPendingSms(): List<SmsQueueEntity>
 
     @Update
@@ -46,4 +93,13 @@ interface TrailDao {
 
     @Delete
     suspend fun deleteSms(sms: SmsQueueEntity)
+
+    @Query("DELETE FROM trails")
+    suspend fun clearAllTrails()
+
+    @Query("DELETE FROM trail_nodes")
+    suspend fun clearAllNodes()
+
+    @Query("DELETE FROM trail_edges")
+    suspend fun clearAllEdges()
 }

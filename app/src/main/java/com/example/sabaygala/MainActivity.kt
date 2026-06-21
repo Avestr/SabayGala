@@ -1,121 +1,197 @@
-package com.example.sabaygala
+package com.sabaygala.app
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
+import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import com.example.sabaygala.databinding.ActivityMainBinding
-import com.example.sabaygala.fragments.*
+import androidx.lifecycle.lifecycleScope
+import androidx.navigation.NavController
+import androidx.navigation.fragment.NavHostFragment
+import androidx.navigation.ui.setupWithNavController
+import com.sabaygala.app.data.TrailRepository
+import com.sabaygala.app.databinding.ActivityMainBinding
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.database.DataSnapshot
+import com.google.firebase.database.DatabaseError
+import com.google.firebase.database.FirebaseDatabase
+import com.google.firebase.database.ValueEventListener
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
+    private lateinit var navController: NavController
+    private var alertListener: ValueEventListener? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = ActivityMainBinding.inflate(layoutInflater)
-        setContentView(binding.root)
+        Log.d("SabayGala", "Step 1: Entered onCreate")
 
-        binding.bottomNav.itemIconTintList = null // removes tint, shows original drawable colors
-
-        // Default: Load Map logic (Center icon is now nav_map)
-        if (savedInstanceState == null) {
-            navigateToMap(null)
-        }
-
-        binding.bottomNav.setOnItemSelectedListener { item ->
-            when (item.itemId) {
-                R.id.nav_home -> {
-                    supportFragmentManager.beginTransaction()
-                        .replace(R.id.fragment_container, HomeFragment())
-                        .commit()
-                    true
-                }
-                R.id.nav_matching -> {
-                    if (FirebaseAuth.getInstance().currentUser != null) {
-                        supportFragmentManager.beginTransaction()
-                            .replace(R.id.fragment_container, MatchingFragment())
-                            .commit()
-                    } else {
-                        startActivity(Intent(this, LoginActivity::class.java))
-                    }
-                    true
-                }
-                R.id.nav_map -> {
-                    navigateToMap(null)
-                    true
-                }
-                R.id.nav_dashboard -> {
-                    supportFragmentManager.beginTransaction()
-                        .replace(R.id.fragment_container, DashboardFragment())
-                        .commit()
-                    true
-                }
-                R.id.nav_safety -> {
-                    supportFragmentManager.beginTransaction()
-                        .replace(R.id.fragment_container, SafetyDashboardFragment())
-                        .commit()
-                    true
-                }
-                else -> false
+        try {
+            // Firebase Auth check
+            val auth = FirebaseAuth.getInstance()
+            val currentUser = auth.currentUser
+            Log.d("SabayGala", "Step 1.1: Firebase Auth check done")
+            
+            if (currentUser == null) {
+                Log.d("SabayGala", "Step 1.2: User not logged in, redirecting to LoginActivity")
+                startActivity(Intent(this, LoginActivity::class.java))
+                finish()
+                return
             }
+
+            // View Binding
+            Log.d("SabayGala", "Step 2: Starting View Binding")
+            binding = ActivityMainBinding.inflate(layoutInflater)
+            setContentView(binding.root)
+            Log.d("SabayGala", "Step 2: View Binding done")
+
+            // Navigation
+            Log.d("SabayGala", "Step 3: Initializing Navigation")
+            initializeNavigation()
+            Log.d("SabayGala", "Step 3: Navigation done")
+
+            // App Sync
+            Log.d("SabayGala", "Step 4: Triggering App Sync")
+            triggerAppSync()
+            Log.d("SabayGala", "Step 4: App Sync triggered")
+
+            // Broadcast Alerts
+            Log.d("SabayGala", "Step 5: Setting up Broadcast Alert Listener")
+            setupBroadcastAlertListener()
+            Log.d("SabayGala", "Step 5: Broadcast Alert Listener done")
+
+            // Check for any intent extras if needed (none identified in original onCreate)
+            val sampleExtra = intent?.getStringExtra("source") ?: "none"
+            Log.d("SabayGala", "Step 6: Intent processing done (source: $sampleExtra)")
+
+        } catch (e: Exception) {
+            Log.e("MainActivity", "Startup Crash in onCreate", e)
+            Toast.makeText(this, "Application error during startup: ${e.message}", Toast.LENGTH_LONG).show()
+            // Optionally, we could finish() here if the state is unrecoverable
         }
     }
 
-    /**
-     * Navigates to the Map tab and optionally focuses on a specific trail.
-     */
+    private fun initializeNavigation() {
+        try {
+            val navHostFragment = supportFragmentManager
+                .findFragmentById(R.id.fragment_container) as? NavHostFragment
+            
+            if (navHostFragment == null) {
+                Log.e("SabayGala", "Navigation Error: Fragment container not found or not a NavHostFragment")
+                return
+            }
+            
+            navController = navHostFragment.navController
+
+            if (::binding.isInitialized) {
+                binding.bottomNav.setupWithNavController(navController)
+                binding.bottomNav.itemIconTintList = null
+            } else {
+                Log.e("SabayGala", "initializeNavigation: binding not initialized")
+            }
+        } catch (e: Exception) {
+            Log.e("SabayGala", "initializeNavigation failed", e)
+        }
+    }
+
+    private fun triggerAppSync() {
+        try {
+            val repository = TrailRepository(this)
+            lifecycleScope.launch(Dispatchers.IO) {
+                try {
+                    repository.syncTrailsFromRemote()
+                } catch (e: Exception) {
+                    Log.e("SabayGala", "Sync failed: ${e.message}")
+                }
+            }
+        } catch (e: Exception) {
+            Log.e("SabayGala", "triggerAppSync failed", e)
+        }
+    }
+
+    private fun setupBroadcastAlertListener() {
+        try {
+            val user = FirebaseAuth.getInstance().currentUser
+            if (user == null) {
+                Log.w("SabayGala", "setupBroadcastAlertListener: No user authenticated")
+                return
+            }
+            val userId = user.uid
+            val databaseUrl = "https://sabaygala-default-rtdb.asia-southeast1.firebasedatabase.app/"
+            val alertRef = FirebaseDatabase.getInstance(databaseUrl)
+                .reference.child("user_alerts").child(userId)
+
+            alertListener = alertRef.addValueEventListener(object : ValueEventListener {
+                override fun onDataChange(snapshot: DataSnapshot) {
+                    try {
+                        if (!snapshot.exists()) return
+                        
+                        val title = snapshot.child("title").value?.toString() ?: "Trail Alert"
+                        val message = snapshot.child("message").value?.toString() ?: ""
+                        
+                        if (message.isNotEmpty()) {
+                            showSafetyDialog(title, message)
+                            // Clear the alert after showing so it doesn't pop up again
+                            alertRef.removeValue()
+                        }
+                    } catch (e: Exception) {
+                        Log.e("SabayGala", "Error in alert listener onDataChange", e)
+                    }
+                }
+                override fun onCancelled(error: DatabaseError) {
+                    Log.e("SabayGala", "Alert listener cancelled: ${error.message}")
+                }
+            })
+        } catch (e: Exception) {
+            Log.e("SabayGala", "setupBroadcastAlertListener failed", e)
+        }
+    }
+
+    private fun showSafetyDialog(title: String, message: String) {
+        if (isFinishing || isDestroyed) return
+        try {
+            AlertDialog.Builder(this)
+                .setTitle(title)
+                .setMessage(message)
+                .setPositiveButton("OK", null)
+                .setIcon(R.drawable.ic_hazard_warning)
+                .show()
+        } catch (e: Exception) {
+            Log.e("SabayGala", "showSafetyDialog failed", e)
+        }
+    }
+
     fun navigateToMap(trailId: String?) {
-        val bundle = Bundle().apply {
-            putString("trailId", trailId)
-        }
-        val mapFragment = MapFragment().apply {
-            arguments = bundle
-        }
-
-        supportFragmentManager.beginTransaction()
-            .replace(R.id.fragment_container, mapFragment)
-            .commit()
-
-        // Update Bottom Nav selection without re-triggering the listener
-        if (binding.bottomNav.selectedItemId != R.id.nav_map) {
-            binding.bottomNav.post {
-                binding.bottomNav.setOnItemSelectedListener(null)
-                binding.bottomNav.selectedItemId = R.id.nav_map
-                reattachBottomNavListener()
+        try {
+            if (::navController.isInitialized) {
+                val bundle = Bundle().apply { putString("trailId", trailId) }
+                navController.navigate(R.id.nav_map, bundle)
+            } else {
+                Log.e("SabayGala", "navigateToMap failed: navController not initialized")
             }
+        } catch (e: Exception) {
+            Log.e("SabayGala", "navigateToMap failed", e)
         }
     }
 
-    private fun reattachBottomNavListener() {
-        binding.bottomNav.setOnItemSelectedListener { item ->
-            when (item.itemId) {
-                R.id.nav_home -> {
-                    supportFragmentManager.beginTransaction().replace(R.id.fragment_container, HomeFragment()).commit()
-                    true
+    override fun onDestroy() {
+        super.onDestroy()
+        try {
+            alertListener?.let {
+                val user = FirebaseAuth.getInstance().currentUser
+                if (user != null) {
+                    val userId = user.uid
+                    val databaseUrl = "https://sabaygala-default-rtdb.asia-southeast1.firebasedatabase.app/"
+                    FirebaseDatabase.getInstance(databaseUrl).reference
+                        .child("user_alerts").child(userId).removeEventListener(it)
                 }
-                R.id.nav_matching -> {
-                    if (FirebaseAuth.getInstance().currentUser != null) {
-                        supportFragmentManager.beginTransaction().replace(R.id.fragment_container, MatchingFragment()).commit()
-                    } else {
-                        startActivity(Intent(this, LoginActivity::class.java))
-                    }
-                    true
-                }
-                R.id.nav_map -> {
-                    navigateToMap(null)
-                    true
-                }
-                R.id.nav_dashboard -> {
-                    supportFragmentManager.beginTransaction().replace(R.id.fragment_container, DashboardFragment()).commit()
-                    true
-                }
-                R.id.nav_safety -> {
-                    supportFragmentManager.beginTransaction().replace(R.id.fragment_container, SafetyDashboardFragment()).commit()
-                    true
-                }
-                else -> false
             }
+        } catch (e: Exception) {
+            Log.e("SabayGala", "onDestroy cleanup failed", e)
         }
     }
 }

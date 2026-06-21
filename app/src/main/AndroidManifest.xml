@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <uses-feature
+        android:name="android.hardware.telephony"
+        android:required="false" />
+
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
@@ -8,11 +12,18 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <uses-permission android:name="android.permission.SEND_SMS" />
+
+    <!-- Temporarily removed SMS permissions to bypass Play Protect during testing -->
+    <!-- <uses-permission android:name="android.permission.SEND_SMS" /> -->
+    <!-- <uses-permission android:name="android.permission.RECEIVE_SMS" /> -->
+    <!-- <uses-permission android:name="android.permission.READ_SMS" /> -->
+
     <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
 
     <application
-        android:name=".SabayGalaApplication"
+        android:name="com.sabaygala.app.SabayGalaApplication"
         android:allowBackup="true"
         android:icon="@drawable/sabaygala_logo"
         android:label="@string/app_name"
@@ -21,7 +32,7 @@
         android:theme="@style/Theme.SabayGala">
 
         <activity
-            android:name=".MainActivity"
+            android:name="com.sabaygala.app.MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -29,29 +40,54 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".LoginActivity"
+            android:name="com.sabaygala.app.LoginActivity"
             android:exported="false" />
         <activity
-            android:name=".SignupActivity"
+            android:name="com.sabaygala.app.SignupActivity"
             android:exported="false" />
         <activity
-            android:name=".ResponderDashboardActivity"
+            android:name="com.sabaygala.app.ChatActivity"
             android:exported="false" />
 
         <service
-            android:name=".services.TrackingService"
+            android:name="com.sabaygala.app.services.TrackingService"
             android:enabled="true"
             android:exported="false"
             android:foregroundServiceType="location" />
 
+        <service
+            android:name="com.sabaygala.app.services.SabayGalaMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+
+        <!-- Receiver for Offline Safety Commands (Requirement: Real-time Help without Internet) -->
+        <!-- Commented out to match removed permissions -->
+        <!--
         <receiver
-            android:name=".services.GeofenceBroadcastReceiver"
+            android:name="com.sabaygala.app.services.SmsCommandReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter android:priority="999">
+                <action android:name="android.provider.Telephony.SMS_RECEIVED" />
+            </intent-filter>
+        </receiver>
+        -->
+
+        <receiver
+            android:name="com.sabaygala.app.services.GeofenceBroadcastReceiver"
             android:enabled="true"
             android:exported="true" />
 
         <meta-data
             android:name="com.google.android.geo.API_KEY"
             android:value="AIzaSyCDjWfmvTE3eZerzfiLn8PIiT_oPFOHfOY" />
+
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="@string/default_notification_channel_id" />
     </application>
 
 </manifest>

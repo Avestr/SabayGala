@@ -1,37 +1,90 @@
-package com.example.sabaygala.services
+package com.sabaygala.app.services
 
 import android.content.Context
 import android.telephony.SmsManager
+import android.telephony.TelephonyManager
 import android.util.Log
 import androidx.work.CoroutineWorker
-import androidx.work.ListenableWorker
 import androidx.work.WorkerParameters
-import com.example.sabaygala.data.TrailDatabase
+import com.sabaygala.app.data.TrailDatabase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
+/**
+ * Robust SMS Worker that handles queued messages from the local database.
+ * Requirement: Signal-Aware Retry logic for Bataan mountain coverage.
+ */
 class SmsWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
 
+    companion object {
+        private const val MAX_RETRY_COUNT = 15 // High retry limit for remote mountain areas
+    }
+
     override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
-        val db = TrailDatabase.getDatabase(applicationContext).trailDao()
-        val pendingSms = db.getPendingSms()
+        val dao = TrailDatabase.getDatabase(applicationContext).trailDao()
+        val pendingSms = dao.getPendingSms()
 
         if (pendingSms.isEmpty()) return@withContext Result.success()
 
-        var allSuccessful = true
-        val smsManager = applicationContext.getSystemService(SmsManager::class.java)
+        // 1. Check for Telephony Service Availability
+        val telephonyManager = applicationContext.getSystemService(Context.TELEPHONY_SERVICE) as TelephonyManager
+        if (telephonyManager.networkType == TelephonyManager.NETWORK_TYPE_UNKNOWN) {
+            Log.w("SmsWorker", "No cellular signal detected. Deferring SMS queue.")
+            return@withContext Result.retry()
+        }
+
+        val smsManager = try {
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
+                applicationContext.getSystemService(SmsManager::class.java)
+            } else {
+                @Suppress("DEPRECATION")
+                SmsManager.getDefault()
+            }
+        } catch (e: Exception) {
+            null
+        }
+
+        if (smsManager == null) {
+            Log.e("SmsWorker", "SmsManager initialization failed.")
+            return@withContext Result.retry()
+        }
+
+        var hasFailures = false
 
         for (sms in pendingSms) {
+            // Stop retrying if we've reached the absolute limit to avoid battery drain
+            if (sms.retryCount >= MAX_RETRY_COUNT) {
+                Log.e("SmsWorker", "Permanent failure for SMS to ${sms.phoneNumber}. Max retries reached.")
+                // We keep it in DB for history but won't retry again in this worker
+                continue
+            }
+
             try {
-                smsManager?.sendTextMessage(sms.phoneNumber, null, sms.message, null, null)
-                db.updateSms(sms.copy(isSent = true))
-                Log.d("SmsWorker", "Successfully sent queued SMS to ${sms.phoneNumber}")
+                // FIXED: Support for long messages (Multipart)
+                // Critical for coordinates and detailed hazard descriptions
+                val parts = smsManager.divideMessage(sms.message)
+                if (parts.size > 1) {
+                    smsManager.sendMultipartTextMessage(sms.phoneNumber, null, parts, null, null)
+                } else {
+                    smsManager.sendTextMessage(sms.phoneNumber, null, sms.message, null, null)
+                }
+                
+                // Success: Mark as sent to remove from pending queue
+                dao.updateSms(sms.copy(isSent = true))
+                Log.d("SmsWorker", "SMS Sent Successfully to ${sms.phoneNumber}")
             } catch (e: Exception) {
-                Log.e("SmsWorker", "Failed to send queued SMS: ${e.message}")
-                allSuccessful = false
+                // FAILURE: Increment retry count and trigger backoff
+                Log.e("SmsWorker", "Send failure (Attempt ${sms.retryCount}): ${e.message}")
+                dao.updateSms(sms.copy(retryCount = sms.retryCount + 1))
+                hasFailures = true
             }
         }
 
-        if (allSuccessful) Result.success() else Result.retry()
+        return@withContext if (hasFailures) {
+            // Trigger WorkManager's exponential backoff policy
+            Result.retry()
+        } else {
+            Result.success()
+        }
     }
 }

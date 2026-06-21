@@ -1,0 +1,113 @@
+{
+  "rules": {
+    "admins": {
+      ".read": "auth != null",
+      ".write": "root.child('admins').child(auth.uid).exists()"
+    },
+    "hikers": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null && (auth.uid == $uid || root.child('admins').child(auth.uid).exists())"
+      }
+    },
+    "users": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null && (auth.uid == $uid || root.child('admins').child(auth.uid).exists())"
+      }
+    },
+    "posts": {
+      ".read": "auth != null",
+      "$post_id": {
+        ".write": "auth != null && (!data.exists() || data.child('userId').val() == auth.uid || root.child('admins').child(auth.uid).exists())",
+        "likes": {
+           ".write": "auth != null"
+        }
+      }
+    },
+    "likes": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null && (auth.uid == $uid || root.child('admins').child(auth.uid).exists())"
+      }
+    },
+    "chats": {
+      ".read": "auth != null",
+      "$chat_id": {
+        ".write": "auth != null && ($chat_id.contains(auth.uid) || root.child('admins').child(auth.uid).exists())"
+      }
+    },
+    "trails": {
+      ".read": "true",
+      "$trail_id": {
+        ".write": "auth != null && (!data.exists() || data.child('creatorId').val() == auth.uid || root.child('admins').child(auth.uid).exists())"
+      }
+    },
+    "trail_nodes": {
+      ".read": "true",
+      "$trail_id": {
+        ".write": "auth != null && (!data.exists() || root.child('trails').child($trail_id).child('creatorId').val() == auth.uid || root.child('admins').child(auth.uid).exists())"
+      }
+    },
+    "sos_alerts": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null && (auth.uid == $uid || root.child('admins').child(auth.uid).exists())"
+      }
+    },
+    "user_alerts": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid == $uid || root.child('admins').child(auth.uid).exists())",
+        ".write": "auth != null && root.child('admins').child(auth.uid).exists()"
+      }
+    },
+    "broadcast_alerts": {
+      ".read": "auth != null",
+      ".write": "auth != null && root.child('admins').child(auth.uid).exists()"
+    },
+    "notifications": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": "auth != null"
+      }
+    },
+    "responders": {
+      ".read": "auth != null",
+      ".write": "auth != null && root.child('admins').child(auth.uid).exists()"
+    },
+    "active_hikes": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null && (auth.uid == $uid || root.child('admins').child(auth.uid).exists())"
+      }
+    },
+    "trail_hazards": {
+      ".read": "true",
+      ".write": "auth != null"
+    },
+    "community_hazards": {
+      ".read": "true",
+      ".write": "auth != null"
+    },
+    "emergency_alerts": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
+    "alerts": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
+    "geofence_alerts": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
+    "incidents": {
+      ".read": "auth != null",
+      ".write": "auth != null"
+    },
+    "$other": {
+      ".read": "auth != null",
+      ".write": "auth != null && (root.child('admins').child(auth.uid).exists() || !data.exists())"
+    }
+  }
+}

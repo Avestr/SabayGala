@@ -1,27 +1,106 @@
-package com.example.sabaygala.fragments
+package com.sabaygala.app.fragments
 
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.fragment.app.Fragment
-import com.example.sabaygala.databinding.FragmentNotificationsBinding
+import android.widget.ImageView
+import android.widget.TextView
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.sabaygala.app.R
+import com.sabaygala.app.databinding.FragmentNotificationsBinding
+import com.sabaygala.app.ui.BaseFragment
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.database.*
 
-class NotificationsFragment : Fragment() {
+/**
+ * Fragment that displays a list of personalized notifications for the hiker.
+ * Includes SOS responses, hazard confirmations, and buddy invites.
+ */
+class NotificationsFragment : BaseFragment<FragmentNotificationsBinding>(FragmentNotificationsBinding::inflate) {
 
-    private var _binding: FragmentNotificationsBinding? = null
-    private val binding get() = _binding!!
+    private val notificationsList = mutableListOf<NotificationModel>()
+    private lateinit var adapter: NotificationsAdapter
+    private val DB_URL = "https://sabaygala-default-rtdb.asia-southeast1.firebasedatabase.app/"
 
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View {
-        _binding = FragmentNotificationsBinding.inflate(inflater, container, false)
-        return binding.root
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        adapter = NotificationsAdapter(notificationsList)
+        binding.notificationsRecyclerView.layoutManager = LinearLayoutManager(requireContext())
+        binding.notificationsRecyclerView.adapter = adapter
+
+        loadNotifications()
     }
 
-    override fun onDestroyView() {
-        super.onDestroyView()
-        _binding = null
+    private fun loadNotifications() {
+        val userId = FirebaseAuth.getInstance().currentUser?.uid ?: return
+        val database = FirebaseDatabase.getInstance(DB_URL).reference.child("notifications").child(userId)
+
+        database.addValueEventListener(object : ValueEventListener {
+            override fun onDataChange(snapshot: DataSnapshot) {
+                if (!isAdded) return
+                notificationsList.clear()
+                for (notifSnap in snapshot.children) {
+                    val notif = notifSnap.getValue(NotificationModel::class.java)
+                    notif?.let { notificationsList.add(0, it) }
+                }
+                
+                // Requirement: Modern UI Empty State
+                if (notificationsList.isEmpty()) {
+                    binding.emptyNotificationsLayout.visibility = View.VISIBLE
+                    binding.notificationsRecyclerView.visibility = View.GONE
+                } else {
+                    binding.emptyNotificationsLayout.visibility = View.GONE
+                    binding.notificationsRecyclerView.visibility = View.VISIBLE
+                }
+                adapter.notifyDataSetChanged()
+            }
+
+            override fun onCancelled(error: DatabaseError) {}
+        })
+    }
+
+    data class NotificationModel(
+        val id: String = "",
+        val title: String = "",
+        val message: String = "",
+        val timestamp: Long = 0,
+        val type: String = "info" // types: 'sos_reply', 'hazard_alert', 'buddy_invite', 'info'
+    )
+
+    inner class NotificationsAdapter(private val list: List<NotificationModel>) :
+        RecyclerView.Adapter<NotificationsAdapter.NotifViewHolder>() {
+
+        inner class NotifViewHolder(v: View) : RecyclerView.ViewHolder(v) {
+            val title: TextView = v.findViewById(R.id.notif_title)
+            val msg: TextView = v.findViewById(R.id.notif_message)
+            val time: TextView = v.findViewById(R.id.notif_time)
+            val icon: ImageView = v.findViewById(R.id.notif_icon)
+        }
+
+        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): NotifViewHolder {
+            val view = LayoutInflater.from(parent.context).inflate(R.layout.item_notification, parent, false)
+            return NotifViewHolder(view)
+        }
+
+        override fun onBindViewHolder(holder: NotifViewHolder, position: Int) {
+            val item = list[position]
+            holder.title.text = item.title
+            holder.msg.text = item.message
+            holder.time.text = android.text.format.DateFormat.format("MMM dd, hh:mm a", item.timestamp)
+            
+            // Requirement: Visual cue for different alert types
+            val iconRes = when (item.type) {
+                "sos_reply" -> R.drawable.ic_safety
+                "hazard_alert" -> R.drawable.ic_hazard_warning
+                "buddy_invite" -> R.drawable.ic_hiker_buddy
+                else -> R.drawable.ic_notifications
+            }
+            holder.icon.setImageResource(iconRes)
+        }
+
+        override fun getItemCount() = list.size
     }
 }

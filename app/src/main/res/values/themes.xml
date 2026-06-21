@@ -1,21 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.SabayGala" parent="Theme.MaterialComponents.Light.NoActionBar">
-        <!-- Primary brand color. -->
+    <!-- Modern Material 3 Theme for SabayGala -->
+    <style name="Theme.SabayGala" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Primary brand color (Hiking Green) -->
         <item name="colorPrimary">#2E7D32</item>
-        <item name="colorPrimaryVariant">#1B5E20</item>
         <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorPrimaryContainer">#A5D6A7</item>
+        <item name="colorOnPrimaryContainer">#003300</item>
 
-        <!-- Secondary brand color. -->
+        <!-- Secondary color (Earth Tones) -->
         <item name="colorSecondary">#81C784</item>
+        <item name="colorOnSecondary">#000000</item>
 
-        <!-- Other theme attributes. -->
+        <!-- Background & Surface -->
         <item name="android:windowBackground">#FAF3E0</item>
-        <!-- For bottom nav background -->
-        <item name="android:colorBackground">#FFFFFF</item>
+        <item name="colorSurface">#FFFFFF</item>
+        <item name="colorOnSurface">#1C1B1F</item>
 
-        <!-- Status bar color. -->
-        <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>
+        <!-- Status bar color -->
+        <item name="android:statusBarColor">#1B5E20</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <!-- Shape styles -->
+    <style name="ShapeAppearance.SabayGala.MediumComponent" parent="ShapeAppearance.Material3.MediumComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
     </style>
 
     <style name="CircleImageView" parent="">

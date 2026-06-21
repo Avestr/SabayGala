@@ -1,9 +1,9 @@
-package com.example.sabaygala.workers
+package com.sabaygala.app.workers
 
 import android.content.Context
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
-import com.example.sabaygala.data.TrailDatabase
+import com.sabaygala.app.data.TrailDatabase
 import com.google.firebase.database.FirebaseDatabase
 import kotlinx.coroutines.tasks.await
 

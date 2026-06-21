@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/admin_bottom_sheet"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:behavior_hideable="false"
+    app:behavior_peekHeight="120dp"
+    app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior"
+    app:cardCornerRadius="24dp"
+    app:cardElevation="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <View
+            android:layout_width="40dp"
+            android:layout_height="4dp"
+            android:layout_gravity="center_horizontal"
+            android:background="#DDDDDD"
+            android:layout_marginBottom="16dp"/>
+
+        <!-- Tab Selector (Simplified for brevity) -->
+        <TextView
+            android:id="@+id/tv_sheet_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Pending Trail Validations"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="#2D5016"
+            android:layout_marginBottom="12dp"/>
+
+        <!-- Content Container -->
+        <FrameLayout
+            android:id="@+id/admin_sheet_content"
+            android:layout_width="match_parent"
+            android:layout_height="300dp">
+
+            <!-- Pending Trails List -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rv_pending_trails"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="visible"/>
+
+            <!-- Hiker Detail View (Hidden by default) -->
+            <LinearLayout
+                android:id="@+id/layout_hiker_details"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/tv_detail_hiker_name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Hiker Name"
+                    android:textSize="16sp"
+                    android:textStyle="bold"/>
+
+                <TextView
+                    android:id="@+id/tv_detail_hiker_info"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Age: 25 | Phone: 09123456789"
+                    android:layout_marginTop="4dp"/>
+
+                <TextView
+                    android:id="@+id/tv_detail_emergency_contact"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="ICE: Juan Dela Cruz (09987654321)"
+                    android:textColor="#D32F2F"
+                    android:layout_marginTop="8dp"/>
+
+                <Button
+                    android:id="@+id/btn_respond_sos"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="Dispatch Rescue Team"
+                    android:backgroundTint="#D32F2F"
+                    android:visibility="gone"/>
+
+                <Button
+                    android:id="@+id/btn_delete_user"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Wipe User Data"
+                    android:textColor="#D32F2F"
+                    style="@style/Widget.MaterialComponents.Button.TextButton"
+                    android:visibility="gone"/>
+            </LinearLayout>
+        </FrameLayout>
+    </LinearLayout>
+</androidx.cardview.widget.CardView>

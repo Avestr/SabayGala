@@ -1,29 +1,25 @@
-package com.example.sabaygala.fragments
+package com.sabaygala.app.fragments
 
 import android.content.Intent
 import android.os.Bundle
-import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
 import android.widget.*
 import androidx.core.content.ContextCompat
-import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
 import com.bumptech.glide.Glide
-import com.example.sabaygala.ChatActivity
-import com.example.sabaygala.R
-import com.example.sabaygala.algorithms.HikerProfile
-import com.example.sabaygala.algorithms.KNNMatcher
-import com.example.sabaygala.databinding.FragmentMatchingBinding
+import com.sabaygala.app.ChatActivity
+import com.sabaygala.app.R
+import com.sabaygala.app.algorithms.KNNMatcher
+import com.sabaygala.app.models.HikerProfile
+import com.sabaygala.app.databinding.FragmentMatchingBinding
+import com.sabaygala.app.ui.BaseFragment
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.*
 
-class MatchingFragment : Fragment() {
-
-    private var _binding: FragmentMatchingBinding? = null
-    private val binding get() = _binding!!
+class MatchingFragment : BaseFragment<FragmentMatchingBinding>(FragmentMatchingBinding::inflate) {
     
     private lateinit var auth: FirebaseAuth
     private lateinit var database: FirebaseDatabase
@@ -32,7 +28,7 @@ class MatchingFragment : Fragment() {
 
     private var matchedUsers = mutableListOf<HikerProfile>()
     private var currentMatchIndex = 0
-    private val DB_URL = "https://sabaygala-default-rtdb.asia-southeast1.firebasedatabase.app/"
+    private val DB_URL = "https://sabaygala-default-rtdb.asia-southeast1.firebasedatabase.app"
 
     private val knnMatcher = KNNMatcher()
 
@@ -44,20 +40,16 @@ class MatchingFragment : Fragment() {
     private var filterSkill: String? = null
     private var filterPace: String? = null
 
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View {
-        _binding = FragmentMatchingBinding.inflate(inflater, container, false)
-        return binding.root
-    }
-
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         
         auth = FirebaseAuth.getInstance()
         database = FirebaseDatabase.getInstance(DB_URL)
         currentUserId = auth.currentUser?.uid ?: ""
+
+        binding.matchingToolbar.setNavigationOnClickListener {
+            findNavController().popBackStack()
+        }
 
         setClickListeners()
 
@@ -107,7 +99,6 @@ class MatchingFragment : Fragment() {
         val paceGroup = view.findViewById<ChipGroup>(R.id.pace_filter_group)
         val applyBtn = view.findViewById<Button>(R.id.apply_filter_btn)
 
-        // Pre-fill current filters
         filterDestination?.let { destEt.setText(it) }
         filterAge?.let { ageEt.setText(it.toString()) }
         filterCity?.let { cityEt.setText(it) }
@@ -140,7 +131,8 @@ class MatchingFragment : Fragment() {
     }
 
     private fun loadCurrentUserData(callback: () -> Unit) {
-        database.getReference("users").child(currentUserId).addListenerForSingleValueEvent(object : ValueEventListener {
+        // FIXED: Changed "users" to "hikers"
+        database.getReference("hikers").child(currentUserId).addListenerForSingleValueEvent(object : ValueEventListener {
             override fun onDataChange(snapshot: DataSnapshot) {
                 if (!isAdded) return
                 val skillStr = snapshot.child("skillLevel").value?.toString() ?: "Beginner"
@@ -172,7 +164,8 @@ class MatchingFragment : Fragment() {
 
     private fun loadMatchingHikers() {
         val user = currentUserProfile ?: return
-        database.getReference("users").addListenerForSingleValueEvent(object : ValueEventListener {
+        // FIXED: Changed "users" to "hikers"
+        database.getReference("hikers").addListenerForSingleValueEvent(object : ValueEventListener {
             override fun onDataChange(snapshot: DataSnapshot) {
                 if (!isAdded) return
                 val candidates = mutableListOf<HikerProfile>()
@@ -182,13 +175,6 @@ class MatchingFragment : Fragment() {
                     if (id == currentUserId) continue
 
                     val dest = userSnapshot.child("destination").value?.toString() ?: ""
-                    
-                    // Loosen destination filter: if either is empty, or they match, or if no filter set
-                    val targetDest = filterDestination ?: user.destination
-                    if (targetDest.isNotEmpty() && dest.isNotEmpty() && !dest.contains(targetDest, ignoreCase = true) && !targetDest.contains(dest, ignoreCase = true)) {
-                         // Don't hard skip, let KNN calculate distance penalty instead
-                    }
-
                     val gender = userSnapshot.child("gender").value?.toString() ?: "Unknown"
                     if (filterGender != null && gender != filterGender) continue
 
@@ -225,7 +211,7 @@ class MatchingFragment : Fragment() {
                     ))
                 }
 
-                matchedUsers = knnMatcher.findMatches(user, candidates, k = 20).toMutableList()
+                matchedUsers = knnMatcher.findMatches(user, candidates, k = 20).map { it.first }.toMutableList()
                 displayNextMatch()
             }
 
@@ -278,28 +264,23 @@ class MatchingFragment : Fragment() {
     }
 
     private fun saveLike(targetUserId: String, targetUserName: String) {
-        val likeData = mapOf("timestamp" to ServerValue.TIMESTAMP)
-        database.getReference("likes").child(currentUserId).child(targetUserId).setValue(likeData)
-            .addOnSuccessListener {
-                Toast.makeText(requireContext(), "Connection request sent to $targetUserName!", Toast.LENGTH_SHORT).show()
-                checkIfMatch(targetUserId)
-                currentMatchIndex++
-                displayNextMatch()
-            }
-    }
-
-    private fun checkIfMatch(targetUserId: String) {
-        database.getReference("likes").child(targetUserId).child(currentUserId).get().addOnSuccessListener { snapshot ->
-            if (snapshot.exists()) {
-                Toast.makeText(requireContext(), "It's a Match! 🤝 Check your messages.", Toast.LENGTH_LONG).show()
-                val chatRoomId = if (currentUserId < targetUserId) "${currentUserId}_${targetUserId}" else "${targetUserId}_${currentUserId}"
-                database.getReference("chats").child(chatRoomId).child("status").setValue("active")
-            }
+        val likeRef = database.getReference("likes").child(currentUserId).child(targetUserId)
+        likeRef.setValue(true).addOnSuccessListener {
+            checkMatch(targetUserId, targetUserName)
         }
     }
 
-    override fun onDestroyView() {
-        super.onDestroyView()
-        _binding = null
+    private fun checkMatch(targetUserId: String, targetUserName: String) {
+        database.getReference("likes").child(targetUserId).child(currentUserId)
+            .addListenerForSingleValueEvent(object : ValueEventListener {
+                override fun onDataChange(snapshot: DataSnapshot) {
+                    if (snapshot.exists()) {
+                        Toast.makeText(requireContext(), "It's a Match with $targetUserName!", Toast.LENGTH_LONG).show()
+                    }
+                    currentMatchIndex++
+                    displayNextMatch()
+                }
+                override fun onCancelled(error: DatabaseError) {}
+            })
     }
 }

@@ -1,4 +1,4 @@
-package com.example.sabaygala.models
+package com.sabaygala.app.models
 
 data class Comment(
     val commentId: String = "",

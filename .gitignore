@@ -13,3 +13,9 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Keystore / Signing files
+*.jks
+*.keystore
+*.p12
+node_modules/

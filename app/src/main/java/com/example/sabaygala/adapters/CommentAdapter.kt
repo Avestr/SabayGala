@@ -1,4 +1,4 @@
-package com.example.sabaygala.adapters
+package com.sabaygala.app.adapters
 
 import android.view.LayoutInflater
 import android.view.View
@@ -7,8 +7,8 @@ import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
-import com.example.sabaygala.R
-import com.example.sabaygala.models.Comment
+import com.sabaygala.app.R
+import com.sabaygala.app.models.Comment
 
 class CommentAdapter(
     private var comments: List<Comment>,

@@ -1,21 +1,39 @@
-package com.example.sabaygala.algorithms
+package com.sabaygala.app.algorithms
 
-import com.example.sabaygala.models.TrailEdge
-import com.example.sabaygala.models.TrailNode
+import com.sabaygala.app.models.TrailEdge
+import com.sabaygala.app.models.TrailNode
 import java.util.PriorityQueue
 
 /**
- * Implementation of Dijkstra's Algorithm to find the safest and shortest path
- * through the mountain trails.
+ * Enhanced Dijkstra's Algorithm that considers distance, difficulty, AND hazard levels (Safety).
+ * It implements a "Fail-Safe" mechanism that always finds the least dangerous path, 
+ * even if primary routes are blocked.
  */
-class DijkstraAlgorithm(private val nodes: List<TrailNode>, private val edges: List<TrailEdge>) {
+class DijkstraAlgorithm(private val nodes: List<TrailNode>, edges: List<TrailEdge>) {
 
     private val adjacencyList = mutableMapOf<String, MutableList<Edge>>()
+
+    companion object {
+        // Multiplier above which a segment is considered "Blocked"
+        private const val BLOCKED_THRESHOLD = 50.0
+        // Extreme penalty to ensure blocked routes are only taken as a last resort
+        private const val BLOCKED_PENALTY = 1000000.0
+    }
 
     init {
         // Build the graph: Edges are bidirectional in hiking trails
         for (edge in edges) {
-            val weight = edge.distanceMeters * edge.difficultyMultiplier
+            // WEIGHT = DISTANCE * DIFFICULTY * HAZARD
+            // If hazardMultiplier is extremely high (BLOCKED), we apply a massive penalty
+            // but keep it finite so Dijkstra can still find a path if no other exists.
+            val hazardWeight = if (edge.hazardMultiplier >= BLOCKED_THRESHOLD) {
+                edge.hazardMultiplier * BLOCKED_PENALTY
+            } else {
+                edge.hazardMultiplier
+            }
+
+            val weight = edge.distanceMeters * edge.difficultyMultiplier * hazardWeight
+            
             adjacencyList.getOrPut(edge.startNodeId) { mutableListOf() }.add(Edge(edge.endNodeId, weight))
             adjacencyList.getOrPut(edge.endNodeId) { mutableListOf() }.add(Edge(edge.startNodeId, weight))
         }
@@ -28,6 +46,8 @@ class DijkstraAlgorithm(private val nodes: List<TrailNode>, private val edges: L
      * @return List of TrailNodes representing the path, or empty list if no path exists.
      */
     fun findPath(startNodeId: String, endNodeId: String): List<TrailNode> {
+        if (startNodeId == endNodeId) return nodes.filter { it.id == startNodeId }
+
         val distances = mutableMapOf<String, Double>().withDefault { Double.MAX_VALUE }
         val previousNodes = mutableMapOf<String, String?>()
         val priorityQueue = PriorityQueue<NodeDistance>(compareBy { it.distance })
@@ -58,7 +78,7 @@ class DijkstraAlgorithm(private val nodes: List<TrailNode>, private val edges: L
         val path = mutableListOf<TrailNode>()
         var currentId: String? = endNodeId
         
-        // If the end node was never reached, return empty
+        // Check if a path to the endNode actually exists
         if (!previousNodes.containsKey(endNodeId) && nodes.none { it.id == endNodeId }) return emptyList()
 
         while (currentId != null) {
@@ -66,6 +86,7 @@ class DijkstraAlgorithm(private val nodes: List<TrailNode>, private val edges: L
             currentId = previousNodes[currentId]
         }
         
+        // If the path doesn't start with the start node (implicit by previousNodes check), return empty
         return if (path.lastOrNull()?.id != null) path.reversed() else emptyList()
     }
 

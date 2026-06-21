@@ -1,22 +1,18 @@
-package com.example.sabaygala.fragments
+package com.sabaygala.app.fragments
 
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
-import androidx.fragment.app.Fragment
-import com.example.sabaygala.R
-import com.example.sabaygala.databinding.FragmentSafetyBinding
+import com.sabaygala.app.R
+import com.sabaygala.app.databinding.FragmentSafetyDashboardBinding
+import com.sabaygala.app.ui.BaseFragment
 
-class SafetyDashboardFragment : Fragment() {
-
-    private var _binding: FragmentSafetyBinding? = null
-    private val binding get() = _binding!!
+class SafetyDashboardFragment : BaseFragment<FragmentSafetyDashboardBinding>(FragmentSafetyDashboardBinding::inflate) {
 
     private data class Hotline(val name: String, val numbers: String, val logoResId: Int)
 
@@ -44,23 +40,14 @@ class SafetyDashboardFragment : Fragment() {
            • Extra food
            • Extra water
            • Extra clothes
-        3. Check weather and make a storm plan
-        4. Hydrate smart (and plan for heat)
-        5. Treat water if you don't know it's safe
-        6. Respect wildlife distance rules
-        7. Have real navigation, not just a phone
-        8. Wear the right footwear and prevent blisters
-        9. Guard against ticks and biting insects
-        10. If you get lost or injured, don't panic—stay put and signal
+        3. Hydrate smart (and plan for heat)
+        4. Treat water if you don't know it's safe
+        5. Respect wildlife distance rules
+        6. Have real navigation, not just a phone
+        7. Wear the right footwear and prevent blisters
+        8. Guard against ticks and biting insects
+        9. If you get lost or injured, don't panic—stay put and signal
     """.trimIndent()
-
-    override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
-        savedInstanceState: Bundle?
-    ): View {
-        _binding = FragmentSafetyBinding.inflate(inflater, container, false)
-        return binding.root
-    }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -83,7 +70,6 @@ class SafetyDashboardFragment : Fragment() {
             
             val ivLogo = itemView.findViewById<ImageView>(R.id.iv_hotline_logo)
             ivLogo.setImageResource(hotline.logoResId)
-            // Remove tint since these are full-color logos
             ivLogo.imageTintList = null
 
             itemView.setOnClickListener {
@@ -103,10 +89,5 @@ class SafetyDashboardFragment : Fragment() {
             .setMessage(safetyTips)
             .setPositiveButton("Got it", null)
             .show()
-    }
-
-    override fun onDestroyView() {
-        super.onDestroyView()
-        _binding = null
     }
 }

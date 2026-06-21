@@ -1,9 +1,10 @@
-package com.example.sabaygala.services
+package com.sabaygala.app.services
 
 import android.annotation.SuppressLint
 import android.app.*
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ServiceInfo
 import android.location.Location
 import android.os.Build
 import android.os.IBinder
@@ -11,17 +12,27 @@ import android.os.Looper
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.work.*
-import com.example.sabaygala.MainActivity
-import com.example.sabaygala.R
-import com.example.sabaygala.algorithms.DijkstraAlgorithm
-import com.example.sabaygala.data.TrailDatabase
-import com.example.sabaygala.models.TrailNode
+import com.sabaygala.app.MainActivity
+import com.sabaygala.app.R
+import com.sabaygala.app.algorithms.DijkstraAlgorithm
+import com.sabaygala.app.data.TrailDatabase
+import com.sabaygala.app.models.TrailNode
+import com.sabaygala.app.models.TrailEdge
 import com.google.android.gms.location.*
+import com.google.android.gms.maps.model.LatLng
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.FirebaseDatabase
+import com.google.firebase.database.ServerValue
+import com.google.maps.android.SphericalUtil
 import kotlinx.coroutines.*
+import java.text.SimpleDateFormat
+import java.util.*
 import java.util.concurrent.TimeUnit
 
+/**
+ * Universal Tracking Service for both Hikers and Admins.
+ * Handles background location updates, route deviation alerts, and safety monitoring.
+ */
 class TrackingService : Service() {
 
     private lateinit var fusedLocationProviderClient: FusedLocationProviderClient
@@ -35,11 +46,20 @@ class TrackingService : Service() {
     private var currentPath: List<TrailNode> = emptyList()
     private val deviationThresholdMeters = 50.0 
     
-    // Inactivity Tracking
     private var lastLocation: Location? = null
     private var lastMovementTime = System.currentTimeMillis()
     private val inactivityThresholdMillis = 15 * 60 * 1000 // 15 minutes
-    private val movementMinDistance = 5.0 // 5 meters
+    private val movementMinDistance = 5.0
+    
+    // Abnormal Pacing Detection Constants
+    private val paceCheckIntervalMillis = 10 * 60 * 1000 // Check every 10 mins
+    private var lastPaceCheckTime = System.currentTimeMillis()
+    private val minimumSafeSpeedMps = 0.3 // Approx 1km/h - anything lower is "abnormal" for an active hike
+
+    private var activeTrailId: String? = null
+    private var activeTrailName: String? = null
+    private var startTime: Long = 0
+    private var totalDistance: Double = 0.0
 
     companion object {
         const val CHANNEL_ID = "tracking_channel"
@@ -59,24 +79,37 @@ class TrackingService : Service() {
                     updateLocationInFirebase(location)
                     checkRouteDeviation(location)
                     checkInactivity(location)
+                    checkAbnormalPacing(location)
                 }
             }
         }
         
-        loadActiveTrail()
         scheduleSmsWorker()
     }
 
-    private fun loadActiveTrail() {
+    private fun loadActiveTrail(trailId: String?) {
         serviceScope.launch {
-            val db = TrailDatabase.getDatabase(applicationContext).trailDao()
-            val nodes = db.getAllNodes().map { TrailNode(it.id, it.name, it.latitude, it.longitude, it.isCheckpoint, it.description) }
-            val edges = db.getAllEdges().map { com.example.sabaygala.models.TrailEdge(it.startNodeId, it.endNodeId, it.distanceMeters, it.difficultyMultiplier) }
-            
-            if (nodes.isNotEmpty() && edges.isNotEmpty()) {
-                val algorithm = DijkstraAlgorithm(nodes, edges)
-                currentPath = algorithm.findPath(nodes.first().id, nodes.last().id)
-                setupGeofences(nodes.filter { it.isCheckpoint })
+            try {
+                val db = TrailDatabase.getDatabase(applicationContext).trailDao()
+                val nodes = db.getAllNodes().map { TrailNode(it.id, it.name, it.latitude, it.longitude, it.isCheckpoint, it.description) }
+                val edges = db.getAllEdges().map { 
+                    TrailEdge(
+                        it.startNodeId, 
+                        it.endNodeId, 
+                        it.distanceMeters, 
+                        it.difficultyMultiplier,
+                        it.hazardMultiplier
+                    ) 
+                }
+                
+                if (nodes.isNotEmpty() && edges.isNotEmpty()) {
+                    val algorithm = DijkstraAlgorithm(nodes, edges)
+                    currentPath = algorithm.findPath(nodes.first().id, nodes.last().id)
+                    totalDistance = SphericalUtil.computeLength(currentPath.map { LatLng(it.latitude, it.longitude) })
+                    setupGeofences(nodes.filter { it.isCheckpoint })
+                }
+            } catch (e: Exception) {
+                Log.e("TrackingService", "Error loading trail data: ${e.message}")
             }
         }
     }
@@ -104,7 +137,7 @@ class TrackingService : Service() {
         val geofenceList = checkpoints.map {
             Geofence.Builder()
                 .setRequestId(it.id)
-                .setCircularRegion(it.latitude, it.longitude, 30f) 
+                .setCircularRegion(it.latitude, it.longitude, 50f) 
                 .setExpirationDuration(Geofence.NEVER_EXPIRE)
                 .setTransitionTypes(Geofence.GEOFENCE_TRANSITION_ENTER)
                 .build()
@@ -157,8 +190,23 @@ class TrackingService : Service() {
         } else {
             val elapsed = System.currentTimeMillis() - lastMovementTime
             if (elapsed > inactivityThresholdMillis) {
-                sendSafetyAlert("Inactivity Detected! Are you okay? Tap the emergency button if you need help.")
+                sendSafetyAlert("Inactivity Detected! Are you okay?")
             }
+        }
+    }
+
+    /**
+     * Requirement: Abnormal Pacing Detection (Phase 6)
+     * Detects if the hiker is moving significantly slower than a safe threshold 
+     * for a sustained period, indicating exhaustion or injury.
+     */
+    private fun checkAbnormalPacing(currentLocation: Location) {
+        val currentTime = System.currentTimeMillis()
+        if (currentTime - lastPaceCheckTime < paceCheckIntervalMillis) return
+
+        if (currentLocation.hasSpeed() && currentLocation.speed < minimumSafeSpeedMps && currentLocation.speed > 0) {
+            sendSafetyAlert("Abnormal Pacing Detected: You are moving very slowly. Do you need assistance?")
+            lastPaceCheckTime = currentTime
         }
     }
 
@@ -169,10 +217,20 @@ class TrackingService : Service() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        activeTrailId = intent?.getStringExtra("trailId")
+        activeTrailName = intent?.getStringExtra("trailName")
+        startTime = intent?.getLongExtra("startTime", System.currentTimeMillis()) ?: System.currentTimeMillis()
+        
         createNotificationChannel()
-        val notification = createNotification("Hike is active. Monitoring your safety...")
-        startForeground(NOTIFICATION_ID, notification)
+        val notification = createNotification("SabayGala Safety Monitor is active" + (if (activeTrailName != null) " on $activeTrailName" else ""))
+        
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION)
+        } else {
+            startForeground(NOTIFICATION_ID, notification)
+        }
 
+        loadActiveTrail(activeTrailId)
         startLocationUpdates()
         isTracking = true
         return START_STICKY
@@ -180,8 +238,8 @@ class TrackingService : Service() {
 
     @SuppressLint("MissingPermission")
     private fun startLocationUpdates() {
-        val locationRequest = LocationRequest.Builder(Priority.PRIORITY_HIGH_ACCURACY, 5000)
-            .setMinUpdateIntervalMillis(2000)
+        val locationRequest = LocationRequest.Builder(Priority.PRIORITY_HIGH_ACCURACY, 30000) 
+            .setMinUpdateIntervalMillis(15000)
             .build()
 
         fusedLocationProviderClient.requestLocationUpdates(
@@ -192,13 +250,63 @@ class TrackingService : Service() {
     }
 
     private fun updateLocationInFirebase(location: Location) {
-        val userId = auth.currentUser?.uid ?: return
-        val locationData = mapOf(
-            "latitude" to location.latitude,
-            "longitude" to location.longitude,
-            "timestamp" to System.currentTimeMillis()
+        val user = auth.currentUser ?: return
+        val userId = user.uid
+        
+        database.child("active_hikes").child(userId).onDisconnect().removeValue()
+
+        val distanceCovered = calculateDistanceCovered(location)
+        val estimatedFinish = calculateETA(location, distanceCovered)
+
+        val hikerData = mutableMapOf(
+            "fullname" to (user.displayName ?: "Active Hiker"),
+            "trailName" to (activeTrailName ?: "Unknown Trail"),
+            "lat" to location.latitude,
+            "lon" to location.longitude,
+            "elevation" to location.altitude.toInt(),
+            "startTime" to startTime,
+            "distanceCovered" to distanceCovered.toInt(),
+            "totalDistance" to totalDistance.toInt(),
+            "estimatedFinish" to estimatedFinish,
+            "status" to "ACTIVE",
+            "profileImageUrl" to (user.photoUrl?.toString() ?: ""),
+            "timestamp" to ServerValue.TIMESTAMP,
+            "role" to "active_user"
         )
-        database.child("active_hikes").child(userId).child("current_location").setValue(locationData)
+        
+        activeTrailId?.let { hikerData["trailId"] = it }
+
+        database.child("hikers").child(userId).updateChildren(hikerData)
+        database.child("active_hikes").child(userId).updateChildren(hikerData)
+    }
+
+    private fun calculateDistanceCovered(location: Location): Double {
+        if (currentPath.isEmpty()) return 0.0
+        val currentLatLng = LatLng(location.latitude, location.longitude)
+        val pathLatLngs = currentPath.map { LatLng(it.latitude, it.longitude) }
+        
+        var minDistance = Double.MAX_VALUE
+        var closestIndex = 0
+        for (i in pathLatLngs.indices) {
+            val d = SphericalUtil.computeDistanceBetween(currentLatLng, pathLatLngs[i])
+            if (d < minDistance) {
+                minDistance = d
+                closestIndex = i
+            }
+        }
+        return SphericalUtil.computeLength(pathLatLngs.subList(0, closestIndex + 1))
+    }
+
+    private fun calculateETA(location: Location, distanceCovered: Double): String {
+        val remainingDistance = totalDistance - distanceCovered
+        if (remainingDistance <= 0) return "Arrived"
+        
+        val speedMps = if (location.speed > 0.5) location.speed.toDouble() else 0.97 
+        val secondsToFinish = (remainingDistance / speedMps).toLong()
+        
+        val finishTime = System.currentTimeMillis() + (secondsToFinish * 1000)
+        val sdf = SimpleDateFormat("hh:mm a", Locale.getDefault())
+        return sdf.format(Date(finishTime))
     }
 
     private fun createNotification(contentText: String): Notification {
@@ -209,7 +317,7 @@ class TrackingService : Service() {
         )
 
         return NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle("SabayGala Safety Monitor")
+            .setContentTitle("SabayGala Active Monitor")
             .setContentText(contentText)
             .setSmallIcon(R.drawable.ic_shield_24dp)
             .setContentIntent(pendingIntent)
@@ -233,6 +341,16 @@ class TrackingService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onDestroy() {
+        val userId = auth.currentUser?.uid
+        if (userId != null) {
+            database.child("active_hikes").child(userId).removeValue()
+            database.child("hikers").child(userId).child("status").get().addOnSuccessListener { 
+                if (it.value != "SOS") {
+                    database.child("hikers").child(userId).child("status").setValue("COMPLETED")
+                }
+            }
+        }
+
         super.onDestroy()
         serviceScope.cancel()
         fusedLocationProviderClient.removeLocationUpdates(locationCallback)

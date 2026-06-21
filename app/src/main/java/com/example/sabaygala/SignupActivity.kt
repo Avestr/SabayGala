@@ -1,4 +1,4 @@
-package com.example.sabaygala
+package com.sabaygala.app
 
 import android.content.Intent
 import android.os.Bundle
@@ -9,7 +9,7 @@ import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
-import com.example.sabaygala.data.TrailDatabase
+import com.sabaygala.app.data.TrailDatabase
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.userProfileChangeRequest
 import com.google.firebase.database.FirebaseDatabase
@@ -21,7 +21,10 @@ class SignupActivity : AppCompatActivity() {
 
     private lateinit var auth: FirebaseAuth
     private lateinit var database: FirebaseDatabase
-    private val DB_URL = "https://sabaygala-default-rtdb.asia-southeast1.firebasedatabase.app/"
+
+    companion object {
+        private const val DB_URL = "https://sabaygala-default-rtdb.asia-southeast1.firebasedatabase.app"
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -32,7 +35,10 @@ class SignupActivity : AppCompatActivity() {
 
         val fullnameInput = findViewById<EditText>(R.id.signup_fullname)
         val emailInput = findViewById<EditText>(R.id.signup_email)
+        val phoneInput = findViewById<EditText>(R.id.signup_phone)
         val ageInput = findViewById<EditText>(R.id.signup_age)
+        val emergencyNameInput = findViewById<EditText>(R.id.signup_emergency_name)
+        val emergencyPhoneInput = findViewById<EditText>(R.id.signup_emergency_phone)
         val locationInput = findViewById<EditText>(R.id.signup_location)
         val passwordInput = findViewById<EditText>(R.id.signup_password)
         val confirmPasswordInput = findViewById<EditText>(R.id.signup_confirm_password)
@@ -43,7 +49,6 @@ class SignupActivity : AppCompatActivity() {
         val signupBtn = findViewById<Button>(R.id.signup_btn)
         val loginLink = findViewById<android.widget.TextView>(R.id.login_link)
 
-        // Setup Spinners
         setupSpinner(genderSpinner, arrayOf("Male", "Female", "Other"))
         loadDestinations(destinationSpinner)
         setupSpinner(skillLevelSpinner, arrayOf("Beginner", "Intermediate", "Advanced"))
@@ -51,7 +56,10 @@ class SignupActivity : AppCompatActivity() {
         signupBtn.setOnClickListener {
             val fullname = fullnameInput.text.toString().trim()
             val email = emailInput.text.toString().trim()
-            val age = ageInput.text.toString().trim()
+            val phone = phoneInput.text.toString().trim()
+            val ageStr = ageInput.text.toString().trim()
+            val emergencyName = emergencyNameInput.text.toString().trim()
+            val emergencyPhone = emergencyPhoneInput.text.toString().trim()
             val location = locationInput.text.toString().trim()
             val password = passwordInput.text.toString().trim()
             val confirmPassword = confirmPasswordInput.text.toString().trim()
@@ -59,8 +67,15 @@ class SignupActivity : AppCompatActivity() {
             val destination = destinationSpinner.selectedItem?.toString() ?: ""
             val skillLevel = skillLevelSpinner.selectedItem.toString()
 
-            if (fullname.isEmpty() || email.isEmpty() || password.isEmpty() || age.isEmpty() || location.isEmpty()) {
+            if (fullname.isEmpty() || email.isEmpty() || password.isEmpty() || ageStr.isEmpty() || 
+                location.isEmpty() || phone.isEmpty() || emergencyName.isEmpty() || emergencyPhone.isEmpty()) {
                 Toast.makeText(this, "Please fill all fields", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            val age = ageStr.toIntOrNull() ?: 0
+            if (age < 18) {
+                Toast.makeText(this, "You must be at least 18 years old.", Toast.LENGTH_LONG).show()
                 return@setOnClickListener
             }
 
@@ -69,44 +84,37 @@ class SignupActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            if (password.length < 6) {
-                Toast.makeText(this, "Password must be at least 6 characters", Toast.LENGTH_SHORT).show()
-                return@setOnClickListener
-            }
+            // Fixed Node Name: "hikers" to match database structure
+            val nodeName = "hikers"
 
-            // Create Firebase account
             auth.createUserWithEmailAndPassword(email, password).addOnCompleteListener { task ->
                 if (task.isSuccessful) {
                     val user = auth.currentUser ?: return@addOnCompleteListener
                     val userId = user.uid
 
-                    // Update Firebase Auth Profile Name immediately
-                    val profileUpdates = userProfileChangeRequest {
-                        displayName = fullname
-                    }
+                    val profileUpdates = userProfileChangeRequest { displayName = fullname }
                     user.updateProfile(profileUpdates)
 
-                    // Save user profile to Realtime Database
-                    val userProfile = mapOf(
+                    val userProfile = mapOf<String, Any>(
                         "fullname" to fullname,
                         "email" to email,
+                        "phone" to phone,
                         "age" to age,
                         "gender" to gender,
+                        "emergencyContactName" to emergencyName,
+                        "emergencyContactPhone" to emergencyPhone,
                         "locationFrom" to location,
                         "destination" to destination,
                         "skillLevel" to skillLevel,
-                        "caption" to "Nature lover 🌿",
+                        "role" to "hiker",
                         "userId" to userId
                     )
 
-                    database.getReference("users").child(userId).setValue(userProfile).addOnCompleteListener { profileTask ->
+                    database.getReference(nodeName).child(userId).setValue(userProfile).addOnCompleteListener { profileTask ->
                         if (profileTask.isSuccessful) {
-                            Toast.makeText(this, "Account created successfully!", Toast.LENGTH_SHORT).show()
-                            val intent = Intent(this, MainActivity::class.java)
-                            startActivity(intent)
+                            Toast.makeText(this, "Hiker Account Created!", Toast.LENGTH_LONG).show()
+                            startActivity(Intent(this, LoginActivity::class.java))
                             finish()
-                        } else {
-                            Toast.makeText(this, "Error saving profile to database", Toast.LENGTH_SHORT).show()
                         }
                     }
                 } else {
@@ -116,8 +124,7 @@ class SignupActivity : AppCompatActivity() {
         }
 
         loginLink.setOnClickListener {
-            val intent = Intent(this, LoginActivity::class.java)
-            startActivity(intent)
+            startActivity(Intent(this, LoginActivity::class.java))
             finish()
         }
     }
@@ -125,14 +132,10 @@ class SignupActivity : AppCompatActivity() {
     private fun loadDestinations(spinner: Spinner) {
         lifecycleScope.launch(Dispatchers.IO) {
             val db = TrailDatabase.getDatabase(applicationContext).trailDao()
-            val trails = db.getAllTrailsWithNodesAndEdges()
+            val trails = db.getAllTrailsWithNodesAndEdges().filter { it.trail.isValidated }
             val trailNames = trails.map { it.trail.name }.toMutableList()
-            if (trailNames.isEmpty()) {
-                trailNames.add("Mount Tarak Ridge")
-            }
-            withContext(Dispatchers.Main) {
-                setupSpinner(spinner, trailNames.toTypedArray())
-            }
+            if (trailNames.isEmpty()) trailNames.add("Mount Tarak Ridge")
+            withContext(Dispatchers.Main) { setupSpinner(spinner, trailNames.toTypedArray()) }
         }
     }
 

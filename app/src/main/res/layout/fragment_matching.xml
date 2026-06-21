@@ -18,7 +18,8 @@
             android:layout_height="?attr/actionBarSize"
             android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
             app:title="Find Hiking Partners"
-            app:titleTextColor="@android:color/white">
+            app:titleTextColor="@android:color/white"
+            app:navigationIcon="@drawable/ic_arrow_back">
 
             <ImageButton
                 android:id="@+id/filter_btn"

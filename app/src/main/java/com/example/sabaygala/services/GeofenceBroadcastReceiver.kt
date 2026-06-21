@@ -1,4 +1,4 @@
-package com.example.sabaygala.services
+package com.sabaygala.app.services
 
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -9,15 +9,36 @@ import android.content.Intent
 import android.os.Build
 import android.util.Log
 import androidx.core.app.NotificationCompat
-import com.example.sabaygala.MainActivity
-import com.example.sabaygala.R
+import com.sabaygala.app.MainActivity
+import com.sabaygala.app.R
 import com.google.android.gms.location.Geofence
 import com.google.android.gms.location.GeofencingEvent
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.database.DataSnapshot
+import com.google.firebase.database.DatabaseError
 import com.google.firebase.database.FirebaseDatabase
 import com.google.firebase.database.ServerValue
+import com.google.firebase.database.ValueEventListener
 
+/**
+ * Receiver for geofencing events. 
+ * Handles transitions like entering a geofenced area (checkpoints), 
+ * updates hiker progress, and awards achievement badges.
+ */
 class GeofenceBroadcastReceiver : BroadcastReceiver() {
+
+    private val DB_URL = "https://sabaygala-default-rtdb.asia-southeast1.firebasedatabase.app"
+
+    companion object {
+        private val SUMMIT_BADGES = mapOf(
+            "tarak_4" to "Tarak Peak Conqueror",
+            "natib_4" to "Mount Natib Summit Master",
+            "pantingan_3" to "Pantingan Peak Hero",
+            "samat_2" to "Shrine of Valor Pilgrim",
+            "traverse_2" to "Mariveles Peaks Pioneer",
+            "traverse_3" to "Mariveles Peaks Pioneer"
+        )
+    }
 
     override fun onReceive(context: Context, intent: Intent) {
         val geofencingEvent = GeofencingEvent.fromIntent(intent) ?: return
@@ -27,32 +48,79 @@ class GeofenceBroadcastReceiver : BroadcastReceiver() {
             return
         }
 
-        val transitionType = geofencingEvent.geofenceTransition
-
-        if (transitionType == Geofence.GEOFENCE_TRANSITION_ENTER) {
+        if (geofencingEvent.geofenceTransition == Geofence.GEOFENCE_TRANSITION_ENTER) {
             val triggeringGeofences = geofencingEvent.triggeringGeofences ?: return
-            
             for (geofence in triggeringGeofences) {
                 val checkpointId = geofence.requestId
-                Log.d("GeofenceReceiver", "Hiker entered Checkpoint: $checkpointId")
-                
                 updateFirebaseCheckIn(checkpointId)
+                checkAndAwardBadge(context, checkpointId)
                 sendCheckpointNotification(context, checkpointId)
             }
         }
     }
 
-    private fun updateFirebaseCheckIn(checkpointId: String) {
+    private fun updateFirebaseCheckIn(checkpointName: String) {
         val userId = FirebaseAuth.getInstance().currentUser?.uid ?: return
-        val db = FirebaseDatabase.getInstance("https://sabaygala-default-rtdb.asia-southeast1.firebasedatabase.app/").reference
+        val db = FirebaseDatabase.getInstance(DB_URL).reference
         
         val checkInData = mapOf(
-            "lastCheckpointId" to checkpointId,
+            "lastCheckpoint" to checkpointName,
             "lastCheckInTime" to ServerValue.TIMESTAMP,
-            "status" to "safe"
+            "status" to "ACTIVE"
         )
         
+        // FIXED: Changed "users" to "hikers"
+        db.child("hikers").child(userId).updateChildren(checkInData)
         db.child("active_hikes").child(userId).updateChildren(checkInData)
+            .addOnSuccessListener { Log.d("GeofenceReceiver", "Checkpoint updated: $checkpointName") }
+    }
+
+    private fun checkAndAwardBadge(context: Context, checkpointId: String) {
+        val badgeName = SUMMIT_BADGES[checkpointId] ?: return
+        val userId = FirebaseAuth.getInstance().currentUser?.uid ?: return
+        val db = FirebaseDatabase.getInstance(DB_URL).reference
+        
+        // FIXED: Changed "users" to "hikers"
+        val userAchievementsRef = db.child("hikers").child(userId).child("achievements")
+        
+        userAchievementsRef.addListenerForSingleValueEvent(object : ValueEventListener {
+            override fun onDataChange(snapshot: DataSnapshot) {
+                val achievements = mutableListOf<String>()
+                if (snapshot.exists()) {
+                    snapshot.children.forEach { it.value?.toString()?.let { badge -> achievements.add(badge) } }
+                }
+                
+                if (!achievements.contains(badgeName)) {
+                    achievements.add(badgeName)
+                    userAchievementsRef.setValue(achievements).addOnSuccessListener {
+                        sendBadgeNotification(context, badgeName)
+                    }
+                }
+            }
+            override fun onCancelled(error: DatabaseError) {
+                Log.e("GeofenceReceiver", "Badge check failed: ${error.message}")
+            }
+        })
+    }
+
+    private fun sendBadgeNotification(context: Context, badgeName: String) {
+        val channelId = "achievement_channel"
+        val notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val channel = NotificationChannel(channelId, "Achievements", NotificationManager.IMPORTANCE_HIGH)
+            notificationManager.createNotificationChannel(channel)
+        }
+
+        val notification = NotificationCompat.Builder(context, channelId)
+            .setSmallIcon(R.drawable.ic_shield_24dp)
+            .setContentTitle("🏆 New Achievement Unlocked!")
+            .setContentText("Congratulations! You've earned the '$badgeName' badge.")
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setAutoCancel(true)
+            .build()
+
+        notificationManager.notify(badgeName.hashCode(), notification)
     }
 
     private fun sendCheckpointNotification(context: Context, checkpointId: String) {
@@ -60,18 +128,18 @@ class GeofenceBroadcastReceiver : BroadcastReceiver() {
         val notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val channel = NotificationChannel(channelId, "Checkpoint Alerts", NotificationManager.IMPORTANCE_DEFAULT)
+            val channel = NotificationChannel(channelId, "Checkpoint Alerts", NotificationManager.IMPORTANCE_HIGH)
             notificationManager.createNotificationChannel(channel)
         }
 
         val intent = Intent(context, MainActivity::class.java)
-        val pendingIntent = PendingIntent.getActivity(context, 0, intent, PendingIntent.FLAG_IMMUTABLE)
+        val pendingIntent = PendingIntent.getActivity(context, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
 
         val notification = NotificationCompat.Builder(context, channelId)
             .setSmallIcon(R.drawable.ic_shield_24dp)
-            .setContentTitle("Checkpoint Reached!")
-            .setContentText("You have successfully reached a checkpoint. Your progress has been updated.")
-            .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+            .setContentTitle("🚩 Checkpoint Reached!")
+            .setContentText("You've successfully reached $checkpointId.")
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setContentIntent(pendingIntent)
             .setAutoCancel(true)
             .build()

@@ -67,15 +67,6 @@
                 app:tint="#FFFFFF" />
 
             <ImageView
-                android:id="@+id/action_notifications"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:layout_marginEnd="16dp"
-                android:contentDescription="Notifications"
-                android:src="@drawable/ic_notifications"
-                app:tint="#FFFFFF" />
-
-            <ImageView
                 android:id="@+id/action_settings"
                 android:layout_width="24dp"
                 android:layout_height="24dp"
@@ -86,7 +77,27 @@
         </LinearLayout>
     </androidx.appcompat.widget.Toolbar>
 
-    <!-- Post Composer -->
+    <!-- TAB SELECTOR -->
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/tab_layout_feed"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/forest_green"
+        app:tabTextColor="#CCFFFFFF"
+        app:tabSelectedTextColor="#FFFFFF"
+        app:tabIndicatorColor="#FFFFFF"
+        app:tabIndicatorHeight="3dp">
+        <com.google.android.material.tabs.TabItem
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Community" />
+        <com.google.android.material.tabs.TabItem
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Buddies" />
+    </com.google.android.material.tabs.TabLayout>
+
+    <!-- Simplified Post Composer -->
     <androidx.cardview.widget.CardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -109,29 +120,32 @@
                 android:background="@drawable/circle_border_green"
                 android:contentDescription="User Avatar" />
 
-            <EditText
-                android:id="@+id/post_input"
+            <!-- CHANGED: Made clickable/non-focusable to act as a trigger only -->
+            <TextView
+                android:id="@+id/post_trigger_text"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:layout_marginStart="12dp"
                 android:hint="What's on your mind?"
-                android:background="@android:drawable/editbox_background"
+                android:background="@drawable/bg_status_pill"
+                android:backgroundTint="#F0F2F5"
                 android:padding="12dp"
-                android:maxLines="3"
-                android:inputType="textMultiLine" />
+                android:textColorHint="@color/gray"
+                android:textSize="14sp" />
 
             <ImageView
-                android:id="@+id/image_picker_btn"
+                android:id="@+id/image_picker_trigger"
                 android:layout_width="32dp"
                 android:layout_height="32dp"
                 android:src="@drawable/ic_image"
                 app:tint="@color/forest_green"
                 android:padding="4dp"
+                android:layout_marginStart="8dp"
                 android:contentDescription="Pick Image" />
 
             <Button
-                android:id="@+id/post_btn"
+                android:id="@+id/post_button_trigger"
                 android:layout_width="wrap_content"
                 android:layout_height="36dp"
                 android:text="Post"

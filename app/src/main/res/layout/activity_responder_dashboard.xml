@@ -4,59 +4,103 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="#F5F5F5"
     tools:context=".ResponderDashboardActivity">
 
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/responder_toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        android:background="?attr/colorPrimary"
+        android:background="@color/forest_green"
         android:elevation="4dp"
         android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
         app:layout_constraintTop_toTopOf="parent"
-        app:title="Responder Dashboard" />
+        app:title="Bataan Rescue Command" />
 
     <!-- Placeholder for Active Hikers Map -->
     <FrameLayout
         android:id="@+id/map_container"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:background="#E0E0E0"
         app:layout_constraintBottom_toTopOf="@+id/notification_panel"
         app:layout_constraintTop_toBottomOf="@id/responder_toolbar">
+
+        <!-- In a real implementation, this would be a SupportMapFragment -->
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:src="@drawable/ic_trail_placeholder"
+            android:alpha="0.3" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:text="Active Hikers Map View" />
+            android:text="Real-time Bataan Hiker Map"
+            android:textColor="@color/gray"
+            android:textStyle="italic" />
     </FrameLayout>
 
     <!-- Notification Panel -->
     <androidx.cardview.widget.CardView
         android:id="@+id/notification_panel"
         android:layout_width="match_parent"
-        android:layout_height="200dp"
-        app:cardElevation="8dp"
+        android:layout_height="300dp"
+        app:cardCornerRadius="20dp"
+        app:cardElevation="12dp"
+        android:layout_marginBottom="-20dp"
         app:layout_constraintBottom_toBottomOf="parent">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="20dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Alert Notifications"
-                android:textStyle="bold" />
+                android:text="ACTIVE SOS ALERTS"
+                android:textColor="#D32F2F"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.1" />
+
+            <View
+                android:layout_width="40dp"
+                android:layout_height="3dp"
+                android:layout_marginTop="4dp"
+                android:background="#D32F2F" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/alert_recycler_view"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:layout_marginTop="8dp" />
+                android:layout_marginTop="12dp"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/empty_alerts_state"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:layout_width="64dp"
+                    android:layout_height="64dp"
+                    android:src="@drawable/ic_shield_24dp"
+                    app:tint="@color/gray"
+                    android:alpha="0.5" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="No active emergencies"
+                    android:textColor="@color/gray" />
+            </LinearLayout>
         </LinearLayout>
     </androidx.cardview.widget.CardView>
 
