@@ -57,8 +57,8 @@ class MapFragment : Fragment(), OnMapReadyCallback {
     private val firebaseDb = FirebaseDatabase.getInstance("https://sabaygala-default-rtdb.asia-southeast1.firebasedatabase.app/").reference
 
     private var selectedTrail: TrailWithNodesAndEdges? = null
-    private var isTracking = false
-    private var isRecording = false
+    private var isTracking = true
+    private var isRecording = true
     private var startTime: Long = 0
     private var userLocationMarker: Marker? = null
     private var trailPolyline: Polyline? = null
@@ -67,6 +67,7 @@ class MapFragment : Fragment(), OnMapReadyCallback {
     private val gearShopMarkers = mutableListOf<Marker>()
     private val currentTrailPoints = mutableListOf<LatLng>()
     
+    private var lastKnownLocation: Location? = null
     private var adminAlertListener: ValueEventListener? = null
     private var buddyTrackingListener: ValueEventListener? = null
 
@@ -109,6 +110,7 @@ class MapFragment : Fragment(), OnMapReadyCallback {
             if (ActivityCompat.checkSelfPermission(requireContext(), Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
                 fusedLocationClient.lastLocation.addOnSuccessListener { loc ->
                     loc?.let { 
+                        lastKnownLocation = it
                         val latLng = LatLng(it.latitude, it.longitude)
                         mMap.animateCamera(CameraUpdateFactory.newLatLngZoom(latLng, 15f)) 
                     }
@@ -203,7 +205,10 @@ class MapFragment : Fragment(), OnMapReadyCallback {
         if (ActivityCompat.checkSelfPermission(requireContext(), Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
             mMap.isMyLocationEnabled = true
             fusedLocationClient.lastLocation.addOnSuccessListener { location ->
-                location?.let { updateUserLocationOnMap(it) }
+                location?.let { 
+                    lastKnownLocation = it
+                    updateUserLocationOnMap(it) 
+                }
             }
             initLocationTracking()
         } else {
@@ -255,6 +260,12 @@ class MapFragment : Fragment(), OnMapReadyCallback {
             binding.trailStatusText.text = "📍 Ready to Hike"
             binding.hikingProgressContainer.visibility = View.GONE
         }
+        if (isRecording) {
+            lastKnownLocation?.let {
+                currentTrailPoints.add(LatLng(it.latitude, it.longitude))
+            }
+            // Draw the line on the map here
+        }
         if (userId.isNotEmpty()) {
             firebaseDb.child("hikers").child(userId).child("status").setValue("COMPLETED")
             firebaseDb.child("active_hikes").child(userId).removeValue()
@@ -266,6 +277,7 @@ class MapFragment : Fragment(), OnMapReadyCallback {
             override fun onLocationResult(locationResult: LocationResult) {
                 if (_binding == null) return
                 locationResult.lastLocation?.let { location ->
+                    lastKnownLocation = location
                     updateUserLocationOnMap(location)
                     if (isTracking) {
                         updateLocationInFirebase(location)
