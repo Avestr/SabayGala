@@ -64,9 +64,8 @@ class MainActivity : AppCompatActivity() {
             setupBroadcastAlertListener()
             Log.d("SabayGala", "Step 5: Broadcast Alert Listener done")
 
-            // Check for any intent extras if needed (none identified in original onCreate)
-            val sampleExtra = intent?.getStringExtra("source") ?: "none"
-            Log.d("SabayGala", "Step 6: Intent processing done (source: $sampleExtra)")
+            // Check for any intent extras if needed
+            Log.d("SabayGala", "Step 6: Intent processing done")
 
         } catch (e: Exception) {
             Log.e("MainActivity", "Startup Crash in onCreate", e)

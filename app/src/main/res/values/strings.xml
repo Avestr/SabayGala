@@ -5,6 +5,9 @@
     <string name="map_placeholder">Map View / Navigation</string>
     <string name="emergency_alert">Emergency Alert</string>
     <string name="start_active_hike">Start Active Hike</string>
+    <string name="finish_active_hike">Finish Active Hike</string>
+    <string name="start_recording">Start Recording</string>
+    <string name="stop_recording">Stop Recording</string>
     <string name="verify_checkpoint">Verify Checkpoint</string>
     <string name="match_partner_knn">Match Partner (KNN)</string>
     <string name="responder_dashboard">Responder Dashboard</string>

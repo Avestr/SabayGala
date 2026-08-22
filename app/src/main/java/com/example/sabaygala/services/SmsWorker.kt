@@ -1,9 +1,12 @@
 package com.sabaygala.app.services
 
+import android.Manifest
 import android.content.Context
+import android.content.pm.PackageManager
 import android.telephony.SmsManager
 import android.telephony.TelephonyManager
 import android.util.Log
+import androidx.core.content.ContextCompat
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 import com.sabaygala.app.data.TrailDatabase
@@ -21,6 +24,13 @@ class SmsWorker(context: Context, params: WorkerParameters) : CoroutineWorker(co
     }
 
     override suspend fun doWork(): Result = withContext(Dispatchers.IO) {
+        // Check for required permissions first
+        if (ContextCompat.checkSelfPermission(applicationContext, Manifest.permission.SEND_SMS) != PackageManager.PERMISSION_GRANTED ||
+            ContextCompat.checkSelfPermission(applicationContext, Manifest.permission.READ_PHONE_STATE) != PackageManager.PERMISSION_GRANTED) {
+            Log.e("SmsWorker", "Missing required permissions (SEND_SMS or READ_PHONE_STATE).")
+            return@withContext Result.failure()
+        }
+
         val dao = TrailDatabase.getDatabase(applicationContext).trailDao()
         val pendingSms = dao.getPendingSms()
 
@@ -28,6 +38,8 @@ class SmsWorker(context: Context, params: WorkerParameters) : CoroutineWorker(co
 
         // 1. Check for Telephony Service Availability
         val telephonyManager = applicationContext.getSystemService(Context.TELEPHONY_SERVICE) as TelephonyManager
+        
+        // networkType requires READ_PHONE_STATE
         if (telephonyManager.networkType == TelephonyManager.NETWORK_TYPE_UNKNOWN) {
             Log.w("SmsWorker", "No cellular signal detected. Deferring SMS queue.")
             return@withContext Result.retry()
