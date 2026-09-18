@@ -1,7 +1,7 @@
-package com.sabaygala.app.algorithms
+package com.example.sabaygala.algorithms
 
-import com.sabaygala.app.models.TrailEdge
-import com.sabaygala.app.models.TrailNode
+import com.example.sabaygala.models.TrailEdge
+import com.example.sabaygala.models.TrailNode
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test

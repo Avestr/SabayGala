@@ -1,4 +1,4 @@
-package com.sabaygala.app
+package com.example.sabaygala
 
 import android.content.Intent
 import android.os.Bundle
@@ -10,8 +10,8 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.setupWithNavController
-import com.sabaygala.app.data.TrailRepository
-import com.sabaygala.app.databinding.ActivityMainBinding
+import com.example.sabaygala.data.TrailRepository
+import com.example.sabaygala.databinding.ActivityMainBinding
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.DataSnapshot
 import com.google.firebase.database.DatabaseError

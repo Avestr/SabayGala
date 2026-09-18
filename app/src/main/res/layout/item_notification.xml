@@ -21,6 +21,7 @@
             android:layout_height="40dp"
             android:layout_marginEnd="16dp"
             android:src="@drawable/ic_notifications"
+            android:importantForAccessibility="no"
             app:tint="@color/forest_green" />
 
         <LinearLayout

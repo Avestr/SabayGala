@@ -4,8 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="16dp"
-    android:background="#FAF3E0">
+    android:padding="16dp">
 
     <View
         android:layout_width="40dp"
@@ -17,7 +16,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Comments"
+        android:text="@string/comments_title"
         android:textSize="18sp"
         android:textStyle="bold"
         android:textColor="#1B5E20"
@@ -41,7 +40,9 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:hint="Write a comment..."
+            android:hint="@string/hint_write_comment"
+            android:inputType="textCapSentences"
+            android:autofillHints="none"
             android:padding="12dp"
             android:background="@android:drawable/editbox_background" />
 
@@ -50,6 +51,7 @@
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:src="@android:drawable/ic_menu_send"
+            android:contentDescription="@string/desc_send_comment"
             android:background="?attr/selectableItemBackgroundBorderless"
             app:tint="#1B5E20" />
     </LinearLayout>

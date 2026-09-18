@@ -1,4 +1,4 @@
-package com.sabaygala.app.data
+package com.example.sabaygala.data
 
 import android.content.Context
 import androidx.room.Database
@@ -11,8 +11,9 @@ import androidx.room.RoomDatabase
     TrailEdgeEntity::class, 
     SmsQueueEntity::class,
     PostEntity::class,
-    BuddyEntity::class
-], version = 17, exportSchema = false)
+    BuddyEntity::class,
+    GearShopEntity::class
+], version = 18, exportSchema = false)
 abstract class TrailDatabase : RoomDatabase() {
     abstract fun trailDao(): TrailDao
 

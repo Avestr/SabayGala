@@ -10,6 +10,7 @@
         android:layout_width="32dp"
         android:layout_height="32dp"
         android:src="@drawable/ic_avatar_placeholder"
+        android:contentDescription="@string/desc_user_avatar"
         android:background="@drawable/circle_border_green" />
 
     <LinearLayout
@@ -26,7 +27,8 @@
             android:layout_height="wrap_content"
             android:textStyle="bold"
             android:textSize="12sp"
-            android:text="User Name" />
+            android:textColor="@color/dark_gray"
+            android:text="@string/user_name_placeholder" />
 
         <TextView
             android:id="@+id/comment_text"
@@ -34,6 +36,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:textSize="14sp"
-            android:text="This is a comment" />
+            android:textColor="@color/dark_gray"
+            android:text="@string/comment_placeholder" />
     </LinearLayout>
 </LinearLayout>

@@ -4,7 +4,7 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
-import com.sabaygala.app.R
+import com.example.sabaygala.R
 import com.example.sabaygala.models.Post
 
 class PostAdapter(private val posts: List<Post>) :

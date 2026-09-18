@@ -1,11 +1,11 @@
-package com.sabaygala.app.ui
+package com.example.sabaygala.ui
 
 import android.content.Context
 import android.graphics.*
 import android.util.AttributeSet
 import android.view.View
 import androidx.core.content.ContextCompat
-import com.sabaygala.app.R
+import com.example.sabaygala.R
 
 /**
  * Custom View to display a graphical elevation profile of a trail.
@@ -38,6 +38,13 @@ class ElevationProfileView @JvmOverloads constructor(
         style = Paint.Style.STROKE
         strokeWidth = 2f
         pathEffect = DashPathEffect(floatArrayOf(10f, 10f), 0f)
+    }
+
+    init {
+        // Add some dummy data for the Layout Editor Preview
+        if (isInEditMode) {
+            setElevations(listOf(100, 150, 120, 200, 180, 250, 220))
+        }
     }
 
     fun setElevations(newElevations: List<Int>) {

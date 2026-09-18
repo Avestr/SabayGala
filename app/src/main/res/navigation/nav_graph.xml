@@ -7,19 +7,19 @@
 
     <fragment
         android:id="@+id/nav_home"
-        android:name="com.sabaygala.app.fragments.HomeFragment"
+        android:name="com.example.sabaygala.fragments.HomeFragment"
         android:label="Home"
         tools:layout="@layout/fragment_home" />
 
     <fragment
         android:id="@+id/nav_matching"
-        android:name="com.sabaygala.app.fragments.MatchingFragment"
+        android:name="com.example.sabaygala.fragments.MatchingFragment"
         android:label="Matching"
         tools:layout="@layout/fragment_matching" />
 
     <fragment
         android:id="@+id/nav_map"
-        android:name="com.sabaygala.app.fragments.MapFragment"
+        android:name="com.example.sabaygala.fragments.MapFragment"
         android:label="Map"
         tools:layout="@layout/fragment_map">
         <argument
@@ -31,19 +31,19 @@
 
     <fragment
         android:id="@+id/nav_dashboard"
-        android:name="com.sabaygala.app.fragments.DashboardFragment"
+        android:name="com.example.sabaygala.fragments.DashboardFragment"
         android:label="Dashboard"
         tools:layout="@layout/fragment_dashboard" />
 
     <fragment
         android:id="@+id/nav_safety"
-        android:name="com.sabaygala.app.fragments.SafetyDashboardFragment"
+        android:name="com.example.sabaygala.fragments.SafetyDashboardFragment"
         android:label="Safety"
         tools:layout="@layout/fragment_safety_dashboard" />
 
     <fragment
         android:id="@+id/nav_post_detail"
-        android:name="com.sabaygala.app.fragments.PostDetailFragment"
+        android:name="com.example.sabaygala.fragments.PostDetailFragment"
         android:label="Post Detail">
         <argument
             android:name="postId"
@@ -52,22 +52,22 @@
 
     <fragment
         android:id="@+id/nav_search"
-        android:name="com.sabaygala.app.fragments.SearchFragment"
+        android:name="com.example.sabaygala.fragments.SearchFragment"
         android:label="Search" />
 
     <fragment
         android:id="@+id/nav_matches"
-        android:name="com.sabaygala.app.fragments.MatchesFragment"
+        android:name="com.example.sabaygala.fragments.MatchesFragment"
         android:label="Matches" />
 
     <fragment
         android:id="@+id/nav_settings"
-        android:name="com.sabaygala.app.fragments.SettingsFragment"
+        android:name="com.example.sabaygala.fragments.SettingsFragment"
         android:label="Settings" />
 
     <fragment
         android:id="@+id/nav_profile"
-        android:name="com.sabaygala.app.fragments.ProfileFragment"
+        android:name="com.example.sabaygala.fragments.ProfileFragment"
         android:label="Profile">
         <argument
             android:name="userId"
@@ -79,7 +79,7 @@
 
     <fragment
         android:id="@+id/nav_edit_profile"
-        android:name="com.sabaygala.app.fragments.EditProfileFragment"
+        android:name="com.example.sabaygala.fragments.EditProfileFragment"
         android:label="Edit Profile"
         tools:layout="@layout/fragment_edit_profile" />
 

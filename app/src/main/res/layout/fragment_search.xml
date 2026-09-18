@@ -16,12 +16,13 @@
             android:id="@+id/et_search_query"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Search users..."
+            android:hint="@string/hint_search_users"
             android:textColor="@android:color/white"
             android:textColorHint="#CCCCCC"
             android:background="@null"
             android:imeOptions="actionSearch"
-            android:inputType="text" />
+            android:inputType="text"
+            android:autofillHints="none" />
     </androidx.appcompat.widget.Toolbar>
 
     <androidx.recyclerview.widget.RecyclerView
@@ -46,6 +47,7 @@
             android:layout_height="100dp"
             android:src="@drawable/ic_people_24dp"
             app:tint="@color/forest_green"
+            android:importantForAccessibility="no"
             android:alpha="0.5" />
 
         <TextView
@@ -53,7 +55,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="No hikers found matching your search"
+            android:text="@string/no_hikers_found"
             android:textColor="@color/forest_green"
             android:textStyle="bold"
             android:gravity="center" />

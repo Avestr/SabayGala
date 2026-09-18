@@ -4,7 +4,6 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F5F5"
     tools:context=".ResponderDashboardActivity">
 
     <androidx.appcompat.widget.Toolbar
@@ -15,7 +14,7 @@
         android:elevation="4dp"
         android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
         app:layout_constraintTop_toTopOf="parent"
-        app:title="Bataan Rescue Command" />
+        app:title="@string/responder_toolbar_title" />
 
     <!-- Placeholder for Active Hikers Map -->
     <FrameLayout
@@ -31,13 +30,14 @@
             android:layout_height="match_parent"
             android:scaleType="centerCrop"
             android:src="@drawable/ic_trail_placeholder"
-            android:alpha="0.3" />
+            android:alpha="0.3"
+            android:importantForAccessibility="no" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:text="Real-time Bataan Hiker Map"
+            android:text="@string/realtime_hiker_map_text"
             android:textColor="@color/gray"
             android:textStyle="italic" />
     </FrameLayout>
@@ -61,7 +61,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="ACTIVE SOS ALERTS"
+                android:text="@string/active_sos_alerts_text"
                 android:textColor="#D32F2F"
                 android:textSize="14sp"
                 android:textStyle="bold"
@@ -92,13 +92,14 @@
                     android:layout_height="64dp"
                     android:src="@drawable/ic_shield_24dp"
                     app:tint="@color/gray"
-                    android:alpha="0.5" />
+                    android:alpha="0.5"
+                    android:importantForAccessibility="no" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:text="No active emergencies"
+                    android:text="@string/no_active_emergencies_text"
                     android:textColor="@color/gray" />
             </LinearLayout>
         </LinearLayout>

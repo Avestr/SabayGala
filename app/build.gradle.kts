@@ -1,19 +1,18 @@
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.google.services)
     alias(libs.plugins.ksp)
     alias(libs.plugins.kotlin.compose)
 }
 
 android {
-    namespace = "com.sabaygala.app"
-    compileSdk = 36
+    namespace = "com.example.sabaygala"
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.sabaygala.app"
         minSdk = 24
-        targetSdk = 36
+        targetSdk = 37
         versionCode = 1
         versionName = "1.0"
 
@@ -33,12 +32,10 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
-    kotlinOptions {
-        jvmTarget = "11"
-    }
     buildFeatures {
         viewBinding = true
         compose = true
+        resValues = true
     }
 }
 
@@ -72,6 +69,7 @@ dependencies {
     // Play Services
     implementation(libs.play.services.maps)
     implementation(libs.play.services.location)
+    implementation(libs.play.services.auth)
     implementation(libs.android.maps.utils)
 
     // Navigation
@@ -88,6 +86,7 @@ dependencies {
 
     // OkHttp
     implementation(libs.okhttp)
+    implementation(libs.androidx.concurrent.futures.ktx)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)

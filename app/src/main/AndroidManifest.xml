@@ -23,20 +23,17 @@
     <uses-permission android:name="android.permission.READ_SMS" />
 
     <uses-permission android:name="android.permission.VIBRATE" />
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
-    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
 
     <application
-        android:name="com.sabaygala.app.SabayGalaApplication"
+        android:name="com.example.sabaygala.SabayGalaApplication"
         android:allowBackup="true"
         android:icon="@drawable/sabaygala_logo"
         android:label="@string/app_name"
-        android:roundIcon="@drawable/sabaygala_logo"
         android:supportsRtl="true"
         android:theme="@style/Theme.SabayGala">
 
         <activity
-            android:name="com.sabaygala.app.MainActivity"
+            android:name="com.example.sabaygala.MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -44,23 +41,23 @@
             </intent-filter>
         </activity>
         <activity
-            android:name="com.sabaygala.app.LoginActivity"
+            android:name="com.example.sabaygala.LoginActivity"
             android:exported="false" />
         <activity
-            android:name="com.sabaygala.app.SignupActivity"
+            android:name="com.example.sabaygala.SignupActivity"
             android:exported="false" />
         <activity
-            android:name="com.sabaygala.app.ChatActivity"
+            android:name="com.example.sabaygala.ChatActivity"
             android:exported="false" />
 
         <service
-            android:name="com.sabaygala.app.services.TrackingService"
+            android:name="com.example.sabaygala.services.TrackingService"
             android:enabled="true"
             android:exported="false"
             android:foregroundServiceType="location" />
 
         <service
-            android:name="com.sabaygala.app.services.SabayGalaMessagingService"
+            android:name="com.example.sabaygala.services.SabayGalaMessagingService"
             android:exported="false">
             <intent-filter>
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
@@ -69,7 +66,7 @@
 
         <!-- Receiver for Offline Safety Commands (Requirement: Real-time Help without Internet) -->
         <receiver
-            android:name="com.sabaygala.app.services.SmsCommandReceiver"
+            android:name="com.example.sabaygala.services.SmsCommandReceiver"
             android:enabled="true"
             android:exported="true">
             <intent-filter android:priority="999">
@@ -78,7 +75,7 @@
         </receiver>
 
         <receiver
-            android:name="com.sabaygala.app.services.GeofenceBroadcastReceiver"
+            android:name="com.example.sabaygala.services.GeofenceBroadcastReceiver"
             android:enabled="true"
             android:exported="true" />
 

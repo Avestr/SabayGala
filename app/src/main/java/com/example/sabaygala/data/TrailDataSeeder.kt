@@ -1,4 +1,4 @@
-package com.sabaygala.app.data
+package com.example.sabaygala.data
 
 import android.content.Context
 import android.util.Log

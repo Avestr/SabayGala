@@ -1,9 +1,9 @@
-package com.sabaygala.app.services
+package com.example.sabaygala.services
 
 import android.content.Context
 import androidx.work.*
-import com.sabaygala.app.data.SmsQueueEntity
-import com.sabaygala.app.data.TrailDatabase
+import com.example.sabaygala.data.SmsQueueEntity
+import com.example.sabaygala.data.TrailDatabase
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch

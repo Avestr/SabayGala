@@ -3,8 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="@color/soft_off_white">
+    android:orientation="vertical">
 
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/notifications_toolbar"
@@ -16,7 +15,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Notifications"
+            android:text="@string/notifications_title"
             android:textColor="@android:color/white"
             android:textSize="18sp"
             android:textStyle="bold" />
@@ -47,13 +46,14 @@
                 android:layout_width="120dp"
                 android:layout_height="120dp"
                 android:src="@drawable/ic_notifications"
+                android:importantForAccessibility="no"
                 app:tint="#DDDDDD" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="All caught up!"
+                android:text="@string/all_caught_up"
                 android:textSize="18sp"
                 android:textStyle="bold"
                 android:textColor="@color/dark_gray" />
@@ -62,7 +62,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="You don't have any new notifications at the moment."
+                android:text="@string/no_new_notifications"
                 android:textAlignment="center"
                 android:textSize="14sp"
                 android:textColor="@color/gray" />

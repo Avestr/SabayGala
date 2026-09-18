@@ -1,18 +1,19 @@
-package com.sabaygala.app.fragments
+package com.example.sabaygala.fragments
 
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import android.view.ViewGroup
 import android.widget.*
 import androidx.core.content.ContextCompat
 import androidx.navigation.fragment.findNavController
 import com.bumptech.glide.Glide
-import com.sabaygala.app.ChatActivity
-import com.sabaygala.app.R
-import com.sabaygala.app.algorithms.KNNMatcher
-import com.sabaygala.app.models.HikerProfile
-import com.sabaygala.app.databinding.FragmentMatchingBinding
-import com.sabaygala.app.ui.BaseFragment
+import com.example.sabaygala.ChatActivity
+import com.example.sabaygala.R
+import com.example.sabaygala.algorithms.KNNMatcher
+import com.example.sabaygala.models.HikerProfile
+import com.example.sabaygala.databinding.FragmentMatchingBinding
+import com.example.sabaygala.ui.BaseFragment
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
@@ -89,7 +90,7 @@ class MatchingFragment : BaseFragment<FragmentMatchingBinding>(FragmentMatchingB
 
     private fun showFilterBottomSheet() {
         val dialog = BottomSheetDialog(requireContext())
-        val view = layoutInflater.inflate(R.layout.bottom_sheet_filter, null)
+        val view = layoutInflater.inflate(R.layout.bottom_sheet_filter, binding.root as? ViewGroup, false)
         
         val destEt = view.findViewById<EditText>(R.id.filter_destination_et)
         val genderGroup = view.findViewById<ChipGroup>(R.id.gender_filter_group)
@@ -232,9 +233,9 @@ class MatchingFragment : BaseFragment<FragmentMatchingBinding>(FragmentMatchingB
 
         val hiker = matchedUsers[currentMatchIndex]
 
-        binding.profileName.text = "${hiker.fullname}${if (hiker.age > 0) ", ${hiker.age}" else ""}"
-        binding.profileLocation.text = hiker.city.takeIf { it != "Unknown" } ?: "Location not set"
-        binding.profileDestination.text = if (hiker.destination.isNotEmpty()) "Wants to hike: ${hiker.destination}" else "Open to any trail"
+        binding.profileName.text = if (hiker.age > 0) getString(R.string.name_age_format, hiker.fullname, hiker.age) else hiker.fullname
+        binding.profileLocation.text = hiker.city.takeIf { it != "Unknown" } ?: getString(R.string.location_not_set)
+        binding.profileDestination.text = if (hiker.destination.isNotEmpty()) getString(R.string.wants_to_hike_format, hiker.destination) else getString(R.string.open_to_any_trail)
 
         val skillLabel = when (hiker.skillLevel) {
             5 -> "Expert"
@@ -242,8 +243,8 @@ class MatchingFragment : BaseFragment<FragmentMatchingBinding>(FragmentMatchingB
             3 -> "Intermediate"
             else -> "Beginner"
         }
-        binding.profileSkill.text = "Skill: $skillLabel"
-        binding.profileBio.text = hiker.bio ?: "Loves sunrise hikes and trail runs. Looking for a buddy this weekend!"
+        binding.profileSkill.text = getString(R.string.skill_label_format, skillLabel)
+        binding.profileBio.text = hiker.bio ?: getString(R.string.default_bio)
 
         Glide.with(this)
             .load(hiker.profileImageUrl)
@@ -275,7 +276,7 @@ class MatchingFragment : BaseFragment<FragmentMatchingBinding>(FragmentMatchingB
             .addListenerForSingleValueEvent(object : ValueEventListener {
                 override fun onDataChange(snapshot: DataSnapshot) {
                     if (snapshot.exists()) {
-                        Toast.makeText(requireContext(), "It's a Match with $targetUserName!", Toast.LENGTH_LONG).show()
+                        Toast.makeText(requireContext(), getString(R.string.match_congrats_format, targetUserName), Toast.LENGTH_LONG).show()
                     }
                     currentMatchIndex++
                     displayNextMatch()

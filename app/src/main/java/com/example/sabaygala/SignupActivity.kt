@@ -1,21 +1,26 @@
-package com.sabaygala.app
+package com.example.sabaygala
 
+import android.app.DatePickerDialog
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.Button
 import android.widget.EditText
 import android.widget.Spinner
 import android.widget.ArrayAdapter
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
-import com.sabaygala.app.data.TrailDatabase
+import com.example.sabaygala.data.TrailDatabase
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.userProfileChangeRequest
 import com.google.firebase.database.FirebaseDatabase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.util.Calendar
+import java.util.Locale
 
 class SignupActivity : AppCompatActivity() {
 
@@ -36,7 +41,7 @@ class SignupActivity : AppCompatActivity() {
         val fullnameInput = findViewById<EditText>(R.id.signup_fullname)
         val emailInput = findViewById<EditText>(R.id.signup_email)
         val phoneInput = findViewById<EditText>(R.id.signup_phone)
-        val ageInput = findViewById<EditText>(R.id.signup_age)
+        val birthdateInput = findViewById<EditText>(R.id.signup_birthdate)
         val emergencyNameInput = findViewById<EditText>(R.id.signup_emergency_name)
         val emergencyPhoneInput = findViewById<EditText>(R.id.signup_emergency_phone)
         val locationInput = findViewById<EditText>(R.id.signup_location)
@@ -47,17 +52,54 @@ class SignupActivity : AppCompatActivity() {
         val destinationSpinner = findViewById<Spinner>(R.id.signup_destination)
         val skillLevelSpinner = findViewById<Spinner>(R.id.signup_skill_level)
         val signupBtn = findViewById<Button>(R.id.signup_btn)
-        val loginLink = findViewById<android.widget.TextView>(R.id.login_link)
+        val loginLink = findViewById<TextView>(R.id.login_link)
+
+        var selectedAge = 0
+
+        birthdateInput.setOnClickListener {
+            val calendar = Calendar.getInstance()
+            val year = calendar.get(Calendar.YEAR)
+            val month = calendar.get(Calendar.MONTH)
+            val day = calendar.get(Calendar.DAY_OF_MONTH)
+
+            DatePickerDialog(this, { _, selectedYear, selectedMonth, selectedDay ->
+                val date = String.format(Locale.getDefault(), "%d-%02d-%02d", selectedYear, selectedMonth + 1, selectedDay)
+                birthdateInput.setText(date)
+                selectedAge = calculateAge(selectedYear, selectedMonth, selectedDay)
+            }, year, month, day).show()
+        }
 
         setupSpinner(genderSpinner, arrayOf("Male", "Female", "Other"))
         loadDestinations(destinationSpinner)
         setupSpinner(skillLevelSpinner, arrayOf("Beginner", "Intermediate", "Advanced"))
 
+        // Check for Google Onboarding Extras
+        val isGoogleOnboarding = intent.getBooleanExtra("IS_GOOGLE_ONBOARDING", false)
+        val googleEmail = intent.getStringExtra("GOOGLE_EMAIL")
+
+        if (isGoogleOnboarding && googleEmail != null) {
+            emailInput.setText(googleEmail)
+            emailInput.isEnabled = false
+            
+            val namePrefix = googleEmail.substringBefore("@").replaceFirstChar { it.uppercase() }
+            fullnameInput.setText("$namePrefix (Google Hiker)")
+            
+            passwordInput.visibility = View.GONE
+            confirmPasswordInput.visibility = View.GONE
+            
+            // Set dummy passwords to satisfy non-empty validation if still in place
+            passwordInput.setText("googleSecurePass123")
+            confirmPasswordInput.setText("googleSecurePass123")
+            
+            // Hide the "Login" link as they are already authenticated via Google
+            loginLink.visibility = View.GONE
+        }
+
         signupBtn.setOnClickListener {
             val fullname = fullnameInput.text.toString().trim()
             val email = emailInput.text.toString().trim()
             val phone = phoneInput.text.toString().trim()
-            val ageStr = ageInput.text.toString().trim()
+            val birthdate = birthdateInput.text.toString().trim()
             val emergencyName = emergencyNameInput.text.toString().trim()
             val emergencyPhone = emergencyPhoneInput.text.toString().trim()
             val location = locationInput.text.toString().trim()
@@ -67,14 +109,13 @@ class SignupActivity : AppCompatActivity() {
             val destination = destinationSpinner.selectedItem?.toString() ?: ""
             val skillLevel = skillLevelSpinner.selectedItem.toString()
 
-            if (fullname.isEmpty() || email.isEmpty() || password.isEmpty() || ageStr.isEmpty() || 
+            if (fullname.isEmpty() || email.isEmpty() || password.isEmpty() || birthdate.isEmpty() || 
                 location.isEmpty() || phone.isEmpty() || emergencyName.isEmpty() || emergencyPhone.isEmpty()) {
                 Toast.makeText(this, "Please fill all fields", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
-            val age = ageStr.toIntOrNull() ?: 0
-            if (age < 18) {
+            if (selectedAge < 18) {
                 Toast.makeText(this, "You must be at least 18 years old.", Toast.LENGTH_LONG).show()
                 return@setOnClickListener
             }
@@ -84,22 +125,19 @@ class SignupActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            // Fixed Node Name: "hikers" to match database structure
             val nodeName = "hikers"
 
-            auth.createUserWithEmailAndPassword(email, password).addOnCompleteListener { task ->
-                if (task.isSuccessful) {
-                    val user = auth.currentUser ?: return@addOnCompleteListener
+            if (isGoogleOnboarding) {
+                // If Google onboarding, the Auth user already exists. We only need to write the hiker record.
+                val user = auth.currentUser
+                if (user != null) {
                     val userId = user.uid
-
-                    val profileUpdates = userProfileChangeRequest { displayName = fullname }
-                    user.updateProfile(profileUpdates)
-
                     val userProfile = mapOf<String, Any>(
                         "fullname" to fullname,
                         "email" to email,
                         "phone" to phone,
-                        "age" to age,
+                        "birthdate" to birthdate,
+                        "age" to selectedAge,
                         "gender" to gender,
                         "emergencyContactName" to emergencyName,
                         "emergencyContactPhone" to emergencyPhone,
@@ -109,16 +147,54 @@ class SignupActivity : AppCompatActivity() {
                         "role" to "hiker",
                         "userId" to userId
                     )
-
                     database.getReference(nodeName).child(userId).setValue(userProfile).addOnCompleteListener { profileTask ->
                         if (profileTask.isSuccessful) {
-                            Toast.makeText(this, "Hiker Account Created!", Toast.LENGTH_LONG).show()
-                            startActivity(Intent(this, LoginActivity::class.java))
+                            Toast.makeText(this, "Google Profile Completed!", Toast.LENGTH_LONG).show()
+                            val intent = Intent(this, MainActivity::class.java)
+                            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                            startActivity(intent)
                             finish()
                         }
                     }
                 } else {
-                    Toast.makeText(this, "Signup failed: ${task.exception?.message}", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, "Auth session lost. Please try signing in again.", Toast.LENGTH_SHORT).show()
+                }
+            } else {
+                // Standard Signup Flow
+                auth.createUserWithEmailAndPassword(email, password).addOnCompleteListener { task ->
+                    if (task.isSuccessful) {
+                        val user = auth.currentUser ?: return@addOnCompleteListener
+                        val userId = user.uid
+
+                        val profileUpdates = userProfileChangeRequest { displayName = fullname }
+                        user.updateProfile(profileUpdates)
+
+                        val userProfile = mapOf<String, Any>(
+                            "fullname" to fullname,
+                            "email" to email,
+                            "phone" to phone,
+                            "birthdate" to birthdate,
+                            "age" to selectedAge,
+                            "gender" to gender,
+                            "emergencyContactName" to emergencyName,
+                            "emergencyContactPhone" to emergencyPhone,
+                            "locationFrom" to location,
+                            "destination" to destination,
+                            "skillLevel" to skillLevel,
+                            "role" to "hiker",
+                            "userId" to userId
+                        )
+
+                        database.getReference(nodeName).child(userId).setValue(userProfile).addOnCompleteListener { profileTask ->
+                            if (profileTask.isSuccessful) {
+                                Toast.makeText(this, "Hiker Account Created!", Toast.LENGTH_LONG).show()
+                                startActivity(Intent(this, LoginActivity::class.java))
+                                finish()
+                            }
+                        }
+                    } else {
+                        Toast.makeText(this, "Signup failed: ${task.exception?.message}", Toast.LENGTH_SHORT).show()
+                    }
                 }
             }
         }
@@ -127,6 +203,17 @@ class SignupActivity : AppCompatActivity() {
             startActivity(Intent(this, LoginActivity::class.java))
             finish()
         }
+    }
+
+    private fun calculateAge(year: Int, month: Int, day: Int): Int {
+        val dob = Calendar.getInstance()
+        dob.set(year, month, day)
+        val today = Calendar.getInstance()
+        var age = today.get(Calendar.YEAR) - dob.get(Calendar.YEAR)
+        if (today.get(Calendar.DAY_OF_YEAR) < dob.get(Calendar.DAY_OF_YEAR)) {
+            age--
+        }
+        return age
     }
 
     private fun loadDestinations(spinner: Spinner) {

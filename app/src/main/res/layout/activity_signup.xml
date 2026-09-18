@@ -2,14 +2,15 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F5F5">
+    android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:gravity="center"
-        android:padding="30dp">
+        android:padding="30dp"
+        android:background="#F5F5F5">
 
         <!-- Logo/Title -->
         <TextView
@@ -22,60 +23,117 @@
             android:layout_marginBottom="30dp" />
 
         <!-- Full Name Input -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Full Name"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#2D5016"
+            android:layout_marginBottom="5dp" />
         <EditText
             android:id="@+id/signup_fullname"
             android:layout_width="match_parent"
             android:layout_height="50dp"
-            android:hint="Full Name"
             android:padding="10dp"
             android:background="#FFFFFF"
-            android:layout_marginBottom="15dp" />
+            android:layout_marginBottom="15dp"
+            android:importantForAutofill="no"
+            android:inputType="textPersonName"
+            android:hint="Full Name" />
 
         <!-- Email Input -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Email Address"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#2D5016"
+            android:layout_marginBottom="5dp" />
         <EditText
             android:id="@+id/signup_email"
             android:layout_width="match_parent"
             android:layout_height="50dp"
-            android:hint="Email"
             android:padding="10dp"
             android:background="#FFFFFF"
             android:inputType="textEmailAddress"
-            android:layout_marginBottom="15dp" />
+            android:layout_marginBottom="15dp"
+            android:importantForAutofill="no"
+            android:hint="Email Address" />
 
         <!-- Phone Number Input -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Phone Number"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#2D5016"
+            android:layout_marginBottom="5dp" />
         <EditText
             android:id="@+id/signup_phone"
             android:layout_width="match_parent"
             android:layout_height="50dp"
-            android:hint="Phone Number"
             android:padding="10dp"
             android:background="#FFFFFF"
             android:inputType="phone"
-            android:layout_marginBottom="15dp" />
+            android:layout_marginBottom="15dp"
+            android:importantForAutofill="no"
+            android:hint="Phone Number" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
+            android:baselineAligned="false"
             android:layout_marginBottom="15dp">
 
-            <EditText
-                android:id="@+id/signup_age"
+            <LinearLayout
                 android:layout_width="0dp"
-                android:layout_height="50dp"
+                android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:hint="Age"
-                android:padding="10dp"
-                android:background="#FFFFFF"
-                android:inputType="number"
-                android:layout_marginEnd="10dp" />
+                android:orientation="vertical"
+                android:layout_marginEnd="10dp">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Birthdate"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="#2D5016"
+                    android:layout_marginBottom="5dp" />
+                <EditText
+                    android:id="@+id/signup_birthdate"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:padding="10dp"
+                    android:background="#FFFFFF"
+                    android:focusable="false"
+                    android:clickable="true"
+                    android:importantForAutofill="no"
+                    android:hint="YYYY-MM-DD" />
+            </LinearLayout>
 
-            <Spinner
-                android:id="@+id/signup_gender"
+            <LinearLayout
                 android:layout_width="0dp"
-                android:layout_height="50dp"
+                android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:background="#FFFFFF" />
+                android:orientation="vertical">
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Gender"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="#2D5016"
+                    android:layout_marginBottom="5dp" />
+                <Spinner
+                    android:id="@+id/signup_gender"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:background="#FFFFFF" />
+            </LinearLayout>
         </LinearLayout>
 
         <!-- Emergency Contact Section -->
@@ -83,38 +141,68 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Emergency Contact Information"
-            android:textSize="14sp"
+            android:textSize="16sp"
             android:textStyle="bold"
             android:textColor="#C62828"
-            android:layout_marginBottom="10dp" />
+            android:layout_marginBottom="10dp"
+            android:layout_marginTop="5dp" />
 
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Emergency Contact Person"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#2D5016"
+            android:layout_marginBottom="5dp" />
         <EditText
             android:id="@+id/signup_emergency_name"
             android:layout_width="match_parent"
             android:layout_height="50dp"
-            android:hint="Emergency Contact Person"
             android:padding="10dp"
             android:background="#FFFFFF"
-            android:layout_marginBottom="10dp" />
+            android:layout_marginBottom="10dp"
+            android:importantForAutofill="no"
+            android:inputType="textPersonName"
+            android:hint="Contact Person" />
 
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Emergency Contact Number"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#2D5016"
+            android:layout_marginBottom="5dp" />
         <EditText
             android:id="@+id/signup_emergency_phone"
             android:layout_width="match_parent"
             android:layout_height="50dp"
-            android:hint="Emergency Contact Number"
             android:padding="10dp"
             android:background="#FFFFFF"
             android:inputType="phone"
-            android:layout_marginBottom="15dp" />
+            android:layout_marginBottom="15dp"
+            android:importantForAutofill="no"
+            android:hint="Contact Number" />
 
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Location (From)"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#2D5016"
+            android:layout_marginBottom="5dp" />
         <EditText
             android:id="@+id/signup_location"
             android:layout_width="match_parent"
             android:layout_height="50dp"
-            android:hint="Location (From)"
             android:padding="10dp"
             android:background="#FFFFFF"
-            android:layout_marginBottom="15dp" />
+            android:layout_marginBottom="15dp"
+            android:importantForAutofill="no"
+            android:inputType="text"
+            android:hint="Current Location" />
 
         <!-- Destination Spinner -->
         <TextView
@@ -153,26 +241,44 @@
             android:layout_marginBottom="20dp" />
 
         <!-- Password Input -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Password"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#2D5016"
+            android:layout_marginBottom="5dp" />
         <EditText
             android:id="@+id/signup_password"
             android:layout_width="match_parent"
             android:layout_height="50dp"
-            android:hint="Password"
             android:padding="10dp"
             android:background="#FFFFFF"
             android:inputType="textPassword"
-            android:layout_marginBottom="15dp" />
+            android:layout_marginBottom="15dp"
+            android:importantForAutofill="no"
+            android:hint="Password" />
 
         <!-- Confirm Password Input -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Confirm Password"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#2D5016"
+            android:layout_marginBottom="5dp" />
         <EditText
             android:id="@+id/signup_confirm_password"
             android:layout_width="match_parent"
             android:layout_height="50dp"
-            android:hint="Confirm Password"
             android:padding="10dp"
             android:background="#FFFFFF"
             android:inputType="textPassword"
-            android:layout_marginBottom="20dp" />
+            android:layout_marginBottom="20dp"
+            android:importantForAutofill="no"
+            android:hint="Confirm Password" />
 
         <!-- Sign Up Button -->
         <Button

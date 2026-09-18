@@ -1,4 +1,4 @@
-package com.sabaygala.app.fragments
+package com.example.sabaygala.fragments
 
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -9,18 +9,22 @@ import android.util.Log
 import android.view.View
 import android.widget.ArrayAdapter
 import android.widget.Toast
+import android.app.DatePickerDialog
+import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.lifecycle.lifecycleScope
 import com.bumptech.glide.Glide
-import com.sabaygala.app.data.TrailDatabase
-import com.sabaygala.app.databinding.FragmentEditProfileBinding
-import com.sabaygala.app.ui.BaseFragment
+import com.example.sabaygala.data.TrailDatabase
+import com.example.sabaygala.databinding.FragmentEditProfileBinding
+import com.example.sabaygala.ui.BaseFragment
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.FirebaseDatabase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
+import java.util.Calendar
+import java.util.Locale
 
 class EditProfileFragment : BaseFragment<FragmentEditProfileBinding>(FragmentEditProfileBinding::inflate) {
 
@@ -32,7 +36,7 @@ class EditProfileFragment : BaseFragment<FragmentEditProfileBinding>(FragmentEdi
     private var selectedImageUri: Uri? = null
     private var currentProfileImageUrl: String? = null
 
-    private val pickImage = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+    private val pickImage = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         uri?.let {
             selectedImageUri = it
             binding.editProfileImage.setImageURI(it)
@@ -46,8 +50,24 @@ class EditProfileFragment : BaseFragment<FragmentEditProfileBinding>(FragmentEdi
 
         setupSpinnersAndLoadData()
 
+        binding.editBirthdate.setOnClickListener {
+            val calendar = Calendar.getInstance()
+            val year = calendar.get(Calendar.YEAR)
+            val month = calendar.get(Calendar.MONTH)
+            val day = calendar.get(Calendar.DAY_OF_MONTH)
+
+            DatePickerDialog(requireContext(), { _, selectedYear, selectedMonth, selectedDay ->
+                val date = String.format(Locale.getDefault(), "%d-%02d-%02d", selectedYear, selectedMonth + 1, selectedDay)
+                binding.editBirthdate.setText(date)
+            }, year, month, day).show()
+        }
+
         binding.btnChangePhoto.setOnClickListener {
-            pickImage.launch("image/*")
+            pickImage.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+        }
+
+        binding.btnBack.setOnClickListener {
+            parentFragmentManager.popBackStack()
         }
 
         binding.saveProfileBtn.setOnClickListener {
@@ -106,7 +126,7 @@ class EditProfileFragment : BaseFragment<FragmentEditProfileBinding>(FragmentEdi
             
             val name = snapshot.child("fullname").value?.toString() ?: ""
             binding.editName.setText(name)
-            binding.editAge.setText(snapshot.child("age").value?.toString() ?: "")
+            binding.editBirthdate.setText(snapshot.child("birthdate").value?.toString() ?: "")
             binding.editLocationFrom.setText(snapshot.child("locationFrom").value?.toString() ?: "")
             binding.editBio.setText(snapshot.child("bio").value?.toString() ?: snapshot.child("caption").value?.toString() ?: "")
             
@@ -157,7 +177,7 @@ class EditProfileFragment : BaseFragment<FragmentEditProfileBinding>(FragmentEdi
     private fun saveProfileChanges(profileImageUrl: String?) {
         val userId = auth.currentUser?.uid ?: return
         val name = binding.editName.text.toString().trim()
-        val age = binding.editAge.text.toString().trim()
+        val birthdate = binding.editBirthdate.text.toString().trim()
         val locationFrom = binding.editLocationFrom.text.toString().trim()
         val bio = binding.editBio.text.toString().trim()
         val gender = binding.editGender.selectedItem?.toString() ?: ""
@@ -174,8 +194,33 @@ class EditProfileFragment : BaseFragment<FragmentEditProfileBinding>(FragmentEdi
             return
         }
 
+        // Calculate age from birthdate if available
+        var age = ""
+        if (birthdate.isNotEmpty()) {
+            try {
+                val parts = birthdate.split("-")
+                if (parts.size == 3) {
+                    val dobYear = parts[0].toInt()
+                    val dobMonth = parts[1].toInt() - 1
+                    val dobDay = parts[2].toInt()
+                    
+                    val dob = Calendar.getInstance()
+                    dob.set(dobYear, dobMonth, dobDay)
+                    val today = Calendar.getInstance()
+                    var ageInt = today.get(Calendar.YEAR) - dob.get(Calendar.YEAR)
+                    if (today.get(Calendar.DAY_OF_YEAR) < dob.get(Calendar.DAY_OF_YEAR)) {
+                        ageInt--
+                    }
+                    age = ageInt.toString()
+                }
+            } catch (e: Exception) {
+                Log.e("EditProfile", "Age calculation failed: ${e.message}")
+            }
+        }
+
         val updates = mutableMapOf<String, Any>(
             "fullname" to name,
+            "birthdate" to birthdate,
             "age" to age,
             "locationFrom" to locationFrom,
             "bio" to bio,

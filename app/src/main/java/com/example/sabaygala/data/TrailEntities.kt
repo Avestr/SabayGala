@@ -1,4 +1,4 @@
-package com.sabaygala.app.data
+package com.example.sabaygala.data
 
 import androidx.room.Embedded
 import androidx.room.Entity
@@ -25,7 +25,8 @@ data class TrailEntity(
     val creatorId: String? = null,
     @JvmField
     val isDownloaded: Boolean = false,
-    val color: String = "#4CAF50" // Hex color for the trail
+    val color: String = "#4CAF50", // Hex color for the trail
+    val responderPhone: String = "09707643545" // Dynamic LGU Responder Number
 )
 
 @Entity(tableName = "trail_nodes")
@@ -52,6 +53,17 @@ data class TrailEdgeEntity(
     val difficultyMultiplier: Double = 1.0,
     val hazardMultiplier: Double = 1.0,
     val lastHazardUpdate: Long = 0L
+)
+
+@Entity(tableName = "gear_shops")
+data class GearShopEntity(
+    @PrimaryKey val shopId: String,
+    val name: String,
+    val description: String,
+    val latitude: Double,
+    val longitude: Double,
+    val gearList: String, // Comma separated list for Room simplicity
+    val imageUrl: String? = null
 )
 
 @Entity(tableName = "cached_posts")

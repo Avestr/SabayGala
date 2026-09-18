@@ -1,4 +1,4 @@
-package com.sabaygala.app.fragments
+package com.example.sabaygala.fragments
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -6,11 +6,12 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.sabaygala.app.R
-import com.sabaygala.app.databinding.FragmentNotificationsBinding
-import com.sabaygala.app.ui.BaseFragment
+import com.example.sabaygala.R
+import com.example.sabaygala.databinding.FragmentNotificationsBinding
+import com.example.sabaygala.ui.BaseFragment
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.*
 
@@ -55,7 +56,7 @@ class NotificationsFragment : BaseFragment<FragmentNotificationsBinding>(Fragmen
                     binding.emptyNotificationsLayout.visibility = View.GONE
                     binding.notificationsRecyclerView.visibility = View.VISIBLE
                 }
-                adapter.notifyDataSetChanged()
+                adapter.updateNotifications(notificationsList)
             }
 
             override fun onCancelled(error: DatabaseError) {}
@@ -70,8 +71,24 @@ class NotificationsFragment : BaseFragment<FragmentNotificationsBinding>(Fragmen
         val type: String = "info" // types: 'sos_reply', 'hazard_alert', 'buddy_invite', 'info'
     )
 
-    inner class NotificationsAdapter(private val list: List<NotificationModel>) :
+    inner class NotificationsAdapter(private var list: List<NotificationModel>) :
         RecyclerView.Adapter<NotificationsAdapter.NotifViewHolder>() {
+
+        fun updateNotifications(newList: List<NotificationModel>) {
+            val diffCallback = object : DiffUtil.Callback() {
+                override fun getOldListSize(): Int = list.size
+                override fun getNewListSize(): Int = newList.size
+                override fun areItemsTheSame(oldItemPosition: Int, newItemPosition: Int): Boolean {
+                    return list[oldItemPosition].id == newList[newItemPosition].id
+                }
+                override fun areContentsTheSame(oldItemPosition: Int, newItemPosition: Int): Boolean {
+                    return list[oldItemPosition] == newList[newItemPosition]
+                }
+            }
+            val diffResult = DiffUtil.calculateDiff(diffCallback)
+            list = newList.toList()
+            diffResult.dispatchUpdatesTo(this)
+        }
 
         inner class NotifViewHolder(v: View) : RecyclerView.ViewHolder(v) {
             val title: TextView = v.findViewById(R.id.notif_title)

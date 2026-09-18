@@ -1,4 +1,4 @@
-package com.sabaygala.app.adapters
+package com.example.sabaygala.adapters
 
 import android.graphics.PorterDuff
 import android.text.format.DateUtils
@@ -12,8 +12,8 @@ import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
-import com.sabaygala.app.R
-import com.sabaygala.app.models.HikePost
+import com.example.sabaygala.R
+import com.example.sabaygala.models.HikePost
 import com.google.firebase.auth.FirebaseAuth
 
 class PostAdapter(
@@ -73,7 +73,7 @@ class PostAdapter(
             
             // Format Timestamp or Hike Schedule
             if (post.hikeDate.isNotEmpty()) {
-                tvDateTime.text = "${post.hikeDate} · ${post.hikeTime}"
+                tvDateTime.text = itemView.context.getString(R.string.hike_schedule_format, post.hikeDate, post.hikeTime)
             } else {
                 tvDateTime.text = getRelativeTime(post.getTimestampLong())
             }
@@ -147,7 +147,7 @@ class PostAdapter(
         }
 
         private fun getRelativeTime(timestamp: Long): String {
-            if (timestamp == 0L) return "Just now"
+            if (timestamp == 0L) return itemView.context.getString(R.string.just_now)
             val now = System.currentTimeMillis()
             return DateUtils.getRelativeTimeSpanString(timestamp, now, DateUtils.MINUTE_IN_MILLIS).toString()
         }

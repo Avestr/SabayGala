@@ -1,4 +1,4 @@
-package com.sabaygala.app.fragments
+package com.example.sabaygala.fragments
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -7,10 +7,10 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.sabaygala.app.R
-import com.sabaygala.app.adapters.PostAdapter
-import com.sabaygala.app.databinding.FragmentUserTimelineBinding
-import com.sabaygala.app.models.HikePost
+import com.example.sabaygala.R
+import com.example.sabaygala.adapters.PostAdapter
+import com.example.sabaygala.databinding.FragmentUserTimelineBinding
+import com.example.sabaygala.models.HikePost
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.*
 
@@ -39,7 +39,11 @@ class UserTimelineFragment : Fragment() {
         val targetUserId = arguments?.getString("userId") ?: currentUserId
         val userName = arguments?.getString("userName") ?: "User"
 
-        binding.timelineTitle.text = if (targetUserId == currentUserId) "My Feed" else "$userName's Feed"
+        binding.timelineTitle.text = if (targetUserId == currentUserId) "My Feed" else userName
+
+        binding.timelineToolbar.setNavigationOnClickListener {
+            parentFragmentManager.popBackStack()
+        }
 
         postAdapter = PostAdapter(
             initialPosts = postsList,
@@ -48,7 +52,7 @@ class UserTimelineFragment : Fragment() {
             onPostClick = { post -> openPostDetail(post.postId) },
             onAvatarClick = { post ->
                 // Robust: Allow clicking avatars to go to that person's timeline/profile
-                val fragment = UserTimelineFragment.newInstance(post.userId, post.userName)
+                val fragment = newInstance(post.userId, post.userName)
                 parentFragmentManager.beginTransaction()
                     .replace(R.id.fragment_container, fragment)
                     .addToBackStack(null)

@@ -1,13 +1,13 @@
-package com.sabaygala.app.fragments
+package com.example.sabaygala.fragments
 
 import android.os.Bundle
 import android.view.View
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.sabaygala.app.adapters.MatchesAdapter
-import com.sabaygala.app.databinding.FragmentMatchesBinding
-import com.sabaygala.app.models.UserMatch
-import com.sabaygala.app.ui.BaseFragment
+import com.example.sabaygala.adapters.MatchesAdapter
+import com.example.sabaygala.databinding.FragmentMatchesBinding
+import com.example.sabaygala.models.UserMatch
+import com.example.sabaygala.ui.BaseFragment
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.*
 
@@ -41,7 +41,7 @@ class MatchesFragment : BaseFragment<FragmentMatchesBinding>(FragmentMatchesBind
                 matchesList.clear()
                 val totalLikes = snapshot.childrenCount.toInt()
                 if (totalLikes == 0) {
-                    adapter.notifyDataSetChanged()
+                    adapter.updateMatches(matchesList)
                     return
                 }
 
@@ -56,7 +56,7 @@ class MatchesFragment : BaseFragment<FragmentMatchesBinding>(FragmentMatchesBind
                                 if (!isAdded) return@addOnSuccessListener
                                 val name = nameSnap.getValue(String::class.java) ?: "Hiker"
                                 matchesList.add(UserMatch(targetUserId, name, "Tap to chat", 0L))
-                                adapter.notifyDataSetChanged()
+                                adapter.updateMatches(matchesList)
                             }
                         }
                     }

@@ -18,7 +18,8 @@
             android:id="@+id/iv_user_avatar"
             android:layout_width="50dp"
             android:layout_height="50dp"
-            android:src="@drawable/ic_avatar_placeholder" />
+            android:src="@drawable/ic_avatar_placeholder"
+            android:contentDescription="@string/desc_user_avatar" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -31,7 +32,7 @@
                 android:id="@+id/tv_user_name"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="User Name"
+                android:text="@string/user_name_placeholder"
                 android:textStyle="bold"
                 android:textSize="16sp"
                 android:textColor="@android:color/black" />
@@ -40,7 +41,7 @@
                 android:id="@+id/tv_user_destination"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Destination"
+                android:text="@string/destination_label"
                 android:textSize="14sp"
                 android:textColor="@android:color/darker_gray" />
         </LinearLayout>

@@ -1,15 +1,15 @@
-package com.sabaygala.app.fragments
+package com.example.sabaygala.fragments
 
 import android.os.Bundle
 import android.view.View
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
-import com.sabaygala.app.R
-import com.sabaygala.app.adapters.CommentAdapter
-import com.sabaygala.app.databinding.FragmentPostDetailBinding
-import com.sabaygala.app.models.Comment
-import com.sabaygala.app.models.HikePost
-import com.sabaygala.app.ui.BaseFragment
+import com.example.sabaygala.R
+import com.example.sabaygala.adapters.CommentAdapter
+import com.example.sabaygala.databinding.FragmentPostDetailBinding
+import com.example.sabaygala.models.Comment
+import com.example.sabaygala.models.HikePost
+import com.example.sabaygala.ui.BaseFragment
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.*
 import java.util.*
@@ -111,7 +111,7 @@ class PostDetailFragment : BaseFragment<FragmentPostDetailBinding>(FragmentPostD
                         val comment = commentSnapshot.getValue(Comment::class.java)
                         comment?.let { commentsList.add(it) }
                     }
-                    commentAdapter.notifyDataSetChanged()
+                    commentAdapter.updateComments(commentsList)
                 }
                 override fun onCancelled(error: DatabaseError) {}
             })

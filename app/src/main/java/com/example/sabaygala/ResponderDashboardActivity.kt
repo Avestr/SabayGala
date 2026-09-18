@@ -1,4 +1,4 @@
-package com.sabaygala.app
+package com.example.sabaygala
 
 import android.media.RingtoneManager
 import android.os.Bundle
@@ -7,9 +7,9 @@ import android.view.View
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.sabaygala.app.adapters.AlertAdapter
-import com.sabaygala.app.databinding.ActivityResponderDashboardBinding
-import com.sabaygala.app.models.SosAlert
+import com.example.sabaygala.adapters.AlertAdapter
+import com.example.sabaygala.databinding.ActivityResponderDashboardBinding
+import com.example.sabaygala.models.SosAlert
 import com.google.firebase.database.*
 
 /**

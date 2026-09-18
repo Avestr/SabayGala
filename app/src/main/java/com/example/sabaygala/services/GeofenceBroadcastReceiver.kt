@@ -1,4 +1,4 @@
-package com.sabaygala.app.services
+package com.example.sabaygala.services
 
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -9,8 +9,8 @@ import android.content.Intent
 import android.os.Build
 import android.util.Log
 import androidx.core.app.NotificationCompat
-import com.sabaygala.app.MainActivity
-import com.sabaygala.app.R
+import com.example.sabaygala.MainActivity
+import com.example.sabaygala.R
 import com.google.android.gms.location.Geofence
 import com.google.android.gms.location.GeofencingEvent
 import com.google.firebase.auth.FirebaseAuth

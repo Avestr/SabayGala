@@ -1,5 +1,6 @@
 <resources>
     <string name="app_name">SabayGala</string>
+    <string name="default_web_client_id" translatable="false">822201906222-jlppohpmgvhcdh7cqlifg1pvcr8jvp5p.apps.googleusercontent.com</string>
     <string name="hiker_dashboard">Hiker Dashboard</string>
     <string name="logout">Logout</string>
     <string name="map_placeholder">Map View / Navigation</string>
@@ -32,4 +33,233 @@
     <string name="google_maps_key">AIzaSyCDjWfmvTE3eZerzfiLn8PIiT_oPFOHfOY</string>
 
     <string name="default_notification_channel_id" translatable="false">default_channel</string>
+
+    <!-- activity_chat.xml -->
+    <string name="chat_title">Chat</string>
+    <string name="hint_type_message">Type a message&#8230;</string>
+    <string name="desc_send">Send</string>
+
+    <!-- activity_login.xml -->
+    <string name="login_tagline">start getting\ncloser to\nnature</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_password">Password</string>
+    <string name="login_btn_text">Login</string>
+    <string name="signup_link_text">New here? Sign up</string>
+
+    <!-- activity_responder_dashboard.xml -->
+    <string name="responder_toolbar_title">Bataan Rescue Command</string>
+    <string name="realtime_hiker_map_text">Real-time Bataan Hiker Map</string>
+    <string name="active_sos_alerts_text">ACTIVE SOS ALERTS</string>
+    <string name="no_active_emergencies_text">No active emergencies</string>
+
+    <!-- bottom_sheet_create_post.xml -->
+    <string name="create_post_title">Create Post</string>
+    <string name="desc_post_preview">Post preview</string>
+    <string name="desc_remove_image">Remove image</string>
+    <string name="btn_select_photo">SELECT PHOTO</string>
+    <string name="hint_write_caption">Write a caption&#8230;</string>
+    <string name="label_visibility">Who can see this?</string>
+    <string name="btn_share_post">SHARE POST</string>
+
+    <!-- bottom_sheet_emergency.xml -->
+    <string name="safety_emergency_title">Safety &amp; Emergency</string>
+    <string name="safety_emergency_subtitle">Select a category to notify responders or alert the community.</string>
+    <string name="general_sos_text">General SOS</string>
+    <string name="trail_hazard_text">Trail Hazard</string>
+    <string name="medical_help_text">Medical Help</string>
+    <string name="btn_cancel">Cancel</string>
+
+    <!-- bottom_sheet_trail_details.xml -->
+    <string name="desc_trail_image">Trail image</string>
+    <string name="mt_tarak_ridge">Mount Tarak Ridge</string>
+    <string name="desc_verified_trail">Verified trail</string>
+    <string name="desc_download_offline">Download for offline</string>
+    <string name="mariveles_bataan">Mariveles, Bataan</string>
+    <string name="elevation_gain">Elevation Gain</string>
+    <string name="default_elevation">1,135m</string>
+    <string name="distance_label">Distance</string>
+    <string name="default_distance">14.2 km</string>
+    <string name="default_time">5-6 hrs</string>
+    <string name="major_climb">Major Climb</string>
+    <string name="elevation_profile">Elevation Profile</string>
+    <string name="tarak_description">A stunning ridge hike offering panoramic views of the Bataan peninsula and Manila Bay. Known for its challenging ascent and the iconic Papaya River campsite.</string>
+    <string name="btn_go_to_hike">Go to this hike</string>
+    <string name="age_gender_separator">&#8211;</string>
+
+    <!-- fragment_admin_home.xml -->
+    <string name="admin_title">LGU Control Center</string>
+    <string name="desc_logout">Logout</string>
+    <string name="admin_welcome">Monitoring Bataan Trails</string>
+    <string name="active_hikers_label">Active Hikers</string>
+    <string name="sos_alerts_label">SOS Alerts</string>
+    <string name="pending_trails_label">Pending Trails</string>
+    <string name="quick_actions_label">Quick Actions</string>
+    <string name="btn_send_emergency_broadcast">Send Emergency Broadcast</string>
+    <string name="btn_route_maintenance_tool">Route Maintenance Tool</string>
+
+    <!-- fragment_dashboard.xml -->
+    <string name="dashboard_title">SabayGala Dashboard</string>
+    <string name="tab_official">Official</string>
+    <string name="tab_recommended">Recommended</string>
+    <string name="tab_my_recorded">My Recorded</string>
+    <string name="hint_search_trails">Search trails&#8230;</string>
+    <string name="no_trails_found">No trails found</string>
+
+    <!-- fragment_edit_profile.xml -->
+    <string name="desc_back">Back</string>
+    <string name="edit_profile_title">Edit Profile</string>
+    <string name="desc_profile_image">Profile image</string>
+    <string name="hint_full_name">Full Name</string>
+    <string name="hint_age">Age</string>
+    <string name="hint_location_from">Location (From)</string>
+    <string name="gender_label">Gender</string>
+    <string name="hint_interests">Interests (comma separated, e.g. Camping, Photography)</string>
+    <string name="hint_bio">Bio</string>
+    <string name="hint_share_adventure">Share an adventure&#8230;</string>
+    <string name="preferred_destination_label">Preferred Destination</string>
+    <string name="skill_level_label">Skill Level</string>
+    <string name="preferred_pacing_label">Preferred Pacing</string>
+    <string name="btn_save_changes">Save Changes</string>
+    <string name="my_profile">My Profile</string>
+    <string name="hiker_profile">Hiker Profile</string>
+    <string name="recent_adventures_title">Your Recent Adventures</string>
+    <string name="user_adventures_title_format">%1$s\'s Adventures</string>
+    <string name="exploring_peaks_bio">Exploring the peaks 🏔️</string>
+    <string name="undecided_label">Undecided</string>
+    <string name="philippines_label">Philippines</string>
+    <string name="moderate_label">Moderate</string>
+    <string name="age_gender_format">%1$s | %2$s</string>
+    <string name="from_location_format">From %1$s</string>
+    <string name="destination_pill_format">📍 %1$s</string>
+    <string name="skill_pacing_format">⛏️ %1$s • ⚡ %2$s</string>
+    <string name="adventure_shared">Adventure shared!</string>
+
+    <!-- fragment_map.xml -->
+    <string name="hint_search_trails_map">Search trails (e.g. Mt. Tarak)</string>
+    <string name="desc_find_gear">Find Gear Stores</string>
+    <string name="desc_my_location">My Location</string>
+    <string name="select_trail">Select a trail</string>
+    <string name="desc_download_trail_map">Download trail map</string>
+    <string name="desc_open_record_panel">Open trail recording panel</string>
+    <string name="desc_send_emergency_sos">Send Emergency SOS</string>
+    <string name="default_0m">0m</string>
+    <string name="default_0_0km">0.0 km</string>
+    <string name="easy_label">Easy</string>
+    <string name="ready_to_hike">📍 Ready to Hike</string>
+    <string name="name_age_format">%1$s, %2$d</string>
+    <string name="lgu_responding_sos">LGU is responding to your SOS&#8230;</string>
+    <string name="alert_type_format">Type: %1$s</string>
+    <string name="alert_type_responding_format">Type: %1$s (Responding...)</string>
+    <string name="default_0_percent">0%</string>
+    <string name="select_trail_to_begin">📍 Select a trail to begin</string>
+    <string name="record_new_trail">Record New Trail</string>
+    <string name="recording_path">Recording path&#8230;</string>
+    <string name="recording_stopped">Recording stopped</string>
+    <string name="no_trail_matching_query">No trail found matching \"%1$s\"</string>
+    <string name="hiker_last_seen_format">%1$s (Last seen)</string>
+    <string name="sos_safety_alert_format">🚨 SOS: %1$s ALERT!\nHiker: %2$s\nLocation: %3$s\n(Sent via SabayGala Safety Monitor)</string>
+    <string name="emergency_alert_sent">Emergency Alert Sent!</string>
+    <string name="hazard_reported_community">Hazard reported to community!</string>
+    <string name="desc_close">Close</string>
+    <string name="gain_label">GAIN</string>
+    <string name="dist_label">DIST</string>
+    <string name="time_caps_label">TIME</string>
+    <string name="default_0_0km_no_space">0.0km</string>
+    <string name="ready_to_record">Ready to record</string>
+    <string name="desc_add_checkpoint">Add Checkpoint</string>
+    <string name="btn_save_trail">Save Trail</string>
+
+    <!-- fragment_matching.xml -->
+    <string name="find_hiking_partners">Find Hiking Partners</string>
+    <string name="desc_filter">Filter</string>
+    <string name="desc_profile_photo">Profile photo</string>
+    <string name="default_profile_name">Alex Hiker, 28</string>
+    <string name="desc_message">Message</string>
+    <string name="default_location">Manila</string>
+    <string name="default_wants_to_hike">Wants to hike: Mount Tarak Ridge</string>
+    <string name="default_skill">Skill: Intermediate</string>
+    <string name="about_label">About</string>
+    <string name="default_bio">Loves sunrise hikes and trail runs. Looking for a buddy this weekend!</string>
+    <string name="hiking_interests_label">Hiking Interests</string>
+    <string name="location_not_set">Location not set</string>
+    <string name="wants_to_hike_format">Wants to hike: %1$s</string>
+    <string name="open_to_any_trail">Open to any trail</string>
+    <string name="skill_label_format">Skill: %1$s</string>
+    <string name="match_congrats_format">It\'s a Match with %1$s!</string>
+    <string name="no_more_matches">No more matches</string>
+    <string name="try_adjusting_filters">Try adjusting your filters</string>
+    <string name="pass_label">Pass</string>
+    <string name="like_label">Like</string>
+
+    <!-- fragment_notifications.xml -->
+    <string name="notifications_title">Notifications</string>
+    <string name="all_caught_up">All caught up!</string>
+    <string name="no_new_notifications">You don\'t have any new notifications at the moment.</string>
+
+    <!-- fragment_safety_dashboard.xml -->
+    <string name="emergency_hotlines_title">Emergency Hotlines</string>
+    <string name="desc_safety_tips">Safety tips</string>
+
+    <!-- fragment_search.xml -->
+    <string name="hint_search_users">Search users&#8230;</string>
+    <string name="no_hikers_found">No hikers found matching your search</string>
+    <string name="no_official_trails">No official trails available yet.</string>
+    <string name="adjust_skill_recommendations">Adjust your skill level in Profile to see recommendations.</string>
+    <string name="no_recorded_trails">You haven\'t recorded any trails yet.</string>
+    <string name="elevation_format">%1$dm</string>
+    <string name="distance_km_format">%1$s km</string>
+    <string name="difficulty_scale_format">%1$s (%2$d/9)</string>
+    <string name="default_trail_description">Explore the scenic trails of %1$s. This hike is rated as %2$s and offers great views of Bataan.</string>
+    <string name="downloading_trail_data">Downloading trail data for offline use...</string>
+    <string name="trail_available_offline_format">%1$s is now available offline!</string>
+
+    <!-- item_achievement_badge.xml -->
+    <string name="desc_achievement_badge">Achievement badge</string>
+    <string name="badge_name_placeholder">Badge Name</string>
+
+    <!-- item_comment.xml -->
+    <string name="desc_user_avatar">User avatar</string>
+    <string name="user_name_placeholder">User Name</string>
+    <string name="comment_placeholder">This is a comment</string>
+
+    <!-- item_match.xml -->
+    <string name="tap_to_chat">Tap to start chatting</string>
+
+    <!-- item_notification.xml -->
+    <string name="new_match_title">New Match!</string>
+    <string name="new_match_message">You have a new connection! Tap to chat.</string>
+    <string name="time_placeholder">12:34 PM</string>
+
+    <!-- item_post.xml -->
+    <string name="ethan_forest_placeholder">Ethan Forest</string>
+    <string name="date_time_placeholder">Apr 12, 2026 · 1:19 PM</string>
+    <string name="beginner_label">Beginner</string>
+    <string name="desc_post_image">Post image</string>
+    <string name="mt_batulao">Mt. Batulao</string>
+    <string name="nasugbu_batangas">Nasugbu, Batangas</string>
+    <string name="post_content_placeholder">Looking for a buddy to hike Mt. Batulao! 🏔️</string>
+    <string name="count_zero">0</string>
+    <string name="hike_schedule_format">%1$s · %2$s</string>
+    <string name="just_now">Just now</string>
+
+    <!-- item_sos_alert.xml -->
+    <string name="hiker_name_placeholder">Hiker Name</string>
+    <string name="type_medical_emergency">Type: Medical Emergency</string>
+    <string name="ten_minutes_ago">10 minutes ago</string>
+    <string name="btn_acknowledge">ACKNOWLEDGE</string>
+    <string name="btn_locate">LOCATE</string>
+
+    <!-- item_trail_card.xml -->
+    <string name="desc_available_offline">Available offline</string>
+    <string name="desc_validated_trail">Validated trail</string>
+    <string name="est_time_label">EST. TIME</string>
+    <string name="major_climb_difficulty">Major Climb (5/9)</string>
+
+    <!-- item_user_search.xml -->
+    <string name="destination_label">Destination</string>
+
+    <!-- layout_comments_sheet.xml -->
+    <string name="comments_title">Comments</string>
+    <string name="hint_write_comment">Write a comment&#8230;</string>
+    <string name="desc_send_comment">Send comment</string>
 </resources>

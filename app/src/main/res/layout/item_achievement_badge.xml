@@ -12,7 +12,8 @@
         android:layout_height="48dp"
         android:background="@drawable/circle_border_green"
         android:padding="8dp"
-        android:src="@drawable/ic_shield_24dp" />
+        android:src="@drawable/ic_shield_24dp"
+        android:contentDescription="@string/desc_achievement_badge" />
 
     <TextView
         android:id="@+id/tv_badge_name"
@@ -20,8 +21,8 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         android:gravity="center"
-        android:text="Badge Name"
+        android:text="@string/badge_name_placeholder"
         android:textColor="@color/dark_gray"
-        android:textSize="10sp"
+        android:textSize="12sp"
         android:textStyle="bold" />
 </LinearLayout>

@@ -1,10 +1,12 @@
-package com.sabaygala.app.fragments
+package com.example.sabaygala.fragments
 
 import android.net.Uri
 import android.os.Bundle
 import android.util.Log
 import android.view.View
+import android.view.ViewGroup
 import android.widget.*
+import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.os.bundleOf
 import androidx.lifecycle.lifecycleScope
@@ -14,14 +16,14 @@ import androidx.work.Data
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import com.bumptech.glide.Glide
-import com.sabaygala.app.R
-import com.sabaygala.app.adapters.PostAdapter
-import com.sabaygala.app.data.PostEntity
-import com.sabaygala.app.data.TrailRepository
-import com.sabaygala.app.databinding.FragmentHomeBinding
-import com.sabaygala.app.models.HikePost
-import com.sabaygala.app.services.PostWorker
-import com.sabaygala.app.ui.BaseFragment
+import com.example.sabaygala.R
+import com.example.sabaygala.adapters.PostAdapter
+import com.example.sabaygala.data.PostEntity
+import com.example.sabaygala.data.TrailRepository
+import com.example.sabaygala.databinding.FragmentHomeBinding
+import com.example.sabaygala.models.HikePost
+import com.example.sabaygala.services.PostWorker
+import com.example.sabaygala.ui.BaseFragment
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.tabs.TabLayout
 import com.google.firebase.auth.FirebaseAuth
@@ -51,7 +53,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
     private var chatsListener: ValueEventListener? = null
     private var postsListener: ValueEventListener? = null
 
-    private val pickImage = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+    private val pickImage = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         uri?.let {
             selectedImageUri = it
             ivPreview?.let { view ->
@@ -205,7 +207,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
 
     private fun showCreatePostBottomSheet(immediatePickImage: Boolean = false) {
         val dialog = BottomSheetDialog(requireContext())
-        val view = layoutInflater.inflate(R.layout.bottom_sheet_create_post, null, false)
+        val view = layoutInflater.inflate(R.layout.bottom_sheet_create_post, binding.root as? ViewGroup, false)
         dialog.setContentView(view)
 
         val etCaption = view.findViewById<EditText>(R.id.et_post_caption)
@@ -221,7 +223,9 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         spinnerVisibility.adapter = adapter
 
-        btnSelectImage.setOnClickListener { pickImage.launch("image/*") }
+        btnSelectImage.setOnClickListener { 
+            pickImage.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) 
+        }
         btnRemoveImage.setOnClickListener { 
             selectedImageUri = null
             cvPreview?.visibility = View.GONE
@@ -250,7 +254,9 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
             Toast.makeText(requireContext(), "Posting...", Toast.LENGTH_SHORT).show()
         }
 
-        if (immediatePickImage) pickImage.launch("image/*")
+        if (immediatePickImage) {
+            pickImage.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+        }
         dialog.show()
     }
 

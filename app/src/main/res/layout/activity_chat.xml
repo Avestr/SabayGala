@@ -3,8 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="#FAF3E0">
+    android:orientation="vertical">
 
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/chat_toolbar"
@@ -17,7 +16,7 @@
             android:id="@+id/chat_user_name"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Chat"
+            android:text="@string/chat_title"
             android:textSize="18sp"
             android:textStyle="bold"
             android:textColor="#FFFFFF" />
@@ -42,7 +41,9 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:hint="Type a message..."
+            android:hint="@string/hint_type_message"
+            android:inputType="textLongMessage"
+            android:autofillHints="none"
             android:padding="12dp"
             android:background="@android:drawable/editbox_background" />
 
@@ -51,6 +52,7 @@
             android:layout_width="48dp"
             android:layout_height="48dp"
             android:src="@drawable/ic_send"
+            android:contentDescription="@string/desc_send"
             android:background="?attr/selectableItemBackgroundBorderless"
             app:tint="@color/green_dark" />
     </LinearLayout>

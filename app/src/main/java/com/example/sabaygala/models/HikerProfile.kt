@@ -1,4 +1,4 @@
-package com.sabaygala.app.models
+package com.example.sabaygala.models
 
 data class HikerProfile(
     val userId: String = "",

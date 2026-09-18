@@ -1,4 +1,4 @@
-package com.sabaygala.app.fragments
+package com.example.sabaygala.fragments
 
 import android.content.Intent
 import android.net.Uri
@@ -8,9 +8,9 @@ import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
-import com.sabaygala.app.R
-import com.sabaygala.app.databinding.FragmentSafetyDashboardBinding
-import com.sabaygala.app.ui.BaseFragment
+import com.example.sabaygala.R
+import com.example.sabaygala.databinding.FragmentSafetyDashboardBinding
+import com.example.sabaygala.ui.BaseFragment
 
 class SafetyDashboardFragment : BaseFragment<FragmentSafetyDashboardBinding>(FragmentSafetyDashboardBinding::inflate) {
 

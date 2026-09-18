@@ -1,4 +1,4 @@
-package com.sabaygala.app.data
+package com.example.sabaygala.data
 
 import androidx.room.*
 import kotlinx.coroutines.flow.Flow
@@ -93,6 +93,16 @@ interface TrailDao {
 
     @Delete
     suspend fun deleteSms(sms: SmsQueueEntity)
+
+    // Gear Shop Operations
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertGearShops(shops: List<GearShopEntity>)
+
+    @Query("SELECT * FROM gear_shops")
+    suspend fun getAllGearShops(): List<GearShopEntity>
+
+    @Query("DELETE FROM gear_shops")
+    suspend fun clearGearShops()
 
     @Query("DELETE FROM trails")
     suspend fun clearAllTrails()

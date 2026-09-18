@@ -1,12 +1,12 @@
-package com.sabaygala.app
+package com.example.sabaygala
 
 import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.sabaygala.app.adapters.ChatAdapter
-import com.sabaygala.app.databinding.ActivityChatBinding
-import com.sabaygala.app.models.ChatMessage
+import com.example.sabaygala.adapters.ChatAdapter
+import com.example.sabaygala.databinding.ActivityChatBinding
+import com.example.sabaygala.models.ChatMessage
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.*
 
@@ -76,7 +76,7 @@ class ChatActivity : AppCompatActivity() {
                             messagesList.add(message)
                         }
                     }
-                    adapter.notifyDataSetChanged()
+                    adapter.updateMessages(messagesList)
                     if (messagesList.isNotEmpty()) {
                         binding.chatRecyclerView.scrollToPosition(messagesList.size - 1)
                     }

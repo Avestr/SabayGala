@@ -2,8 +2,7 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="#F8F9FA">
+    android:layout_height="match_parent">
 
     <!-- Top Toolbar with Logout -->
     <RelativeLayout
@@ -18,7 +17,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
-            android:text="LGU Control Center"
+            android:text="@string/admin_title"
             android:textColor="#FFFFFF"
             android:textSize="18sp"
             android:textStyle="bold" />
@@ -31,7 +30,7 @@
             android:layout_centerVertical="true"
             android:src="@drawable/ic_pass"
             app:tint="#FFFFFF"
-            android:contentDescription="Logout" />
+            android:contentDescription="@string/desc_logout" />
     </RelativeLayout>
 
     <ScrollView
@@ -50,7 +49,7 @@
                 android:id="@+id/tv_admin_welcome"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Monitoring Bataan Trails"
+                android:text="@string/admin_welcome"
                 android:textSize="14sp"
                 android:textColor="#757575"
                 android:layout_marginBottom="24dp"/>
@@ -82,6 +81,7 @@
                             android:layout_width="32dp"
                             android:layout_height="32dp"
                             android:src="@drawable/ic_hiker"
+                            android:importantForAccessibility="no"
                             app:tint="@color/forest_green"/>
                         <TextView
                             android:id="@+id/tv_dash_active_hikers"
@@ -94,7 +94,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Active Hikers"
+                            android:text="@string/active_hikers_label"
                             android:textSize="12sp"
                             android:textColor="#757575"/>
                     </LinearLayout>
@@ -119,6 +119,7 @@
                             android:layout_width="32dp"
                             android:layout_height="32dp"
                             android:src="@drawable/ic_safety"
+                            android:importantForAccessibility="no"
                             app:tint="#D32F2F"/>
                         <TextView
                             android:id="@+id/tv_dash_sos_alerts"
@@ -132,7 +133,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="SOS Alerts"
+                            android:text="@string/sos_alerts_label"
                             android:textSize="12sp"
                             android:textColor="#757575"/>
                     </LinearLayout>
@@ -157,6 +158,7 @@
                             android:layout_width="32dp"
                             android:layout_height="32dp"
                             android:src="@drawable/ic_trail"
+                            android:importantForAccessibility="no"
                             app:tint="@color/moss_green"/>
                         <TextView
                             android:id="@+id/tv_dash_pending_trails"
@@ -169,7 +171,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Pending Trails"
+                            android:text="@string/pending_trails_label"
                             android:textSize="12sp"
                             android:textColor="#757575"/>
                     </LinearLayout>
@@ -181,7 +183,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Quick Actions"
+                android:text="@string/quick_actions_label"
                 android:textSize="18sp"
                 android:textStyle="bold"
                 android:layout_marginTop="24dp"
@@ -191,7 +193,7 @@
                 android:id="@+id/btn_emergency_broadcast"
                 android:layout_width="match_parent"
                 android:layout_height="60dp"
-                android:text="Send Emergency Broadcast"
+                android:text="@string/btn_send_emergency_broadcast"
                 app:icon="@drawable/ic_safety"
                 android:backgroundTint="#D32F2F"
                 android:layout_marginBottom="12dp"
@@ -202,7 +204,7 @@
                 style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                 android:layout_width="match_parent"
                 android:layout_height="60dp"
-                android:text="Route Maintenance Tool"
+                android:text="@string/btn_route_maintenance_tool"
                 app:icon="@drawable/ic_settings"
                 android:textColor="@color/forest_green"
                 app:strokeColor="@color/forest_green"

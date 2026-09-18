@@ -1,14 +1,15 @@
-package com.sabaygala.app.adapters
+package com.example.sabaygala.adapters
 
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
-import com.sabaygala.app.R
-import com.sabaygala.app.models.Comment
+import com.example.sabaygala.R
+import com.example.sabaygala.models.Comment
 
 class CommentAdapter(
     private var comments: List<Comment>,
@@ -16,8 +17,19 @@ class CommentAdapter(
 ) : RecyclerView.Adapter<CommentAdapter.CommentViewHolder>() {
 
     fun updateComments(newComments: List<Comment>) {
+        val diffCallback = object : DiffUtil.Callback() {
+            override fun getOldListSize(): Int = comments.size
+            override fun getNewListSize(): Int = newComments.size
+            override fun areItemsTheSame(oldItemPosition: Int, newItemPosition: Int): Boolean {
+                return comments[oldItemPosition].commentId == newComments[newItemPosition].commentId
+            }
+            override fun areContentsTheSame(oldItemPosition: Int, newItemPosition: Int): Boolean {
+                return comments[oldItemPosition] == newComments[newItemPosition]
+            }
+        }
+        val diffResult = DiffUtil.calculateDiff(diffCallback)
         comments = newComments
-        notifyDataSetChanged()
+        diffResult.dispatchUpdatesTo(this)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): CommentViewHolder {

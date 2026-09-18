@@ -1,13 +1,14 @@
-package com.sabaygala.app.adapters
+package com.example.sabaygala.adapters
 
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
+import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
-import com.sabaygala.app.R
+import com.example.sabaygala.R
 
 data class UserSearchModel(
     val userId: String = "",
@@ -22,8 +23,19 @@ class UserAdapter(
 ) : RecyclerView.Adapter<UserAdapter.ViewHolder>() {
 
     fun updateUsers(newUsers: List<UserSearchModel>) {
+        val diffCallback = object : DiffUtil.Callback() {
+            override fun getOldListSize(): Int = users.size
+            override fun getNewListSize(): Int = newUsers.size
+            override fun areItemsTheSame(oldItemPosition: Int, newItemPosition: Int): Boolean {
+                return users[oldItemPosition].userId == newUsers[newItemPosition].userId
+            }
+            override fun areContentsTheSame(oldItemPosition: Int, newItemPosition: Int): Boolean {
+                return users[oldItemPosition] == newUsers[newItemPosition]
+            }
+        }
+        val diffResult = DiffUtil.calculateDiff(diffCallback)
         users = newUsers
-        notifyDataSetChanged()
+        diffResult.dispatchUpdatesTo(this)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {

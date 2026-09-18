@@ -1,4 +1,4 @@
-package com.sabaygala.app.data
+package com.example.sabaygala.data
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey

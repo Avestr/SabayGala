@@ -1,12 +1,14 @@
-package com.sabaygala.app.adapters
+package com.example.sabaygala.adapters
 
 import android.text.format.DateUtils
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
-import com.sabaygala.app.databinding.ItemSosAlertBinding
-import com.sabaygala.app.models.SosAlert
+import com.example.sabaygala.R
+import com.example.sabaygala.databinding.ItemSosAlertBinding
+import com.example.sabaygala.models.SosAlert
 
 class AlertAdapter(
     private var alerts: List<SosAlert>,
@@ -14,7 +16,7 @@ class AlertAdapter(
     private val onAcknowledgeClick: (SosAlert) -> Unit
 ) : RecyclerView.Adapter<AlertAdapter.AlertViewHolder>() {
 
-    inner class AlertViewHolder(val binding: ItemSosAlertBinding) : RecyclerView.ViewHolder(binding.root)
+    class AlertViewHolder(val binding: ItemSosAlertBinding) : RecyclerView.ViewHolder(binding.root)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): AlertViewHolder {
         val binding = ItemSosAlertBinding.inflate(LayoutInflater.from(parent.context), parent, false)
@@ -25,7 +27,7 @@ class AlertAdapter(
         val alert = alerts[position]
         holder.binding.apply {
             tvHikerName.text = alert.userName
-            tvAlertType.text = "Type: ${alert.type}"
+            tvAlertType.text = root.context.getString(R.string.alert_type_format, alert.type)
             
             val timeAgo = DateUtils.getRelativeTimeSpanString(
                 alert.timestamp,
@@ -37,7 +39,7 @@ class AlertAdapter(
             // If already acknowledged, hide the button or change state
             if (alert.status == "ACKNOWLEDGED") {
                 btnAcknowledge.visibility = View.GONE
-                tvAlertType.text = "Type: ${alert.type} (Responding...)"
+                tvAlertType.text = root.context.getString(R.string.alert_type_responding_format, alert.type)
             } else {
                 btnAcknowledge.visibility = View.VISIBLE
             }
@@ -50,7 +52,18 @@ class AlertAdapter(
     override fun getItemCount(): Int = alerts.size
 
     fun updateAlerts(newAlerts: List<SosAlert>) {
+        val diffCallback = object : DiffUtil.Callback() {
+            override fun getOldListSize(): Int = alerts.size
+            override fun getNewListSize(): Int = newAlerts.size
+            override fun areItemsTheSame(oldItemPosition: Int, newItemPosition: Int): Boolean {
+                return alerts[oldItemPosition].userId == newAlerts[newItemPosition].userId
+            }
+            override fun areContentsTheSame(oldItemPosition: Int, newItemPosition: Int): Boolean {
+                return alerts[oldItemPosition] == newAlerts[newItemPosition]
+            }
+        }
+        val diffResult = DiffUtil.calculateDiff(diffCallback)
         alerts = newAlerts
-        notifyDataSetChanged()
+        diffResult.dispatchUpdatesTo(this)
     }
 }

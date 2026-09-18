@@ -1,4 +1,4 @@
-package com.sabaygala.app.ui
+package com.example.sabaygala.ui
 
 import android.os.Bundle
 import android.view.LayoutInflater

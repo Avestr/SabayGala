@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/cream">
+    android:background="@color/soft_off_white">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -11,14 +11,31 @@
         android:orientation="vertical"
         android:padding="20dp">
 
-        <TextView
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Edit Profile"
-            android:textSize="24sp"
-            android:textStyle="bold"
-            android:textColor="@color/green_dark"
-            android:layout_marginBottom="20dp" />
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="20dp">
+
+            <ImageButton
+                android:id="@+id/btn_back"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_arrow_back"
+                app:tint="@color/green_dark"
+                android:contentDescription="@string/desc_back"
+                android:layout_marginStart="-12dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/edit_profile_title"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:textColor="@color/green_dark" />
+        </LinearLayout>
 
         <RelativeLayout
             android:layout_width="match_parent"
@@ -29,10 +46,10 @@
                 android:id="@+id/edit_profile_image"
                 android:layout_width="120dp"
                 android:layout_height="120dp"
-                android:layout_centerHorizontal="true"
                 android:padding="2dp"
                 android:scaleType="centerCrop"
                 android:src="@drawable/ic_avatar_placeholder"
+                android:contentDescription="@string/desc_profile_image"
                 app:shapeAppearanceOverlay="@style/ShapeAppearance.MaterialComponents.SmallComponent"
                 app:strokeColor="@color/green_dark"
                 app:strokeWidth="2dp" />
@@ -45,6 +62,7 @@
                 android:layout_alignEnd="@+id/edit_profile_image"
                 android:layout_marginEnd="-8dp"
                 android:layout_marginBottom="-8dp"
+                android:contentDescription="@string/desc_profile_image"
                 app:fabSize="mini"
                 app:srcCompat="@android:drawable/ic_menu_camera"
                 app:tint="@color/white"
@@ -54,7 +72,7 @@
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Full Name"
+            android:hint="@string/hint_full_name"
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
 
             <com.google.android.material.textfield.TextInputEditText
@@ -73,14 +91,15 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:hint="Age"
+                android:hint="Birthdate"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
 
                 <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/edit_age"
+                    android:id="@+id/edit_birthdate"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="number" />
+                    android:focusable="false"
+                    android:clickable="true" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
@@ -88,7 +107,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="2"
                 android:layout_marginStart="12dp"
-                android:hint="Location (From)"
+                android:hint="@string/hint_location_from"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
 
                 <com.google.android.material.textfield.TextInputEditText
@@ -101,7 +120,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Gender"
+            android:text="@string/gender_label"
             android:layout_marginTop="16dp"
             android:textStyle="bold" />
 
@@ -116,7 +135,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:hint="Interests (comma separated, e.g. Camping, Photography)"
+            android:hint="@string/hint_interests"
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
 
             <com.google.android.material.textfield.TextInputEditText
@@ -129,7 +148,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:hint="Bio"
+            android:hint="@string/hint_bio"
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
 
             <com.google.android.material.textfield.TextInputEditText
@@ -143,7 +162,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Preferred Destination"
+            android:text="@string/preferred_destination_label"
             android:layout_marginTop="16dp"
             android:textStyle="bold" />
 
@@ -157,7 +176,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Skill Level"
+            android:text="@string/skill_level_label"
             android:layout_marginTop="16dp"
             android:textStyle="bold" />
 
@@ -171,7 +190,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Preferred Pacing"
+            android:text="@string/preferred_pacing_label"
             android:layout_marginTop="16dp"
             android:textStyle="bold" />
 
@@ -187,7 +206,7 @@
             android:layout_width="match_parent"
             android:layout_height="48dp"
             android:layout_marginTop="24dp"
-            android:text="Save Changes"
+            android:text="@string/btn_save_changes"
             android:backgroundTint="@color/green_dark" />
 
         <Button
@@ -195,7 +214,7 @@
             android:layout_width="match_parent"
             android:layout_height="48dp"
             android:layout_marginTop="8dp"
-            android:text="Cancel"
+            android:text="@string/btn_cancel"
             android:backgroundTint="#9E9E9E" />
     </LinearLayout>
 </ScrollView>

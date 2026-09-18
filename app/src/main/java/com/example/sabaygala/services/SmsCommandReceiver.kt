@@ -1,11 +1,11 @@
-package com.sabaygala.app.services
+package com.example.sabaygala.services
 
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.provider.Telephony
 import android.util.Log
-import com.sabaygala.app.data.TrailRepository
+import com.example.sabaygala.data.TrailRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch

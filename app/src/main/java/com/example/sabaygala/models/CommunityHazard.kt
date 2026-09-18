@@ -1,4 +1,4 @@
-package com.sabaygala.app.models
+package com.example.sabaygala.models
 
 /**
  * Model representing a trail hazard reported by the community.

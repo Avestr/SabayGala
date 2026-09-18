@@ -1,15 +1,16 @@
-package com.sabaygala.app.adapters
+package com.example.sabaygala.adapters
 
 import android.content.res.ColorStateList
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.ContextCompat
+import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
-import com.sabaygala.app.R
-import com.sabaygala.app.data.TrailWithNodesAndEdges
-import com.sabaygala.app.databinding.ItemTrailCardBinding
+import com.example.sabaygala.R
+import com.example.sabaygala.data.TrailWithNodesAndEdges
+import com.example.sabaygala.databinding.ItemTrailCardBinding
 
 class TrailCardAdapter(
     private var trails: List<TrailWithNodesAndEdges>,
@@ -17,8 +18,19 @@ class TrailCardAdapter(
 ) : RecyclerView.Adapter<TrailCardAdapter.ViewHolder>() {
 
     fun updateTrails(newTrails: List<TrailWithNodesAndEdges>) {
+        val diffCallback = object : DiffUtil.Callback() {
+            override fun getOldListSize(): Int = trails.size
+            override fun getNewListSize(): Int = newTrails.size
+            override fun areItemsTheSame(oldItemPosition: Int, newItemPosition: Int): Boolean {
+                return trails[oldItemPosition].trail.id == newTrails[newItemPosition].trail.id
+            }
+            override fun areContentsTheSame(oldItemPosition: Int, newItemPosition: Int): Boolean {
+                return trails[oldItemPosition] == newTrails[newItemPosition]
+            }
+        }
+        val diffResult = DiffUtil.calculateDiff(diffCallback)
         trails = newTrails
-        notifyDataSetChanged()
+        diffResult.dispatchUpdatesTo(this)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -42,12 +54,12 @@ class TrailCardAdapter(
                 trailLocation.text = trail.location
                 
                 // Requirement: Improved Elevation Gain labels
-                trailElevation.text = "${trail.elevation}m"
-                trailDistance.text = "${trail.distanceKm} km"
+                trailElevation.text = itemView.context.getString(R.string.elevation_format, trail.elevation)
+                trailDistance.text = itemView.context.getString(R.string.distance_km_format, trail.distanceKm.toString())
                 trailTime.text = trail.estimatedTime
                 
                 // Requirement: Detailed Difficulty Badges (1/9 to 9/9 scale)
-                trailDifficulty.text = "${trail.difficulty} (${trail.difficultyScale}/9)"
+                trailDifficulty.text = itemView.context.getString(R.string.difficulty_scale_format, trail.difficulty, trail.difficultyScale)
 
                 // Requirement: Standardized Difficulty Color Coding
                 val difficultyColor = when {

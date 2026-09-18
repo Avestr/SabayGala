@@ -1,17 +1,34 @@
-package com.sabaygala.app.adapters
+package com.example.sabaygala.adapters
 
 import android.content.Intent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
-import com.sabaygala.app.ChatActivity
-import com.sabaygala.app.R
-import com.sabaygala.app.models.UserMatch
+import com.example.sabaygala.ChatActivity
+import com.example.sabaygala.R
+import com.example.sabaygala.models.UserMatch
 
-class MatchesAdapter(private val matches: List<UserMatch>) :
+class MatchesAdapter(private var matches: List<UserMatch>) :
     RecyclerView.Adapter<MatchesAdapter.MatchViewHolder>() {
+
+    fun updateMatches(newMatches: List<UserMatch>) {
+        val diffCallback = object : DiffUtil.Callback() {
+            override fun getOldListSize(): Int = matches.size
+            override fun getNewListSize(): Int = newMatches.size
+            override fun areItemsTheSame(oldItemPosition: Int, newItemPosition: Int): Boolean {
+                return matches[oldItemPosition].userId == newMatches[newItemPosition].userId
+            }
+            override fun areContentsTheSame(oldItemPosition: Int, newItemPosition: Int): Boolean {
+                return matches[oldItemPosition] == newMatches[newItemPosition]
+            }
+        }
+        val diffResult = DiffUtil.calculateDiff(diffCallback)
+        matches = newMatches.toList()
+        diffResult.dispatchUpdatesTo(this)
+    }
 
     class MatchViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val name: TextView = itemView.findViewById(R.id.match_name)

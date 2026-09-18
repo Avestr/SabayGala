@@ -1,4 +1,4 @@
-package com.sabaygala.app.adapters
+package com.example.sabaygala.adapters
 
 import android.view.Gravity
 import android.view.LayoutInflater
@@ -6,13 +6,30 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
-import com.sabaygala.app.R
-import com.sabaygala.app.models.ChatMessage
+import com.example.sabaygala.R
+import com.example.sabaygala.models.ChatMessage
 import com.google.firebase.auth.FirebaseAuth
 
-class ChatAdapter(private val messages: List<ChatMessage>) :
+class ChatAdapter(private var messages: List<ChatMessage>) :
     RecyclerView.Adapter<ChatAdapter.ChatViewHolder>() {
+
+    fun updateMessages(newMessages: List<ChatMessage>) {
+        val diffCallback = object : DiffUtil.Callback() {
+            override fun getOldListSize(): Int = messages.size
+            override fun getNewListSize(): Int = newMessages.size
+            override fun areItemsTheSame(oldItemPosition: Int, newItemPosition: Int): Boolean {
+                return messages[oldItemPosition].messageId == newMessages[newItemPosition].messageId
+            }
+            override fun areContentsTheSame(oldItemPosition: Int, newItemPosition: Int): Boolean {
+                return messages[oldItemPosition] == newMessages[newItemPosition]
+            }
+        }
+        val diffResult = DiffUtil.calculateDiff(diffCallback)
+        messages = newMessages.toList()
+        diffResult.dispatchUpdatesTo(this)
+    }
 
     class ChatViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val text: TextView = itemView.findViewById(R.id.message_text)

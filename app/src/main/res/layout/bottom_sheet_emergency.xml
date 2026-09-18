@@ -17,7 +17,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Safety &amp; Emergency"
+        android:text="@string/safety_emergency_title"
         android:textSize="20sp"
         android:textStyle="bold"
         android:textColor="#D32F2F"
@@ -26,7 +26,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Select a category to notify responders or alert the community."
+        android:text="@string/safety_emergency_subtitle"
         android:textSize="14sp"
         android:layout_marginBottom="24dp" />
 
@@ -58,11 +58,12 @@
                     android:layout_width="32dp"
                     android:layout_height="32dp"
                     android:src="@drawable/ic_safety"
+                    android:importantForAccessibility="no"
                     app:tint="#D32F2F" />
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="General SOS"
+                    android:text="@string/general_sos_text"
                     android:layout_marginTop="8dp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -89,11 +90,12 @@
                     android:layout_width="32dp"
                     android:layout_height="32dp"
                     android:src="@drawable/ic_hazard_warning"
+                    android:importantForAccessibility="no"
                     app:tint="@color/sunrise_orange" />
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Trail Hazard"
+                    android:text="@string/trail_hazard_text"
                     android:layout_marginTop="8dp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -120,11 +122,12 @@
                     android:layout_width="32dp"
                     android:layout_height="32dp"
                     android:src="@drawable/ic_shield_24dp"
+                    android:importantForAccessibility="no"
                     app:tint="#D32F2F" />
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Medical Help"
+                    android:text="@string/medical_help_text"
                     android:layout_marginTop="8dp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -137,7 +140,7 @@
         android:layout_width="match_parent"
         android:layout_height="56dp"
         android:layout_marginTop="16dp"
-        android:text="Cancel"
+        android:text="@string/btn_cancel"
         android:backgroundTint="@android:color/darker_gray"
         android:textColor="@android:color/white"
         app:cornerRadius="12dp" />

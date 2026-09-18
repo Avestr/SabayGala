@@ -1,4 +1,4 @@
-package com.sabaygala.app.fragments
+package com.example.sabaygala.fragments
 
 import android.Manifest
 import android.content.pm.PackageManager
@@ -7,6 +7,7 @@ import android.location.Location
 import android.os.Bundle
 import android.util.Log
 import android.view.View
+import android.view.ViewGroup
 import android.widget.Button
 import android.widget.ImageButton
 import android.widget.ImageView
@@ -16,14 +17,14 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
-import com.sabaygala.app.MainActivity
-import com.sabaygala.app.R
-import com.sabaygala.app.adapters.TrailCardAdapter
-import com.sabaygala.app.data.TrailRepository
-import com.sabaygala.app.data.TrailWithNodesAndEdges
-import com.sabaygala.app.databinding.FragmentDashboardBinding
-import com.sabaygala.app.ui.BaseFragment
-import com.sabaygala.app.ui.ElevationProfileView
+import com.example.sabaygala.MainActivity
+import com.example.sabaygala.R
+import com.example.sabaygala.adapters.TrailCardAdapter
+import com.example.sabaygala.data.TrailRepository
+import com.example.sabaygala.data.TrailWithNodesAndEdges
+import com.example.sabaygala.databinding.FragmentDashboardBinding
+import com.example.sabaygala.ui.BaseFragment
+import com.example.sabaygala.ui.ElevationProfileView
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
 import com.google.android.material.bottomsheet.BottomSheetDialog
@@ -35,6 +36,7 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
+import java.util.Locale
 
 /**
  * Fragment that displays a dashboard of trails.
@@ -131,9 +133,9 @@ class DashboardFragment : BaseFragment<FragmentDashboardBinding>(
         if (filtered.isEmpty()) {
             binding.emptyState.visibility = View.VISIBLE
             val emptyMsg = when(position) {
-                0 -> "No official trails available yet."
-                1 -> "Adjust your skill level in Profile to see recommendations."
-                else -> "You haven't recorded any trails yet."
+                0 -> getString(R.string.no_official_trails)
+                1 -> getString(R.string.adjust_skill_recommendations)
+                else -> getString(R.string.no_recorded_trails)
             }
             binding.emptyState.findViewById<TextView>(R.id.empty_state_text)?.text = emptyMsg
             Log.d("DashboardFragment", "Displaying empty state with message: $emptyMsg")
@@ -145,7 +147,7 @@ class DashboardFragment : BaseFragment<FragmentDashboardBinding>(
 
     private fun getRecommendedTrails(): List<TrailWithNodesAndEdges> {
         return allTrails.filter { it.trail.isValidated }.filter { trail ->
-            val difficulty = trail.trail.difficulty.lowercase()
+            val difficulty = trail.trail.difficulty.lowercase(Locale.ROOT)
             when (userSkillLevel) {
                 1 -> difficulty.contains("minor") || difficulty.contains("easy")
                 3 -> difficulty.contains("minor") || difficulty.contains("moderate") || (difficulty.contains("major") && trail.trail.distanceKm < 6)
@@ -170,7 +172,8 @@ class DashboardFragment : BaseFragment<FragmentDashboardBinding>(
 
     private fun showTrailDetails(trail: TrailWithNodesAndEdges) {
         val dialog = BottomSheetDialog(requireContext())
-        val view = layoutInflater.inflate(R.layout.bottom_sheet_trail_details, null)
+        // FIX: Pass the binding root as the parent for inflation to respect layout params
+        val view = layoutInflater.inflate(R.layout.bottom_sheet_trail_details, binding.root as? ViewGroup, false)
         
         val trailImage = view.findViewById<ImageView>(R.id.detail_trail_image)
         val difficultyTag = view.findViewById<TextView>(R.id.detail_trail_difficulty)
@@ -186,17 +189,17 @@ class DashboardFragment : BaseFragment<FragmentDashboardBinding>(
         validationBadge.visibility = if (trail.trail.isValidated) View.VISIBLE else View.GONE
         
         // Requirement: Elevation Gain Label
-        view.findViewById<TextView>(R.id.detail_trail_elevation).text = "${trail.trail.elevation}m"
+        view.findViewById<TextView>(R.id.detail_trail_elevation).text = getString(R.string.elevation_format, trail.trail.elevation)
         
-        view.findViewById<TextView>(R.id.detail_trail_distance).text = "${trail.trail.distanceKm} km"
+        view.findViewById<TextView>(R.id.detail_trail_distance).text = getString(R.string.distance_km_format, trail.trail.distanceKm.toString())
         view.findViewById<TextView>(R.id.detail_trail_time).text = trail.trail.estimatedTime
         
         descriptionView.text = trail.trail.description.ifEmpty { 
-            "Explore the scenic trails of ${trail.trail.name}. This hike is rated as ${trail.trail.difficulty} and offers great views of Bataan."
+            getString(R.string.default_trail_description, trail.trail.name, trail.trail.difficulty)
         }
 
         // Requirement: Difficulty Scale (1/9 to 9/9)
-        difficultyTag.text = "${trail.trail.difficulty} (${trail.trail.difficultyScale}/9)"
+        difficultyTag.text = getString(R.string.difficulty_scale_format, trail.trail.difficulty, trail.trail.difficultyScale)
         val difficultyColor = when {
             trail.trail.difficultyScale <= 3 -> R.color.forest_green
             trail.trail.difficultyScale <= 6 -> R.color.difficulty_intermediate
@@ -223,11 +226,11 @@ class DashboardFragment : BaseFragment<FragmentDashboardBinding>(
         btnDownload.setOnClickListener {
             viewLifecycleOwner.lifecycleScope.launch {
                 btnDownload.isEnabled = false
-                Toast.makeText(requireContext(), "Downloading trail data for offline use...", Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), getString(R.string.downloading_trail_data), Toast.LENGTH_SHORT).show()
                 repository.downloadTrailForOffline(trail.trail.id)
                 withContext(Dispatchers.Main) {
                     btnDownload.setImageResource(R.drawable.ic_check_circle)
-                    Toast.makeText(requireContext(), "${trail.trail.name} is now available offline!", Toast.LENGTH_LONG).show()
+                    Toast.makeText(requireContext(), getString(R.string.trail_available_offline_format, trail.trail.name), Toast.LENGTH_LONG).show()
                 }
             }
         }
@@ -247,7 +250,7 @@ class DashboardFragment : BaseFragment<FragmentDashboardBinding>(
             return
         }
 
-        val lowerQuery = query.lowercase()
+        val lowerQuery = query.lowercase(Locale.getDefault())
         val currentTab = binding.tabLayoutTrails.selectedTabPosition
         val contextList = when(currentTab) {
             0 -> allTrails.filter { it.trail.isValidated }
@@ -256,8 +259,8 @@ class DashboardFragment : BaseFragment<FragmentDashboardBinding>(
         }
 
         val filtered = contextList.filter {
-            it.trail.name.lowercase().contains(lowerQuery) ||
-            it.trail.location.lowercase().contains(lowerQuery)
+            it.trail.name.lowercase(Locale.getDefault()).contains(lowerQuery) ||
+            it.trail.location.lowercase(Locale.getDefault()).contains(lowerQuery)
         }
         adapter.updateTrails(filtered)
     }

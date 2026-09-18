@@ -1,4 +1,4 @@
-package com.sabaygala.app.fragments
+package com.example.sabaygala.fragments
 
 import android.os.Bundle
 import android.text.Editable
@@ -7,11 +7,11 @@ import android.view.View
 import androidx.core.os.bundleOf
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.sabaygala.app.R
-import com.sabaygala.app.adapters.UserAdapter
-import com.sabaygala.app.adapters.UserSearchModel
-import com.sabaygala.app.databinding.FragmentSearchBinding
-import com.sabaygala.app.ui.BaseFragment
+import com.example.sabaygala.R
+import com.example.sabaygala.adapters.UserAdapter
+import com.example.sabaygala.adapters.UserSearchModel
+import com.example.sabaygala.databinding.FragmentSearchBinding
+import com.example.sabaygala.ui.BaseFragment
 import com.google.firebase.database.*
 
 /**

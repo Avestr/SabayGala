@@ -1,11 +1,11 @@
-package com.sabaygala.app.services
+package com.example.sabaygala.services
 
 import android.content.Context
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.sabaygala.app.data.TrailDao
-import com.sabaygala.app.data.TrailDatabase
+import com.example.sabaygala.data.TrailDao
+import com.example.sabaygala.data.TrailDatabase
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals

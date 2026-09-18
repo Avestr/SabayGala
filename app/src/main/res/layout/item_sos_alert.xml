@@ -26,6 +26,7 @@
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:src="@drawable/ic_safety"
+                android:importantForAccessibility="no"
                 app:tint="#D32F2F" />
 
             <LinearLayout
@@ -39,7 +40,7 @@
                     android:id="@+id/tv_hiker_name"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Hiker Name"
+                    android:text="@string/hiker_name_placeholder"
                     android:textSize="18sp"
                     android:textStyle="bold" />
 
@@ -47,7 +48,7 @@
                     android:id="@+id/tv_alert_type"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Type: Medical Emergency"
+                    android:text="@string/type_medical_emergency"
                     android:textColor="#D32F2F"
                     android:textSize="14sp" />
 
@@ -55,7 +56,7 @@
                     android:id="@+id/tv_alert_time"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="10 minutes ago"
+                    android:text="@string/ten_minutes_ago"
                     android:textColor="#757575"
                     android:textSize="12sp" />
 
@@ -75,7 +76,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="8dp"
-                android:text="ACKNOWLEDGE"
+                android:text="@string/btn_acknowledge"
                 android:textColor="#D32F2F"
                 app:strokeColor="#D32F2F" />
 
@@ -84,7 +85,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:backgroundTint="#D32F2F"
-                android:text="LOCATE"
+                android:text="@string/btn_locate"
                 android:textColor="@android:color/white" />
         </LinearLayout>
     </LinearLayout>

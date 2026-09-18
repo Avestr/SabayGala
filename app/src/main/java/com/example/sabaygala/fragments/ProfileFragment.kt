@@ -1,7 +1,8 @@
-package com.sabaygala.app.fragments
+package com.example.sabaygala.fragments
 
 import android.graphics.PorterDuff
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.ImageView
 import android.widget.TextView
@@ -9,11 +10,11 @@ import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
-import com.sabaygala.app.R
-import com.sabaygala.app.adapters.PostAdapter
-import com.sabaygala.app.databinding.FragmentProfileBinding
-import com.sabaygala.app.models.HikePost
-import com.sabaygala.app.ui.BaseFragment
+import com.example.sabaygala.R
+import com.example.sabaygala.adapters.PostAdapter
+import com.example.sabaygala.databinding.FragmentProfileBinding
+import com.example.sabaygala.models.HikePost
+import com.example.sabaygala.ui.BaseFragment
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.*
 
@@ -23,7 +24,6 @@ class ProfileFragment : BaseFragment<FragmentProfileBinding>(FragmentProfileBind
     private lateinit var database: DatabaseReference
     private lateinit var timelineAdapter: PostAdapter
     private val userPostsList = mutableListOf<HikePost>()
-    // Unified URL format (no trailing slash)
     private val DB_URL = "https://sabaygala-default-rtdb.asia-southeast1.firebasedatabase.app"
     
     private var targetUserId: String? = null
@@ -43,6 +43,18 @@ class ProfileFragment : BaseFragment<FragmentProfileBinding>(FragmentProfileBind
         setupRecyclerView()
         loadUserData()
         loadUserTimeline()
+        
+        // Handle Back Button
+        binding.profileToolbar.setNavigationOnClickListener {
+            parentFragmentManager.popBackStack()
+        }
+        
+        // Show/hide back button based on whether we can go back
+        if (parentFragmentManager.backStackEntryCount > 0) {
+            binding.profileToolbar.setNavigationIcon(R.drawable.ic_arrow_back)
+        } else {
+            binding.profileToolbar.navigationIcon = null
+        }
         
         if (isOwnProfile) {
             binding.profilePostBtn.setOnClickListener {
@@ -64,13 +76,13 @@ class ProfileFragment : BaseFragment<FragmentProfileBinding>(FragmentProfileBind
 
     private fun setupUI(isOwnProfile: Boolean) {
         if (isOwnProfile) {
-            binding.profileToolbar.title = "My Profile"
+            binding.profileToolbar.title = getString(R.string.my_profile)
             binding.profilePostComposer.visibility = View.VISIBLE
-            binding.tvTimelineTitle.text = "Your Recent Adventures"
+            binding.tvTimelineTitle.text = getString(R.string.recent_adventures_title)
         } else {
-            binding.profileToolbar.title = targetUserName ?: "Hiker Profile"
+            binding.profileToolbar.title = targetUserName ?: getString(R.string.hiker_profile)
             binding.profilePostComposer.visibility = View.GONE
-            binding.tvTimelineTitle.text = "${targetUserName ?: "User"}'s Adventures"
+            binding.tvTimelineTitle.text = getString(R.string.user_adventures_title_format, targetUserName ?: "User")
         }
     }
 
@@ -82,7 +94,7 @@ class ProfileFragment : BaseFragment<FragmentProfileBinding>(FragmentProfileBind
             onPostClick = { post -> openPostDetail(post.postId) },
             onAvatarClick = { post ->
                 if (post.userId != targetUserId) {
-                    val fragment = ProfileFragment.newInstance(post.userId, post.userName)
+                    val fragment = newInstance(post.userId, post.userName)
                     parentFragmentManager.beginTransaction()
                         .replace(R.id.fragment_container, fragment)
                         .addToBackStack(null)
@@ -104,34 +116,40 @@ class ProfileFragment : BaseFragment<FragmentProfileBinding>(FragmentProfileBind
 
     private fun loadUserData() {
         val userId = targetUserId ?: return
-        // FIXED: Changed "users" to "hikers"
+        Log.d("ProfileFragment", "Loading data for user: $userId")
+        
         database.child("hikers").child(userId).addValueEventListener(object : ValueEventListener {
             override fun onDataChange(snapshot: DataSnapshot) {
                 if (!isAdded) return
                 
+                Log.d("ProfileFragment", "Data snapshot exists: ${snapshot.exists()}")
+                
                 if (snapshot.exists()) {
                     val fullname = snapshot.child("fullname").value?.toString() 
                         ?: snapshot.child("fullName").value?.toString() 
+                        ?: targetUserName
                         ?: "Unknown Hiker"
                     
                     val bio = snapshot.child("bio").value?.toString() 
                         ?: snapshot.child("caption").value?.toString() 
-                        ?: "Exploring the peaks 🏔️"
+                        ?: getString(R.string.exploring_peaks_bio)
                         
-                    val destination = snapshot.child("destination").value?.toString() ?: "Undecided"
-                    val skill = snapshot.child("skillLevel").value?.toString() ?: "Beginner"
+                    val destination = snapshot.child("destination").value?.toString() ?: getString(R.string.undecided_label)
+                    val skill = snapshot.child("skillLevel").value?.toString() ?: getString(R.string.beginner_label)
                     val age = snapshot.child("age").value?.toString() ?: ""
                     val gender = snapshot.child("gender").value?.toString() ?: ""
-                    val locationFrom = snapshot.child("locationFrom").value?.toString() ?: "Philippines"
+                    val locationFrom = snapshot.child("locationFrom").value?.toString() ?: getString(R.string.philippines_label)
                     val profilePic = snapshot.child("profileImageUrl").value?.toString()
-                    val pacing = snapshot.child("pacing").value?.toString() ?: "Moderate"
+                    val pacing = snapshot.child("pacing").value?.toString() ?: getString(R.string.moderate_label)
 
                     binding.profileName.text = fullname
                     binding.profileCaption.text = bio
-                    binding.profileAgeGender.text = if (age.isNotEmpty()) "$age | $gender" else gender
+                    binding.profileAgeGender.text = if (age.isNotEmpty() && gender.isNotEmpty()) "$age | $gender" else if (age.isNotEmpty()) age else gender
                     binding.profileLocationFrom.text = "From $locationFrom"
                     binding.profileDestination.text = "📍 $destination"
-                    binding.profileSkill.text = "⛏️ $skill • ⚡ $pacing"
+                    binding.profileSkill.text = "⛏️ $skill • $pacing"
+                    
+                    // ...
                     
                     if (!profilePic.isNullOrEmpty()) {
                         Glide.with(this@ProfileFragment)
@@ -190,7 +208,6 @@ class ProfileFragment : BaseFragment<FragmentProfileBinding>(FragmentProfileBind
 
     private fun loadUserTimeline() {
         val userId = targetUserId ?: return
-        // Requirement: Removing complex sorting/filtering to bypass index requirements if needed
         database.child("posts").addValueEventListener(object : ValueEventListener {
             override fun onDataChange(snapshot: DataSnapshot) {
                 if (!isAdded) return
@@ -213,7 +230,6 @@ class ProfileFragment : BaseFragment<FragmentProfileBinding>(FragmentProfileBind
         val currentUser = auth.currentUser ?: return
         val postId = database.child("posts").push().key ?: return
 
-        // FIXED: Changed "users" to "hikers"
         database.child("hikers").child(currentUser.uid).get().addOnSuccessListener { userSnapshot ->
             val name = userSnapshot.child("fullname").value?.toString() ?: currentUser.displayName ?: "Anonymous"
             val avatar = userSnapshot.child("profileImageUrl").value?.toString()
@@ -230,7 +246,7 @@ class ProfileFragment : BaseFragment<FragmentProfileBinding>(FragmentProfileBind
             database.child("posts").child(postId).setValue(post)
                 .addOnSuccessListener {
                     binding.profilePostInput.text.clear()
-                    Toast.makeText(requireContext(), "Adventure shared!", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(requireContext(), getString(R.string.adventure_shared), Toast.LENGTH_SHORT).show()
                 }
         }
     }

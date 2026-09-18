@@ -43,7 +43,8 @@
             android:background="@drawable/spinner_bg"
             android:padding="8dp"
             android:layout_marginBottom="16dp"
-            android:inputType="text" />
+            android:inputType="text"
+            android:autofillHints="none" />
 
         <!-- Gender Filter -->
         <TextView
@@ -95,7 +96,8 @@
             android:background="@drawable/spinner_bg"
             android:padding="8dp"
             android:layout_marginBottom="16dp"
-            android:inputType="number" />
+            android:inputType="number"
+            android:autofillHints="none" />
 
         <!-- Location (City) Filter -->
         <TextView
@@ -113,7 +115,8 @@
             android:background="@drawable/spinner_bg"
             android:padding="8dp"
             android:layout_marginBottom="24dp"
-            android:inputType="text" />
+            android:inputType="text"
+            android:autofillHints="none" />
 
         <!-- Preferred Skill Level -->
         <TextView

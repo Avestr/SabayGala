@@ -1,4 +1,4 @@
-package com.sabaygala.app.services
+package com.example.sabaygala.services
 
 import android.content.Context
 import android.graphics.Bitmap
@@ -8,7 +8,7 @@ import android.util.Base64
 import android.util.Log
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
-import com.sabaygala.app.models.HikePost
+import com.example.sabaygala.models.HikePost
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.FirebaseDatabase
 import com.google.firebase.database.ServerValue

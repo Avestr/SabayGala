@@ -1,8 +1,8 @@
-package com.sabaygala.app.data
+package com.example.sabaygala.data
 
 import android.content.Context
 import android.util.Log
-import com.sabaygala.app.models.HikePost
+import com.example.sabaygala.models.HikePost
 import com.google.firebase.database.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -192,6 +192,30 @@ class TrailRepository(private val context: Context) {
             )
             firebaseDb.child("trail_hazards").child("${startId}_${endId}").setValue(syncData)
         }
+    }
+
+    suspend fun syncGearShops() = withContext(Dispatchers.IO) {
+        try {
+            Log.d("TrailRepository", "Syncing Gear Shops from Firebase...")
+            val snapshot = firebaseDb.child("gear_shops").get().await()
+            if (snapshot.exists()) {
+                val shops = mutableListOf<GearShopEntity>()
+                snapshot.children.forEach { snap ->
+                    val shop = snap.getValue(GearShopEntity::class.java)
+                    if (shop != null) shops.add(shop)
+                }
+                if (shops.isNotEmpty()) {
+                    trailDao.clearGearShops()
+                    trailDao.insertGearShops(shops)
+                }
+            }
+        } catch (e: Exception) {
+            Log.e("TrailRepository", "Gear shop sync failed: ${e.message}")
+        }
+    }
+
+    suspend fun getGearShops(): List<GearShopEntity> = withContext(Dispatchers.IO) {
+        trailDao.getAllGearShops()
     }
 
     suspend fun syncPosts() { /* ... */ }

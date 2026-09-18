@@ -1,4 +1,4 @@
-package com.sabaygala.app.workers
+package com.example.sabaygala.workers
 
 import android.content.Context
 import android.util.Log
@@ -65,6 +65,7 @@ class EmergencyWorker(context: Context, params: WorkerParameters) : CoroutineWor
             .add("apikey", apiKey)
             .add("number", toNumber)
             .add("message", message)
+            .add("sendername", "SABAYGALA") // Requirement: Professional Sender Name
             .build()
             
         val request = Request.Builder()

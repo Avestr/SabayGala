@@ -1,4 +1,4 @@
-package com.sabaygala.app.services
+package com.example.sabaygala.services
 
 import android.annotation.SuppressLint
 import android.app.*
@@ -12,12 +12,13 @@ import android.os.Looper
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.work.*
-import com.sabaygala.app.MainActivity
-import com.sabaygala.app.R
-import com.sabaygala.app.algorithms.DijkstraAlgorithm
-import com.sabaygala.app.data.TrailDatabase
-import com.sabaygala.app.models.TrailNode
-import com.sabaygala.app.models.TrailEdge
+import com.example.sabaygala.MainActivity
+import com.example.sabaygala.R
+import com.example.sabaygala.algorithms.DijkstraAlgorithm
+import com.example.sabaygala.data.TrailDatabase
+import com.example.sabaygala.models.TrailNode
+import com.example.sabaygala.models.TrailEdge
+import com.example.sabaygala.services.SmsQueueManager
 import com.google.android.gms.location.*
 import com.google.android.gms.maps.model.LatLng
 import com.google.firebase.auth.FirebaseAuth
@@ -38,6 +39,7 @@ class TrackingService : Service() {
     private lateinit var fusedLocationProviderClient: FusedLocationProviderClient
     private lateinit var geofencingClient: GeofencingClient
     private lateinit var locationCallback: LocationCallback
+    private lateinit var smsQueueManager: SmsQueueManager
     private val DB_URL = "https://sabaygala-default-rtdb.asia-southeast1.firebasedatabase.app/"
     private val database = FirebaseDatabase.getInstance(DB_URL).reference
     private val auth = FirebaseAuth.getInstance()
@@ -58,6 +60,7 @@ class TrackingService : Service() {
 
     private var activeTrailId: String? = null
     private var activeTrailName: String? = null
+    private var responderPhone: String = "09707643545" // Default
     private var startTime: Long = 0
     private var totalDistance: Double = 0.0
 
@@ -71,6 +74,7 @@ class TrackingService : Service() {
         super.onCreate()
         fusedLocationProviderClient = LocationServices.getFusedLocationProviderClient(this)
         geofencingClient = LocationServices.getGeofencingClient(this)
+        smsQueueManager = SmsQueueManager(this)
 
         locationCallback = object : LocationCallback() {
             override fun onLocationResult(locationResult: LocationResult) {
@@ -91,6 +95,16 @@ class TrackingService : Service() {
         serviceScope.launch {
             try {
                 val db = TrailDatabase.getDatabase(applicationContext).trailDao()
+                
+                // Fetch dynamic responder phone if available
+                trailId?.let { id ->
+                    val trailData = db.getTrailWithNodesAndEdgesById(id)
+                    trailData?.let {
+                        responderPhone = it.trail.responderPhone
+                        Log.d("TrackingService", "Loaded dynamic responder for $activeTrailName: $responderPhone")
+                    }
+                }
+
                 val nodes = db.getAllNodes().map { TrailNode(it.id, it.name, it.latitude, it.longitude, it.isCheckpoint, it.description) }
                 val edges = db.getAllEdges().map { 
                     TrailEdge(
@@ -191,8 +205,19 @@ class TrackingService : Service() {
             val elapsed = System.currentTimeMillis() - lastMovementTime
             if (elapsed > inactivityThresholdMillis) {
                 sendSafetyAlert("Inactivity Detected! Are you okay?")
+                sendSmsAlert("INACTIVITY", currentLocation)
             }
         }
+    }
+
+    private fun sendSmsAlert(type: String, location: Location) {
+        val mapsLink = "https://maps.google.com/?q=${location.latitude},${location.longitude}"
+        val user = auth.currentUser
+        val userName = user?.displayName ?: "A Hiker"
+        val message = "🚨 SABAYGALA SAFETY ALERT!\nHiker: $userName\nIssue: $type\nLocation: $mapsLink"
+        
+        // Use dynamic Responder Number
+        smsQueueManager.sendSms(responderPhone, message, isHighPriority = true)
     }
 
     /**
@@ -206,6 +231,7 @@ class TrackingService : Service() {
 
         if (currentLocation.hasSpeed() && currentLocation.speed < minimumSafeSpeedMps && currentLocation.speed > 0) {
             sendSafetyAlert("Abnormal Pacing Detected: You are moving very slowly. Do you need assistance?")
+            sendSmsAlert("ABNORMAL_PACING", currentLocation)
             lastPaceCheckTime = currentTime
         }
     }
@@ -238,7 +264,8 @@ class TrackingService : Service() {
 
     @SuppressLint("MissingPermission")
     private fun startLocationUpdates() {
-        val locationRequest = LocationRequest.Builder(Priority.PRIORITY_HIGH_ACCURACY, 30000) 
+        val locationRequest = LocationRequest.Builder(30000)
+            .setPriority(Priority.PRIORITY_HIGH_ACCURACY)
             .setMinUpdateIntervalMillis(15000)
             .build()
 
@@ -317,12 +344,14 @@ class TrackingService : Service() {
         )
 
         return NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle("SabayGala Active Monitor")
+            .setContentTitle("Hike Safety Monitoring Active")
             .setContentText(contentText)
+            .setSubText("SabayGala uses your location to keep you safe on the trail.")
             .setSmallIcon(R.drawable.ic_shield_24dp)
             .setContentIntent(pendingIntent)
             .setOngoing(true)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
             .build()
     }
 

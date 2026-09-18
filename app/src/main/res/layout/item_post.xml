@@ -27,6 +27,7 @@
                 android:layout_width="40dp"
                 android:layout_height="40dp"
                 android:src="@drawable/ic_avatar_placeholder"
+                android:contentDescription="@string/desc_user_avatar"
                 android:background="@drawable/circle_border_green"
                 android:scaleType="centerCrop" />
 
@@ -41,7 +42,7 @@
                     android:id="@+id/tvUserName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Ethan Forest"
+                    android:text="@string/ethan_forest_placeholder"
                     android:textStyle="bold"
                     android:textSize="16sp"
                     android:textColor="@color/dark_gray" />
@@ -50,7 +51,7 @@
                     android:id="@+id/tvDateTime"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Apr 12, 2026 · 1:19 PM"
+                    android:text="@string/date_time_placeholder"
                     android:textSize="12sp"
                     android:textColor="@color/gray" />
             </LinearLayout>
@@ -63,7 +64,7 @@
                 android:background="@drawable/bg_difficulty_chip"
                 android:paddingHorizontal="10dp"
                 android:paddingVertical="4dp"
-                android:text="Beginner"
+                android:text="@string/beginner_label"
                 android:textColor="@color/forest_green"
                 android:textSize="12sp"
                 android:textStyle="bold"
@@ -82,6 +83,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:scaleType="centerCrop"
+                android:contentDescription="@string/desc_post_image"
                 android:background="@drawable/ic_trail_placeholder" />
 
             <!-- Dark overlay for text readability -->
@@ -102,7 +104,7 @@
                     android:id="@+id/tvTrailName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Mt. Batulao"
+                    android:text="@string/mt_batulao"
                     android:textColor="@android:color/white"
                     android:textSize="20sp"
                     android:textStyle="bold" />
@@ -112,7 +114,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="Nasugbu, Batangas"
+                    android:text="@string/nasugbu_batangas"
                     android:textColor="@android:color/white"
                     android:textSize="14sp"
                     android:alpha="0.9" />
@@ -127,7 +129,7 @@
             android:layout_marginHorizontal="12dp"
             android:layout_marginTop="8dp"
             android:layout_marginBottom="4dp"
-            android:text="Looking for a buddy to hike Mt. Batulao! 🏔️"
+            android:text="@string/post_content_placeholder"
             android:textSize="15sp"
             android:textColor="@color/dark_gray"
             android:lineSpacingExtra="2dp" />
@@ -157,6 +159,7 @@
                     android:layout_width="24dp"
                     android:layout_height="24dp"
                     android:src="@drawable/ic_like_border"
+                    android:importantForAccessibility="no"
                     app:tint="@color/gray" />
 
                 <TextView
@@ -164,7 +167,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="4dp"
-                    android:text="0"
+                    android:text="@string/count_zero"
                     android:textSize="14sp"
                     android:textColor="@color/gray" />
             </LinearLayout>
@@ -186,6 +189,7 @@
                     android:layout_width="24dp"
                     android:layout_height="24dp"
                     android:src="@drawable/ic_comment"
+                    android:importantForAccessibility="no"
                     app:tint="@color/gray" />
 
                 <TextView
@@ -193,7 +197,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="4dp"
-                    android:text="0"
+                    android:text="@string/count_zero"
                     android:textSize="14sp"
                     android:textColor="@color/gray" />
             </LinearLayout>
@@ -215,6 +219,7 @@
                     android:layout_width="24dp"
                     android:layout_height="24dp"
                     android:src="@drawable/ic_share"
+                    android:importantForAccessibility="no"
                     app:tint="@color/gray" />
             </LinearLayout>
 

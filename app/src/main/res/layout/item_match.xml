@@ -22,6 +22,7 @@
             android:layout_height="60dp"
             android:src="@drawable/ic_avatar_placeholder"
             android:scaleType="centerCrop"
+            android:contentDescription="@string/desc_profile_photo"
             app:shapeAppearanceOverlay="@style/ShapeAppearance.Material3.Corner.Full"
             android:background="@color/soft_off_white" />
 
@@ -36,7 +37,7 @@
                 android:id="@+id/match_name"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="User Name"
+                android:text="@string/user_name_placeholder"
                 android:textColor="@color/forest_green"
                 android:textSize="18sp"
                 android:textStyle="bold" />
@@ -45,7 +46,7 @@
                 android:id="@+id/last_message"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Tap to start chatting"
+                android:text="@string/tap_to_chat"
                 android:textColor="@color/gray"
                 android:textSize="14sp"
                 android:layout_marginTop="2dp" />
@@ -55,6 +56,7 @@
             android:layout_width="24dp"
             android:layout_height="24dp"
             android:src="@drawable/ic_chat_24dp"
+            android:importantForAccessibility="no"
             app:tint="@color/forest_green" />
 
     </LinearLayout>

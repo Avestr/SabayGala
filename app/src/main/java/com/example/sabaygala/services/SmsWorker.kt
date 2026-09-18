@@ -1,4 +1,4 @@
-package com.sabaygala.app.services
+package com.example.sabaygala.services
 
 import android.Manifest
 import android.content.Context
@@ -9,7 +9,7 @@ import android.util.Log
 import androidx.core.content.ContextCompat
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
-import com.sabaygala.app.data.TrailDatabase
+import com.example.sabaygala.data.TrailDatabase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 

@@ -1,6 +1,6 @@
-package com.sabaygala.app.algorithms
+package com.example.sabaygala.algorithms
 
-import com.sabaygala.app.models.HikerProfile
+import com.example.sabaygala.models.HikerProfile
 import kotlin.math.abs
 import kotlin.math.pow
 import kotlin.math.sqrt

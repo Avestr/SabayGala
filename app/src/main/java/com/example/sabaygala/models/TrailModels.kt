@@ -1,4 +1,4 @@
-package com.sabaygala.app.models
+package com.example.sabaygala.models
 
 import com.google.android.gms.maps.model.LatLng
 

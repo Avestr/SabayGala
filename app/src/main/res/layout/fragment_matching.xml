@@ -17,9 +17,8 @@
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
-            app:title="Find Hiking Partners"
-            app:titleTextColor="@android:color/white"
-            app:navigationIcon="@drawable/ic_arrow_back">
+            app:title="@string/find_hiking_partners"
+            app:titleTextColor="@android:color/white">
 
             <ImageButton
                 android:id="@+id/filter_btn"
@@ -27,7 +26,7 @@
                 android:layout_height="48dp"
                 android:layout_gravity="end"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="Filter"
+                android:contentDescription="@string/desc_filter"
                 android:src="@drawable/ic_filter"
                 app:tint="@android:color/white" />
         </androidx.appcompat.widget.Toolbar>
@@ -58,7 +57,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:scaleType="centerCrop"
-                    android:src="@drawable/ic_avatar_placeholder" />
+                    android:src="@drawable/ic_avatar_placeholder"
+                    android:contentDescription="@string/desc_profile_photo" />
 
                 <!-- Dark Gradient Overlay (Bottom to Top) -->
                 <View
@@ -91,7 +91,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Alex Hiker, 28"
+                                android:text="@string/default_profile_name"
                                 android:textColor="@android:color/white"
                                 android:textSize="28sp"
                                 android:textStyle="bold"
@@ -104,7 +104,7 @@
                                 android:layout_height="40dp"
                                 android:src="@drawable/ic_message"
                                 android:background="?attr/selectableItemBackgroundBorderless"
-                                android:contentDescription="Message"
+                                android:contentDescription="@string/desc_message"
                                 app:tint="@android:color/white" />
                         </LinearLayout>
 
@@ -114,9 +114,9 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
-                            android:drawableStart="@drawable/ic_location_white"
+                            app:drawableStartCompat="@drawable/ic_location_white"
                             android:drawablePadding="6dp"
-                            android:text="Manila"
+                            android:text="@string/default_location"
                             android:textColor="@android:color/white"
                             android:textSize="14sp"
                             android:alpha="0.9" />
@@ -127,9 +127,9 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
-                            android:drawableStart="@drawable/ic_trail_white"
+                            app:drawableStartCompat="@drawable/ic_trail_white"
                             android:drawablePadding="8dp"
-                            android:text="Wants to hike: Mount Tarak Ridge"
+                            android:text="@string/default_wants_to_hike"
                             android:textColor="@android:color/white"
                             android:textSize="16sp"
                             android:alpha="0.95" />
@@ -139,9 +139,9 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="6dp"
-                            android:drawableStart="@drawable/ic_skill_white"
+                            app:drawableStartCompat="@drawable/ic_skill_white"
                             android:drawablePadding="8dp"
-                            android:text="Skill: Intermediate"
+                            android:text="@string/default_skill"
                             android:textColor="@android:color/white"
                             android:textSize="15sp"
                             android:alpha="0.95" />
@@ -151,7 +151,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="20dp"
-                            android:text="About"
+                            android:text="@string/about_label"
                             android:textColor="@android:color/white"
                             android:textSize="16sp"
                             android:textStyle="bold" />
@@ -161,7 +161,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
-                            android:text="Loves sunrise hikes and trail runs. Looking for a buddy this weekend!"
+                            android:text="@string/default_bio"
                             android:textColor="@android:color/white"
                             android:textSize="14sp"
                             android:alpha="0.9"
@@ -172,7 +172,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="20dp"
-                            android:text="Hiking Interests"
+                            android:text="@string/hiking_interests_label"
                             android:textColor="@android:color/white"
                             android:textSize="16sp"
                             android:textStyle="bold" />
@@ -205,13 +205,14 @@
                 android:layout_width="120dp"
                 android:layout_height="120dp"
                 android:src="@drawable/ic_empty_hiking"
+                android:importantForAccessibility="no"
                 android:alpha="0.6" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="No more matches"
+                android:text="@string/no_more_matches"
                 android:textSize="20sp"
                 android:textStyle="bold"
                 android:textColor="@color/dark_gray" />
@@ -219,7 +220,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Try adjusting your filters"
+                android:text="@string/try_adjusting_filters"
                 android:textSize="14sp"
                 android:textColor="@color/gray" />
         </LinearLayout>
@@ -252,12 +253,13 @@
                 android:layout_width="32dp"
                 android:layout_height="32dp"
                 android:src="@drawable/ic_pass"
+                android:importantForAccessibility="no"
                 app:tint="#FF6B6B" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Pass"
+                android:text="@string/pass_label"
                 android:textColor="#FF6B6B"
                 android:textSize="12sp"
                 android:layout_marginTop="4dp" />
@@ -278,12 +280,13 @@
                 android:layout_width="32dp"
                 android:layout_height="32dp"
                 android:src="@drawable/ic_like_filled"
+                android:importantForAccessibility="no"
                 app:tint="@color/leaf_green" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Like"
+                android:text="@string/like_label"
                 android:textColor="@color/leaf_green"
                 android:textSize="12sp"
                 android:layout_marginTop="4dp" />

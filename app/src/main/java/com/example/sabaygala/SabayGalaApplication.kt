@@ -1,12 +1,12 @@
-package com.sabaygala.app
+package com.example.sabaygala
 
 import android.app.Application
 import android.util.Log
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
-import com.sabaygala.app.data.TrailDataSeeder
-import com.sabaygala.app.workers.HazardCleanupWorker
+import com.example.sabaygala.data.TrailDataSeeder
+import com.example.sabaygala.workers.HazardCleanupWorker
 import com.google.firebase.FirebaseApp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

@@ -2,11 +2,10 @@
 <androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/soft_off_white">
+    android:layout_height="match_parent">
 
     <!-- Map Fragment -->
-    <fragment
+    <androidx.fragment.app.FragmentContainerView
         android:id="@+id/google_map"
         android:name="com.google.android.gms.maps.SupportMapFragment"
         android:layout_width="match_parent"
@@ -35,6 +34,7 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:src="@drawable/ic_search"
+                android:importantForAccessibility="no"
                 app:tint="@color/forest_green" />
 
             <EditText
@@ -44,9 +44,10 @@
                 android:layout_weight="1"
                 android:layout_marginStart="12dp"
                 android:background="@null"
-                android:hint="Search trails (e.g. Mt. Tarak)"
+                android:hint="@string/hint_search_trails_map"
                 android:imeOptions="actionSearch"
                 android:inputType="text"
+                android:autofillHints="none"
                 android:textSize="14sp" />
         </LinearLayout>
     </androidx.cardview.widget.CardView>
@@ -67,7 +68,7 @@
             app:fabSize="mini"
             app:backgroundTint="@android:color/white"
             app:tint="@color/forest_green"
-            android:contentDescription="Find Gear Stores" />
+            android:contentDescription="@string/desc_find_gear" />
 
         <com.google.android.material.floatingactionbutton.FloatingActionButton
             android:id="@+id/btn_my_location"
@@ -78,7 +79,7 @@
             app:fabSize="mini"
             app:backgroundTint="@android:color/white"
             app:tint="@color/gray"
-            android:contentDescription="My Location" />
+            android:contentDescription="@string/desc_my_location" />
     </LinearLayout>
 
     <!-- Bottom Panel container -->
@@ -109,13 +110,19 @@
                         android:id="@+id/mtn_name"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
                         android:layout_centerVertical="true"
-                        android:text="Select a trail"
+                        android:layout_toStartOf="@+id/mtn_actions_layout"
+                        android:layout_marginEnd="8dp"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="@string/select_trail"
                         android:textColor="@color/forest_green"
                         android:textSize="18sp"
                         android:textStyle="bold" />
 
                     <LinearLayout
+                        android:id="@+id/mtn_actions_layout"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_alignParentEnd="true"
@@ -128,6 +135,7 @@
                             android:layout_marginEnd="8dp"
                             android:src="@drawable/ic_download"
                             android:visibility="gone"
+                            android:contentDescription="@string/desc_download_trail_map"
                             app:backgroundTint="@android:color/white"
                             app:elevation="2dp"
                             app:fabSize="mini"
@@ -139,6 +147,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginEnd="8dp"
                             android:src="@drawable/ic_add"
+                            android:contentDescription="@string/desc_open_record_panel"
                             app:backgroundTint="@color/forest_green"
                             app:elevation="2dp"
                             app:fabSize="mini"
@@ -149,6 +158,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:src="@drawable/ic_safety"
+                            android:contentDescription="@string/desc_send_emergency_sos"
                             app:backgroundTint="#D32F2F"
                             app:fabSize="mini"
                             app:tint="@android:color/white" />
@@ -168,7 +178,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="0m"
+                        android:text="@string/default_0m"
                         android:textSize="12sp"
                         android:textColor="@color/gray" />
                     <TextView
@@ -176,7 +186,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="0.0 km"
+                        android:text="@string/default_0_0km"
                         android:textSize="12sp"
                         android:textColor="@color/gray" />
                     <TextView
@@ -184,13 +194,13 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Easy"
+                        android:text="@string/easy_label"
                         android:textSize="12sp"
                         android:textColor="@color/gray" />
                 </LinearLayout>
 
                 <!-- REQUIREMENT: Graphical Elevation Profile -->
-                <com.sabaygala.app.ui.ElevationProfileView
+                <com.example.sabaygala.ui.ElevationProfileView
                     android:id="@+id/elevation_profile_view"
                     android:layout_width="match_parent"
                     android:layout_height="60dp"
@@ -218,13 +228,14 @@
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             android:src="@drawable/ic_safety"
+                            android:importantForAccessibility="no"
                             app:tint="#D32F2F" />
                         <TextView
                             android:id="@+id/tv_sos_status"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="8dp"
-                            android:text="LGU is responding to your SOS..."
+                            android:text="@string/lgu_responding_sos"
                             android:textColor="#D32F2F"
                             android:textStyle="bold"
                             android:textSize="13sp" />
@@ -251,8 +262,8 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_gravity="end"
-                        android:text="0%"
-                        android:textSize="10sp"
+                        android:text="@string/default_0_percent"
+                        android:textSize="11sp"
                         android:textColor="@color/forest_green" />
                 </LinearLayout>
 
@@ -263,7 +274,7 @@
                     android:layout_marginTop="16dp"
                     android:background="@drawable/bg_status_pill"
                     android:padding="12dp"
-                    android:text="📍 Select a trail to begin"
+                    android:text="@string/select_trail_to_begin"
                     android:gravity="center" />
 
                 <Button
@@ -271,7 +282,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="56dp"
                     android:layout_marginTop="16dp"
-                    android:text="Start Active Hike"
+                    android:text="@string/start_active_hike"
                     android:backgroundTint="@color/forest_green"
                     app:cornerRadius="28dp" />
             </LinearLayout>
@@ -299,11 +310,16 @@
                     android:layout_height="wrap_content">
 
                     <TextView
+                        android:id="@+id/tv_recording_title"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_alignParentStart="true"
                         android:layout_centerVertical="true"
-                        android:text="Record New Trail"
+                        android:layout_toStartOf="@id/btn_close_recording"
+                        android:layout_marginEnd="8dp"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:text="@string/record_new_trail"
                         android:textColor="@color/forest_green"
                         android:textSize="18sp"
                         android:textStyle="bold" />
@@ -315,6 +331,7 @@
                         android:layout_alignParentEnd="true"
                         android:background="?attr/selectableItemBackgroundBorderless"
                         android:src="@android:drawable/ic_menu_close_clear_cancel"
+                        android:contentDescription="@string/desc_close"
                         app:tint="@color/gray" />
                 </RelativeLayout>
 
@@ -334,8 +351,8 @@
                         android:layout_weight="1"
                         android:gravity="center"
                         android:orientation="vertical">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="GAIN" android:textSize="10sp" android:textColor="@color/gray" android:textStyle="bold"/>
-                        <TextView android:id="@+id/rec_live_elevation" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0m" android:textStyle="bold" android:textColor="@color/forest_green" android:textSize="16sp"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/gain_label" android:textSize="12sp" android:textColor="@color/gray" android:textStyle="bold"/>
+                        <TextView android:id="@+id/rec_live_elevation" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/default_0m" android:textStyle="bold" android:textColor="@color/forest_green" android:textSize="16sp"/>
                     </LinearLayout>
 
                     <View android:layout_width="1dp" android:layout_height="match_parent" android:background="#EEEEEE" android:layout_marginHorizontal="8dp"/>
@@ -346,8 +363,8 @@
                         android:layout_weight="1"
                         android:gravity="center"
                         android:orientation="vertical">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="DIST" android:textSize="10sp" android:textColor="@color/gray" android:textStyle="bold"/>
-                        <TextView android:id="@+id/rec_live_distance" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0.0km" android:textStyle="bold" android:textColor="@color/forest_green" android:textSize="16sp"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/dist_label" android:textSize="12sp" android:textColor="@color/gray" android:textStyle="bold"/>
+                        <TextView android:id="@+id/rec_live_distance" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/default_0_0km_no_space" android:textStyle="bold" android:textColor="@color/forest_green" android:textSize="16sp"/>
                     </LinearLayout>
 
                     <View android:layout_width="1dp" android:layout_height="match_parent" android:background="#EEEEEE" android:layout_marginHorizontal="8dp"/>
@@ -358,7 +375,7 @@
                         android:layout_weight="1"
                         android:gravity="center"
                         android:orientation="vertical">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="TIME" android:textSize="10sp" android:textColor="@color/gray" android:textStyle="bold"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/time_caps_label" android:textSize="12sp" android:textColor="@color/gray" android:textStyle="bold"/>
                         <Chronometer android:id="@+id/rec_chronometer" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/forest_green" android:textStyle="bold" android:textSize="16sp"/>
                     </LinearLayout>
                 </LinearLayout>
@@ -370,7 +387,7 @@
                     android:layout_marginTop="16dp"
                     android:background="@drawable/bg_status_pill"
                     android:padding="12dp"
-                    android:text="Ready to record"
+                    android:text="@string/ready_to_record"
                     android:textColor="@color/dark_gray"
                     android:textSize="14sp"
                     android:gravity="center" />
@@ -387,7 +404,7 @@
                         android:layout_height="56dp"
                         android:layout_weight="1"
                         android:layout_marginEnd="8dp"
-                        android:text="Start Recording"
+                        android:text="@string/start_recording"
                         android:textAllCaps="false"
                         android:textStyle="bold"
                         android:backgroundTint="@color/forest_green"
@@ -402,7 +419,7 @@
                         app:fabSize="mini"
                         app:backgroundTint="@color/sunrise_orange"
                         app:tint="@android:color/white"
-                        android:contentDescription="Add Checkpoint" />
+                        android:contentDescription="@string/desc_add_checkpoint" />
                 </LinearLayout>
 
                 <Button
@@ -410,7 +427,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="56dp"
                     android:layout_marginTop="12dp"
-                    android:text="Save Trail"
+                    android:text="@string/btn_save_trail"
                     android:textAllCaps="false"
                     android:textStyle="bold"
                     android:backgroundTint="@color/moss_green"
