@@ -55,10 +55,18 @@ import com.example.sabaygala.data.GearShopEntity
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.delay
+import android.widget.EditText
+import android.widget.FrameLayout
+import android.widget.LinearLayout
+import com.example.sabaygala.data.TrailEntity
+import com.example.sabaygala.data.TrailDatabase
 import com.google.maps.android.SphericalUtil
 import com.example.sabaygala.workers.EmergencyWorker
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
+import java.util.Locale
 
 class MapFragment : Fragment(), OnMapReadyCallback {
 
@@ -87,9 +95,16 @@ class MapFragment : Fragment(), OnMapReadyCallback {
     private val currentTrailPoints = mutableListOf<LatLng>()
     private val recordedTrailPoints = mutableListOf<LatLng>()
 
+    // Recording Stats Tracking
+    private var recordingDistanceMeters = 0.0
+    private var recordingElevationGainMeters = 0
+    private var recordingLastElevation: Double? = null
+
     private var lastKnownLocation: Location? = null
     private var adminAlertListener: ValueEventListener? = null
     private var buddyTrackingListener: ValueEventListener? = null
+    
+    private var pendingTrailId: String? = null
 
     companion object {
         private val BATAAN_CENTER = LatLng(14.6766, 120.5404)
@@ -120,10 +135,7 @@ class MapFragment : Fragment(), OnMapReadyCallback {
         super.onViewCreated(view, savedInstanceState)
         
         // Handle argument-based trail selection
-        val trailId = arguments?.getString("trailId")
-        if (!trailId.isNullOrEmpty()) {
-            loadAndSelectTrail(trailId)
-        }
+        pendingTrailId = arguments?.getString("trailId")
     }
 
     private fun setupUI() {
@@ -151,7 +163,8 @@ class MapFragment : Fragment(), OnMapReadyCallback {
                 viewLifecycleOwner.lifecycleScope.launch {
                     repository.downloadTrailForOffline(it.trail.id)
                     primeMapCache(it.nodes)
-                    Toast.makeText(requireContext(), "Trail map downloaded for offline use.", Toast.LENGTH_SHORT).show()
+                    binding.trailStatusText.text = "✅ Trail Saved Offline"
+                    Toast.makeText(requireContext(), "${it.trail.name} saved to your 'Offline' tab.", Toast.LENGTH_LONG).show()
                 }
             }
         }
@@ -178,21 +191,68 @@ class MapFragment : Fragment(), OnMapReadyCallback {
         binding.btnRecordAddCheckpoint.setOnClickListener {
             addManualCheckpoint()
         }
+
+        binding.btnSaveTrail.setOnClickListener {
+            if (recordedTrailPoints.size > 2) {
+                showSaveTrailDialog()
+            } else {
+                Toast.makeText(requireContext(), "No recorded paths available to save.", Toast.LENGTH_SHORT).show()
+            }
+        }
         
         binding.btnMyLocation.setOnClickListener {
-            lastKnownLocation?.let {
-                mMap.animateCamera(CameraUpdateFactory.newLatLngZoom(LatLng(it.latitude, it.longitude), 15f))
+            if (ActivityCompat.checkSelfPermission(requireContext(), Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+                checkLocationPermissions()
+                return@setOnClickListener
+            }
+            
+            // Try to get immediate location if lastKnown is null
+            if (lastKnownLocation == null) {
+                fusedLocationClient.lastLocation.addOnSuccessListener { loc ->
+                    loc?.let {
+                        lastKnownLocation = it
+                        mMap.animateCamera(CameraUpdateFactory.newLatLngZoom(LatLng(it.latitude, it.longitude), 15f))
+                    } ?: Toast.makeText(requireContext(), "Waiting for GPS signal...", Toast.LENGTH_SHORT).show()
+                }
+            } else {
+                lastKnownLocation?.let {
+                    mMap.animateCamera(CameraUpdateFactory.newLatLngZoom(LatLng(it.latitude, it.longitude), 15f))
+                }
             }
         }
     }
 
     private fun startRecordingTrail() {
+        clearMapArtifacts()
+        
+        if (ActivityCompat.checkSelfPermission(requireContext(), Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            checkLocationPermissions()
+            return
+        }
+        if (!isLocationEnabled()) {
+            showLocationSettingsDialog()
+            return
+        }
+
         isRecording = true
         recordedTrailPoints.clear()
+        recordingDistanceMeters = 0.0
+        recordingElevationGainMeters = 0
+        recordingLastElevation = null
+
         recordingPolyline?.remove()
-        recordingPolyline = mMap.addPolyline(PolylineOptions().color(Color.RED).width(10f))
+        recordingPolyline = mMap.addPolyline(PolylineOptions().color(Color.RED).width(12f).zIndex(100f))
+        
         binding.btnRecordStartStop.text = "Stop Recording"
         binding.recordingStatus.text = "Recording path..."
+        binding.recChronometer.base = SystemClock.elapsedRealtime()
+        binding.recChronometer.start()
+        
+        // Reset labels
+        binding.recLiveDistance.text = "0.0km"
+        binding.recLiveElevation.text = "0m"
+        
+        startLocationUpdates() // Force high-accuracy updates for recording
         Toast.makeText(requireContext(), "Recording trail path...", Toast.LENGTH_SHORT).show()
     }
 
@@ -200,8 +260,11 @@ class MapFragment : Fragment(), OnMapReadyCallback {
         isRecording = false
         binding.btnRecordStartStop.text = "Record Trail"
         binding.recordingStatus.text = "Recording stopped"
-        if (recordedTrailPoints.size > 2) {
-            saveRecordedTrail()
+        binding.recChronometer.stop()
+        
+        if (recordedTrailPoints.size > 1) { // Accept points to show the save panel dialog option
+            binding.btnSaveTrail.visibility = View.VISIBLE
+            Toast.makeText(requireContext(), "Recording complete. You can now save the trail.", Toast.LENGTH_SHORT).show()
         } else {
             Toast.makeText(requireContext(), "Recording too short to save.", Toast.LENGTH_SHORT).show()
             clearRecordedData()
@@ -210,19 +273,132 @@ class MapFragment : Fragment(), OnMapReadyCallback {
 
     private fun addManualCheckpoint() {
         lastKnownLocation?.let { loc ->
-            val pos = LatLng(loc.latitude, loc.longitude)
-            mMap.addMarker(MarkerOptions().position(pos).title("Manual Checkpoint").icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_AZURE)))
-            Toast.makeText(requireContext(), "Manual Checkpoint Added", Toast.LENGTH_SHORT).show()
+            val context = requireContext()
+            val et = EditText(context)
+            et.hint = "e.g. Base Camp or Rest Area"
+            
+            val container = LinearLayout(context)
+            val lp = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+            val margin = (24 * resources.displayMetrics.density).toInt()
+            lp.setMargins(margin, margin / 2, margin, 0)
+            container.addView(et, lp)
+
+            AlertDialog.Builder(context)
+                .setTitle("Name your Checkpoint")
+                .setMessage("Give this location a specific name for the trail record.")
+                .setView(container)
+                .setPositiveButton("Add") { _, _ ->
+                    val name = et.text.toString().trim().takeIf { it.isNotBlank() } ?: "Checkpoint ${recordedTrailPoints.size}"
+                    val pos = LatLng(loc.latitude, loc.longitude)
+                    val marker = mMap.addMarker(MarkerOptions()
+                        .position(pos)
+                        .title(name)
+                        .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_AZURE)))
+                    marker?.showInfoWindow()
+                    
+                    Toast.makeText(context, "$name added to path", Toast.LENGTH_SHORT).show()
+                }
+                .setNegativeButton("Cancel", null)
+                .show()
         }
     }
 
-    private fun saveRecordedTrail() {
-        Toast.makeText(requireContext(), "Recorded trail saved to local drafts.", Toast.LENGTH_LONG).show()
+    private fun showSaveTrailDialog() {
+        val dialogView = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_save_trail, null)
+        val etName = dialogView.findViewById<EditText>(R.id.etTrailName)
+        val etDesc = dialogView.findViewById<EditText>(R.id.etTrailDescription)
+
+        AlertDialog.Builder(requireContext())
+            .setTitle("Save Recorded Trail")
+            .setView(dialogView)
+            .setPositiveButton("Save") { _, _ ->
+                val name = etName.text.toString().trim()
+                val desc = etDesc.text.toString().trim()
+                if (name.isNotEmpty()) {
+                    saveRecordedTrail(name, desc)
+                } else {
+                    Toast.makeText(requireContext(), "Name is required", Toast.LENGTH_SHORT).show()
+                }
+            }
+            .setNegativeButton("Cancel", null)
+            .show()
+    }
+
+    private fun saveRecordedTrail(name: String, description: String) {
+        val currentUserId = FirebaseAuth.getInstance().currentUser?.uid ?: return
+        val trailId = "rec_" + System.currentTimeMillis()
+        
+        val trailEntity = TrailEntity(
+            id = trailId,
+            name = name,
+            description = description,
+            creatorId = currentUserId,
+            isValidated = false,
+            isSynced = false,
+            distanceKm = calculatePathDistance(recordedTrailPoints)
+        )
+
+        val nodeEntities = recordedTrailPoints.mapIndexed { index, point ->
+            TrailNodeEntity(
+                id = "${trailId}_$index",
+                trailId = trailId,
+                latitude = point.latitude,
+                longitude = point.longitude,
+                isCheckpoint = index == 0 || index == recordedTrailPoints.size - 1
+            )
+        }
+
+        viewLifecycleOwner.lifecycleScope.launch(Dispatchers.IO) {
+            try {
+                TrailDatabase.getDatabase(requireContext()).trailDao().insertTrail(trailEntity)
+                TrailDatabase.getDatabase(requireContext()).trailDao().insertNodes(nodeEntities)
+                
+                withContext(Dispatchers.Main) {
+                    Toast.makeText(requireContext(), "Trail saved! Waiting for LGU validation.", Toast.LENGTH_LONG).show()
+                    
+                    // Requirement: Admin Web Dashboard Sync
+                    // Directly sync the new trail to Firebase under a 'pending_trails' node for the website
+                    val remoteRef = firebaseDb.child("pending_trails").child(trailId)
+                    val remoteMap = mutableMapOf<String, Any>(
+                        "trail" to trailEntity,
+                        "nodes" to nodeEntities
+                    )
+                    remoteRef.setValue(remoteMap)
+
+                    clearRecordedData()
+                    binding.recordingPanel.visibility = View.GONE
+                    binding.bottomPanel.visibility = View.VISIBLE
+                }
+            } catch (e: Exception) {
+                withContext(Dispatchers.Main) {
+                    Toast.makeText(requireContext(), "Failed to save: ${e.message}", Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+    }
+
+    private fun calculatePathDistance(points: List<LatLng>): Double {
+        var total = 0.0
+        for (i in 0 until points.size - 1) {
+            val results = FloatArray(1)
+            Location.distanceBetween(
+                points[i].latitude, points[i].longitude,
+                points[i + 1].latitude, points[i + 1].longitude,
+                results
+            )
+            total += results[0]
+        }
+        return total / 1000.0
     }
 
     private fun clearRecordedData() {
         recordingPolyline?.remove()
         recordedTrailPoints.clear()
+        binding.btnSaveTrail.visibility = View.GONE
+        binding.recChronometer.base = SystemClock.elapsedRealtime()
     }
 
     private fun primeMapCache(nodes: List<TrailNodeEntity>) {
@@ -260,6 +436,13 @@ class MapFragment : Fragment(), OnMapReadyCallback {
 
     override fun onMapReady(googleMap: GoogleMap) {
         mMap = googleMap
+        
+        // Load pending trail if any
+        pendingTrailId?.let { 
+            loadAndSelectTrail(it)
+            pendingTrailId = null
+        }
+
         mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(BATAAN_CENTER, 10.5f))
         
         // Strict Bounds for Bataan area only
@@ -299,6 +482,19 @@ class MapFragment : Fragment(), OnMapReadyCallback {
     }
 
     private fun startTracking() {
+        // 1. PERMISSION CHECK
+        if (ActivityCompat.checkSelfPermission(requireContext(), Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            Toast.makeText(requireContext(), "Location permission is required to start hike tracking.", Toast.LENGTH_LONG).show()
+            checkLocationPermissions()
+            return
+        }
+        
+        // 2. GPS ENABLED CHECK
+        if (!isLocationEnabled()) {
+            showLocationSettingsDialog()
+            return
+        }
+
         val intent = Intent(requireContext(), TrackingService::class.java).apply {
             putExtra("trailId", selectedTrail?.trail?.id)
             putExtra("trailName", selectedTrail?.trail?.name)
@@ -312,9 +508,25 @@ class MapFragment : Fragment(), OnMapReadyCallback {
         }
 
         isTracking = true
-        binding.startHikeBtn.text = "Stop Tracking"
+        binding.startHikeBtn.text = getString(R.string.finish_active_hike)
         binding.hikingProgressContainer.visibility = View.VISIBLE
         startLocationUpdates()
+    }
+
+    private fun isLocationEnabled(): Boolean {
+        val lm = requireContext().getSystemService(Context.LOCATION_SERVICE) as LocationManager
+        return lm.isProviderEnabled(LocationManager.GPS_PROVIDER)
+    }
+
+    private fun showLocationSettingsDialog() {
+        AlertDialog.Builder(requireContext())
+            .setTitle("Location Services Disabled")
+            .setMessage("Your GPS/Location is turned off. SabayGala needs it to keep you safe and track your progress. Please enable it in Settings.")
+            .setPositiveButton("Settings") { _, _ ->
+                startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS))
+            }
+            .setNegativeButton("Cancel", null)
+            .show()
     }
 
     private fun showSafetyDisclosureDialog(onAccept: () -> Unit) {
@@ -329,20 +541,25 @@ class MapFragment : Fragment(), OnMapReadyCallback {
     private fun stopTracking() {
         requireContext().stopService(Intent(requireContext(), TrackingService::class.java))
         isTracking = false
-        binding.startHikeBtn.text = "Start Tracking"
+        binding.startHikeBtn.text = getString(R.string.start_active_hike)
         binding.hikingProgressContainer.visibility = View.GONE
         stopLocationUpdates()
         firebaseDb.child("active_hikes").child(FirebaseAuth.getInstance().currentUser?.uid ?: "").removeValue()
+        clearMapArtifacts()
     }
 
     private fun initLocationTracking() {
         locationCallback = object : LocationCallback() {
             override fun onLocationResult(locationResult: LocationResult) {
+                if (_binding == null) return
+                
                 locationResult.lastLocation?.let { location ->
-                    updateUserLocationOnMap(location)
-                    updateRecordingPath(location)
+                    if (::mMap.isInitialized) {
+                        updateUserLocationOnMap(location)
+                        updateRecordingPath(location)
+                        updateHikingProgress(location)
+                    }
                     updateLocationInFirebase(location)
-                    updateHikingProgress(location)
                     lastKnownLocation = location
                 }
             }
@@ -352,8 +569,35 @@ class MapFragment : Fragment(), OnMapReadyCallback {
     private fun updateRecordingPath(location: Location) {
         if (isRecording) {
             val latLng = LatLng(location.latitude, location.longitude)
+            
+            // Calculate distance if there's a previous point
+            if (recordedTrailPoints.isNotEmpty()) {
+                val prev = recordedTrailPoints.last()
+                val results = FloatArray(1)
+                Location.distanceBetween(prev.latitude, prev.longitude, latLng.latitude, latLng.longitude, results)
+                recordingDistanceMeters += results[0]
+            }
+
+            // Calculate elevation gain
+            val currentElevation = location.altitude
+            recordingLastElevation?.let { last ->
+                if (currentElevation > last) {
+                    recordingElevationGainMeters += (currentElevation - last).toInt()
+                }
+            }
+            recordingLastElevation = currentElevation
+
             recordedTrailPoints.add(latLng)
             recordingPolyline?.points = recordedTrailPoints
+            
+            // Update UI Labels
+            activity?.runOnUiThread {
+                if (_binding != null) {
+                    val distKm = recordingDistanceMeters / 1000.0
+                    binding.recLiveDistance.text = String.format(Locale.getDefault(), "%.1fkm", distKm)
+                    binding.recLiveElevation.text = "${recordingElevationGainMeters}m"
+                }
+            }
         }
     }
 
@@ -578,7 +822,32 @@ class MapFragment : Fragment(), OnMapReadyCallback {
             val shops = repository.getGearShops()
             
             if (shops.isEmpty()) {
-                syncAndShowShops()
+                // FALLBACK: If Firebase is empty, use the established Bataan gear shop data
+                val fallbackShops = listOf(
+                    GearShopData("Basecamp Bataan", "Outdoor gear and camping supplies in Balanga.", listOf("Tents", "Backpacks", "Sleeping Bags")),
+                    GearShopData("Mariveles Outdoor Hub", "Trekking poles and snacks for Tarak Ridge.", listOf("Poles", "First Aid", "Headlamps")),
+                    GearShopData("Vista Mall Bataan", "Premium brands like The North Face and Columbia.", listOf("Hiking Shoes", "Jackets", "GPS Watches")),
+                    GearShopData("Bagac Gear Rentals", "Affordable local rental options.", listOf("Mats", "Cookware", "Hammocks"))
+                )
+                
+                val fallbackLocs = listOf(
+                    LatLng(14.6766, 120.5404),
+                    LatLng(14.4333, 120.4833),
+                    LatLng(14.6811, 120.5375),
+                    LatLng(14.4442, 120.5833)
+                )
+
+                val icon = bitmapDescriptorFromVector(requireContext(), R.drawable.ic_gear_store)
+                for (i in fallbackShops.indices) {
+                    val marker = mMap.addMarker(MarkerOptions().position(fallbackLocs[i]).title(fallbackShops[i].name).icon(icon))
+                    marker?.let {
+                        it.tag = fallbackShops[i]
+                        gearShopMarkers.add(it)
+                    }
+                }
+                
+                // Still try to sync for next time
+                repository.syncGearShops()
                 return@launch
             }
 
@@ -604,13 +873,6 @@ class MapFragment : Fragment(), OnMapReadyCallback {
                 gearShopMarkers.forEach { builder.include(it.position) }
                 mMap.animateCamera(CameraUpdateFactory.newLatLngBounds(builder.build(), 200))
             }
-        }
-    }
-
-    private fun syncAndShowShops() {
-        viewLifecycleOwner.lifecycleScope.launch {
-            repository.syncGearShops()
-            showNearbyGearShops()
         }
     }
 
@@ -652,13 +914,14 @@ class MapFragment : Fragment(), OnMapReadyCallback {
     }
 
     private fun loadAndSelectTrail(trailId: String) {
+        clearMapArtifacts()
         viewLifecycleOwner.lifecycleScope.launch {
             Log.d("MapFragment", "Loading trail: $trailId")
             val trail = repository.getTrailById(trailId) ?: return@launch
             selectedTrail = trail
             
             activity?.runOnUiThread {
-                if (_binding == null) return@runOnUiThread
+                if (_binding == null || !::mMap.isInitialized) return@runOnUiThread
                 
                 binding.mtnName.text = trail.trail.name
                 binding.mtnElevation.text = "${trail.trail.elevation}m"
@@ -715,6 +978,7 @@ class MapFragment : Fragment(), OnMapReadyCallback {
     }
 
     private fun updateUserLocationOnMap(location: Location) {
+        if (!::mMap.isInitialized) return
         val latLng = LatLng(location.latitude, location.longitude)
         if (userLocationMarker == null) {
             userLocationMarker = mMap.addMarker(MarkerOptions().position(latLng).title("You").icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_BLUE)))
@@ -723,9 +987,30 @@ class MapFragment : Fragment(), OnMapReadyCallback {
         }
     }
 
+    private fun clearMapArtifacts() {
+        if (!::mMap.isInitialized) return
+        
+        // Remove polylines
+        trailPolyline?.remove()
+        trailPolyline = null
+        recordingPolyline?.remove()
+        recordingPolyline = null
+        safestPathPolyline?.remove()
+        safestPathPolyline = null
+
+        // Remove node markers
+        nodeMarkers.forEach { it.remove() }
+        nodeMarkers.clear()
+        
+        // Clear data lists
+        currentTrailPoints.clear()
+        recordedTrailPoints.clear()
+    }
+
     override fun onDestroyView() {
         adminAlertListener?.let { firebaseDb.child("admin_alerts").removeEventListener(it) }
         buddyTrackingListener?.let { firebaseDb.child("active_hikes").removeEventListener(it) }
+        stopLocationUpdates()
         super.onDestroyView()
         _binding = null
     }

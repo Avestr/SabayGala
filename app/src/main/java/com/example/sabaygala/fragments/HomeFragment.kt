@@ -85,6 +85,29 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
 
         setupNavigation()
         
+        binding.composerAvatar.setOnClickListener {
+            val uid = auth.currentUser?.uid ?: return@setOnClickListener
+            val bundle = bundleOf("userId" to uid, "userName" to (auth.currentUser?.displayName ?: "User"))
+            findNavController().navigate(R.id.nav_user_timeline, bundle)
+        }
+
+        val currentUserId = auth.currentUser?.uid
+        if (currentUserId != null) {
+            database.child("hikers").child(currentUserId).child("profileImageUrl").get()
+                .addOnSuccessListener { snapshot ->
+                    if (isAdded && _binding != null) {
+                        val profilePic = snapshot.value?.toString()
+                        if (!profilePic.isNullOrEmpty()) {
+                            Glide.with(this)
+                                .load(profilePic)
+                                .placeholder(R.drawable.ic_avatar_placeholder)
+                                .circleCrop()
+                                .into(binding.composerAvatar)
+                        }
+                    }
+                }
+        }
+        
         binding.postTriggerText.setOnClickListener { showCreatePostBottomSheet() }
         binding.postButtonTrigger.setOnClickListener { showCreatePostBottomSheet() }
         binding.imagePickerTrigger.setOnClickListener { 
@@ -170,37 +193,44 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
     private fun loadMatches() {
         val currentUserId = auth.currentUser?.uid ?: return
 
-        chatsListener?.let { database.child("chats").removeEventListener(it) }
+        chatsListener?.let { database.child("likes").removeEventListener(it) }
 
+        // Observe likes node in real-time to find bidirectional matches
         chatsListener = object : ValueEventListener {
             override fun onDataChange(snapshot: DataSnapshot) {
                 if (!isAdded) return
                 userMatches.clear()
-                userMatches.add(currentUserId)
-                snapshot.children.forEach { chat ->
-                    if (chat.child("status").value == "active") {
-                        val ids = chat.key?.split("_") ?: return@forEach
-                        if (ids.contains(currentUserId)) {
-                            userMatches.add(ids.first { it != currentUserId })
-                        }
+                userMatches.add(currentUserId) // Always see own posts
+                
+                val currentLikes = snapshot.child(currentUserId).children.mapNotNull { it.key }
+                for (targetUserId in currentLikes) {
+                    val targetLikesMe = snapshot.child(targetUserId).child(currentUserId).exists()
+                    if (targetLikesMe) {
+                        userMatches.add(targetUserId)
                     }
                 }
                 filterPosts(binding.tabLayoutFeed.selectedTabPosition)
             }
             override fun onCancelled(error: DatabaseError) {}
         }
-        database.child("chats").addValueEventListener(chatsListener!!)
+        database.child("likes").addValueEventListener(chatsListener!!)
     }
 
     private fun filterPosts(tabIndex: Int) {
         filteredPostsList.clear()
         when (tabIndex) {
             0 -> {
+                // Community Tab: Public posts
                 filteredPostsList.addAll(allPostsList.filter { 
                     it.visibility.lowercase() == "public" || it.visibility.isEmpty()
                 })
             }
-            1 -> filteredPostsList.addAll(allPostsList.filter { it.userId in userMatches })
+            1 -> {
+                // Buddies Tab: Posts from people who are mutually matched, or current user's own posts
+                filteredPostsList.addAll(allPostsList.filter { 
+                    it.visibility.lowercase() == "matches" && it.userId in userMatches
+                })
+            }
         }
         postAdapter.updatePosts(filteredPostsList)
     }

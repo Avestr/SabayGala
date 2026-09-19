@@ -199,6 +199,16 @@ class TrackingService : Service() {
 
         val distance = currentLocation.distanceTo(lastLocation!!)
         if (distance > movementMinDistance) {
+            val userId = auth.currentUser?.uid
+            if (userId != null && lastMovementTime != 0L) {
+                val currentTime = System.currentTimeMillis()
+                if (currentTime - lastMovementTime > inactivityThresholdMillis) {
+                   // If recovering from inactivity, reset status to ACTIVE
+                   database.child("hikers").child(userId).child("status").setValue("ACTIVE")
+                   database.child("active_hikes").child(userId).child("status").setValue("ACTIVE")
+                }
+            }
+            
             lastLocation = currentLocation
             lastMovementTime = System.currentTimeMillis()
         } else {
@@ -206,6 +216,13 @@ class TrackingService : Service() {
             if (elapsed > inactivityThresholdMillis) {
                 sendSafetyAlert("Inactivity Detected! Are you okay?")
                 sendSmsAlert("INACTIVITY", currentLocation)
+                
+                // Update Firebase Status for Admin Detection
+                val userId = auth.currentUser?.uid
+                if (userId != null) {
+                    database.child("hikers").child(userId).child("status").setValue("STATIONARY_ALERT")
+                    database.child("active_hikes").child(userId).child("status").setValue("STATIONARY_ALERT")
+                }
             }
         }
     }
@@ -243,6 +260,8 @@ class TrackingService : Service() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        if (isTracking) return START_STICKY // Prevent re-initialization
+        
         activeTrailId = intent?.getStringExtra("trailId")
         activeTrailName = intent?.getStringExtra("trailName")
         startTime = intent?.getLongExtra("startTime", System.currentTimeMillis()) ?: System.currentTimeMillis()
@@ -250,10 +269,23 @@ class TrackingService : Service() {
         createNotificationChannel()
         val notification = createNotification("SabayGala Safety Monitor is active" + (if (activeTrailName != null) " on $activeTrailName" else ""))
         
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION)
-        } else {
-            startForeground(NOTIFICATION_ID, notification)
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION)
+            } else {
+                startForeground(NOTIFICATION_ID, notification)
+            }
+        } catch (e: Exception) {
+            Log.e("TrackingService", "Failed to start foreground service: ${e.message}")
+            // Fallback or stop
+            stopSelf()
+            return START_NOT_STICKY
+        }
+
+        // Setup onDisconnect only once
+        val userId = auth.currentUser?.uid
+        if (userId != null) {
+            database.child("active_hikes").child(userId).onDisconnect().removeValue()
         }
 
         loadActiveTrail(activeTrailId)
@@ -264,24 +296,27 @@ class TrackingService : Service() {
 
     @SuppressLint("MissingPermission")
     private fun startLocationUpdates() {
-        val locationRequest = LocationRequest.Builder(30000)
-            .setPriority(Priority.PRIORITY_HIGH_ACCURACY)
-            .setMinUpdateIntervalMillis(15000)
-            .build()
+        try {
+            val locationRequest = LocationRequest.Builder(30000)
+                .setPriority(Priority.PRIORITY_HIGH_ACCURACY)
+                .setMinUpdateIntervalMillis(15000)
+                .build()
 
-        fusedLocationProviderClient.requestLocationUpdates(
-            locationRequest,
-            locationCallback,
-            Looper.getMainLooper()
-        )
+            fusedLocationProviderClient.requestLocationUpdates(
+                locationRequest,
+                locationCallback,
+                Looper.getMainLooper()
+            )
+        } catch (e: SecurityException) {
+            Log.e("TrackingService", "Location permission missing: ${e.message}")
+            stopSelf()
+        }
     }
 
     private fun updateLocationInFirebase(location: Location) {
         val user = auth.currentUser ?: return
         val userId = user.uid
         
-        database.child("active_hikes").child(userId).onDisconnect().removeValue()
-
         val distanceCovered = calculateDistanceCovered(location)
         val estimatedFinish = calculateETA(location, distanceCovered)
 

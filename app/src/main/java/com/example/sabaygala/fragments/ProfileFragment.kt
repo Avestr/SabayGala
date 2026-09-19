@@ -28,6 +28,9 @@ class ProfileFragment : BaseFragment<FragmentProfileBinding>(FragmentProfileBind
     
     private var targetUserId: String? = null
     private var targetUserName: String? = null
+    
+    private var profileListener: ValueEventListener? = null
+    private var timelineListener: ValueEventListener? = null
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -118,9 +121,12 @@ class ProfileFragment : BaseFragment<FragmentProfileBinding>(FragmentProfileBind
         val userId = targetUserId ?: return
         Log.d("ProfileFragment", "Loading data for user: $userId")
         
-        database.child("hikers").child(userId).addValueEventListener(object : ValueEventListener {
+        // Remove existing listener if any
+        profileListener?.let { database.child("hikers").child(userId).removeEventListener(it) }
+        
+        profileListener = object : ValueEventListener {
             override fun onDataChange(snapshot: DataSnapshot) {
-                if (!isAdded) return
+                if (!isAdded || _binding == null) return
                 
                 Log.d("ProfileFragment", "Data snapshot exists: ${snapshot.exists()}")
                 
@@ -149,7 +155,10 @@ class ProfileFragment : BaseFragment<FragmentProfileBinding>(FragmentProfileBind
                     binding.profileDestination.text = "📍 $destination"
                     binding.profileSkill.text = "⛏️ $skill • $pacing"
                     
-                    // ...
+                    // Update timeline title if it's not our own profile
+                    if (targetUserId != auth.currentUser?.uid) {
+                        binding.tvTimelineTitle.text = getString(R.string.user_adventures_title_format, fullname)
+                    }
                     
                     if (!profilePic.isNullOrEmpty()) {
                         Glide.with(this@ProfileFragment)
@@ -162,11 +171,15 @@ class ProfileFragment : BaseFragment<FragmentProfileBinding>(FragmentProfileBind
                     binding.statsTrails.text = snapshot.child("trailsCount").value?.toString() ?: "0"
 
                     loadAchievements(snapshot.child("achievements"))
+                } else {
+                    // Fallback to passed name if snapshot doesn't exist
+                    binding.profileName.text = targetUserName ?: "Hiker"
                 }
             }
 
             override fun onCancelled(error: DatabaseError) {}
-        })
+        }
+        database.child("hikers").child(userId).addValueEventListener(profileListener!!)
     }
 
     private fun loadAchievements(achievementsSnapshot: DataSnapshot) {
@@ -208,9 +221,12 @@ class ProfileFragment : BaseFragment<FragmentProfileBinding>(FragmentProfileBind
 
     private fun loadUserTimeline() {
         val userId = targetUserId ?: return
-        database.child("posts").addValueEventListener(object : ValueEventListener {
+        
+        timelineListener?.let { database.child("posts").removeEventListener(it) }
+        
+        timelineListener = object : ValueEventListener {
             override fun onDataChange(snapshot: DataSnapshot) {
-                if (!isAdded) return
+                if (!isAdded || _binding == null) return
                 userPostsList.clear()
                 for (postSnapshot in snapshot.children) {
                     val post = postSnapshot.getValue(HikePost::class.java)?.copy(postId = postSnapshot.key ?: "")
@@ -223,7 +239,17 @@ class ProfileFragment : BaseFragment<FragmentProfileBinding>(FragmentProfileBind
             }
 
             override fun onCancelled(error: DatabaseError) {}
-        })
+        }
+        database.child("posts").addValueEventListener(timelineListener!!)
+    }
+
+    override fun onDestroyView() {
+        val userId = targetUserId
+        if (userId != null) {
+            profileListener?.let { database.child("hikers").child(userId).removeEventListener(it) }
+        }
+        timelineListener?.let { database.child("posts").removeEventListener(it) }
+        super.onDestroyView()
     }
 
     private fun createPost(content: String) {

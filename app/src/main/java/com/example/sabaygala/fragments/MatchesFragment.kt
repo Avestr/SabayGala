@@ -10,6 +10,7 @@ import com.example.sabaygala.models.UserMatch
 import com.example.sabaygala.ui.BaseFragment
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.*
+import java.util.concurrent.ConcurrentHashMap
 
 class MatchesFragment : BaseFragment<FragmentMatchesBinding>(FragmentMatchesBinding::inflate) {
 
@@ -35,31 +36,60 @@ class MatchesFragment : BaseFragment<FragmentMatchesBinding>(FragmentMatchesBind
         val currentUserId = FirebaseAuth.getInstance().currentUser?.uid ?: return
         val database = FirebaseDatabase.getInstance(DB_URL).reference
         
+        // Listen to the complete likes structure under the current user in real-time
         database.child("likes").child(currentUserId).addValueEventListener(object : ValueEventListener {
             override fun onDataChange(snapshot: DataSnapshot) {
                 if (!isAdded) return
-                matchesList.clear()
-                val totalLikes = snapshot.childrenCount.toInt()
-                if (totalLikes == 0) {
-                    adapter.updateMatches(matchesList)
+                
+                // Track matches via separate listeners to dynamically trigger list refreshes
+                val matchesMap = ConcurrentHashMap<String, UserMatch>()
+                val targetUserIds = snapshot.children.mapNotNull { it.key }
+                
+                if (targetUserIds.isEmpty()) {
+                    matchesList.clear()
+                    adapter.updateMatches(emptyList())
                     return
                 }
 
-                for (likeSnap in snapshot.children) {
-                    val targetUserId = likeSnap.key ?: continue
-                    
-                    database.child("likes").child(targetUserId).child(currentUserId).get().addOnSuccessListener { backLikeSnap ->
-                        if (!isAdded) return@addOnSuccessListener
-                        if (backLikeSnap.exists()) {
-                            // FIXED: Changed "users" to "hikers"
-                            database.child("hikers").child(targetUserId).child("fullname").get().addOnSuccessListener { nameSnap ->
-                                if (!isAdded) return@addOnSuccessListener
-                                val name = nameSnap.getValue(String::class.java) ?: "Hiker"
-                                matchesList.add(UserMatch(targetUserId, name, "Tap to chat", 0L))
-                                adapter.updateMatches(matchesList)
+                for (targetUserId in targetUserIds) {
+                    // Check if they like us back
+                    database.child("likes").child(targetUserId).child(currentUserId).addValueEventListener(object : ValueEventListener {
+                        override fun onDataChange(backLikeSnap: DataSnapshot) {
+                            if (!isAdded) return
+                            
+                            if (backLikeSnap.exists() && backLikeSnap.value == true) {
+                                // Fetch target user details
+                                database.child("hikers").child(targetUserId).addListenerForSingleValueEvent(object : ValueEventListener {
+                                    override fun onDataChange(hikerSnap: DataSnapshot) {
+                                        if (!isAdded) return
+                                        val name = hikerSnap.child("fullname").value?.toString() ?: "Hiker"
+                                        val profileUrl = hikerSnap.child("profileImageUrl").value?.toString()
+                                        
+                                        matchesMap[targetUserId] = UserMatch(
+                                            userId = targetUserId, 
+                                            fullname = name, 
+                                            lastMessage = "Tap to chat", 
+                                            timestamp = 0L,
+                                            profileImageUrl = profileUrl
+                                        )
+                                        
+                                        // Update active main list safely
+                                        matchesList.clear()
+                                        matchesList.addAll(matchesMap.values)
+                                        adapter.updateMatches(matchesList.toList())
+                                    }
+                                    override fun onCancelled(error: DatabaseError) {}
+                                })
+                            } else {
+                                // Remove if match unliked
+                                matchesMap.remove(targetUserId)
+                                matchesList.clear()
+                                matchesList.addAll(matchesMap.values)
+                                adapter.updateMatches(matchesList.toList())
                             }
                         }
-                    }
+                        override fun onCancelled(error: DatabaseError) {}
+                    })
                 }
             }
             override fun onCancelled(error: DatabaseError) {}

@@ -24,7 +24,7 @@ abstract class BaseFragment<VB : ViewBinding>(
     /**
      * Backing field for the binding. This is nullable and will be cleared in [onDestroyView].
      */
-    private var _binding: VB? = null
+    protected var _binding: VB? = null
 
     /**
      * The binding instance for the fragment.

@@ -125,6 +125,7 @@ class DashboardFragment : BaseFragment<FragmentDashboardBinding>(
             0 -> allTrails.filter { it.trail.isValidated }
             1 -> getRecommendedTrails()
             2 -> allTrails.filter { it.trail.creatorId == currentUserId && !it.trail.isValidated }
+            3 -> allTrails.filter { it.trail.isDownloaded }
             else -> allTrails
         }
         Log.d("DashboardFragment", "Filtered trails for tab $position: ${filtered.size} trails")
@@ -135,7 +136,9 @@ class DashboardFragment : BaseFragment<FragmentDashboardBinding>(
             val emptyMsg = when(position) {
                 0 -> getString(R.string.no_official_trails)
                 1 -> getString(R.string.adjust_skill_recommendations)
-                else -> getString(R.string.no_recorded_trails)
+                2 -> getString(R.string.no_recorded_trails)
+                3 -> "No offline trails available. Download a trail to see it here."
+                else -> getString(R.string.no_trails_found)
             }
             binding.emptyState.findViewById<TextView>(R.id.empty_state_text)?.text = emptyMsg
             Log.d("DashboardFragment", "Displaying empty state with message: $emptyMsg")

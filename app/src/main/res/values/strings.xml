@@ -5,8 +5,8 @@
     <string name="logout">Logout</string>
     <string name="map_placeholder">Map View / Navigation</string>
     <string name="emergency_alert">Emergency Alert</string>
-    <string name="start_active_hike">Start Active Hike</string>
-    <string name="finish_active_hike">Finish Active Hike</string>
+    <string name="start_active_hike">Start Activity</string>
+    <string name="finish_active_hike">Finish Activity</string>
     <string name="start_recording">Start Recording</string>
     <string name="stop_recording">Stop Recording</string>
     <string name="verify_checkpoint">Verify Checkpoint</string>
@@ -102,6 +102,7 @@
     <string name="tab_official">Official</string>
     <string name="tab_recommended">Recommended</string>
     <string name="tab_my_recorded">My Recorded</string>
+    <string name="tab_offline">Offline</string>
     <string name="hint_search_trails">Search trails&#8230;</string>
     <string name="no_trails_found">No trails found</string>
 

@@ -138,7 +138,9 @@ class PostDetailFragment : BaseFragment<FragmentPostDetailBinding>(FragmentPostD
 
             database.child("posts").child(id).child("comments").child(commentId).setValue(comment)
                 .addOnSuccessListener {
-                    binding.etDetailCommentInput.text.clear()
+                    if (isAdded && _binding != null) {
+                        binding.etDetailCommentInput.text?.clear()
+                    }
                 }
         }
     }

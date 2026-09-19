@@ -144,17 +144,26 @@ class MatchingFragment : BaseFragment<FragmentMatchingBinding>(FragmentMatchingB
                     else -> 1
                 }
                 
+                val paceStr = snapshot.child("pacing").value?.toString() ?: "Moderate"
+                val paceInt = when(paceStr) {
+                    "Chill" -> 1
+                    "Fast" -> 3
+                    else -> 2
+                }
+                
+                val location = snapshot.child("locationFrom").value?.toString() ?: snapshot.child("city").value?.toString() ?: "Unknown"
+                
                 currentUserProfile = HikerProfile(
                     userId = currentUserId,
                     fullname = snapshot.child("fullname").value?.toString() ?: "Me",
                     skillLevel = skillInt,
                     experienceYears = (snapshot.child("experience").value?.toString()?.toIntOrNull() ?: 1),
-                    preferredPace = 2,
+                    preferredPace = paceInt,
                     destination = snapshot.child("destination").value?.toString() ?: "",
                     timelineTimestamp = System.currentTimeMillis(),
                     gender = snapshot.child("gender").value?.toString() ?: "Unknown",
                     age = snapshot.child("age").value?.toString()?.toIntOrNull() ?: 0,
-                    city = snapshot.child("city").value?.toString() ?: "Unknown"
+                    city = location
                 )
                 callback()
             }
@@ -165,55 +174,74 @@ class MatchingFragment : BaseFragment<FragmentMatchingBinding>(FragmentMatchingB
 
     private fun loadMatchingHikers() {
         val user = currentUserProfile ?: return
-        // FIXED: Changed "users" to "hikers"
-        database.getReference("hikers").addListenerForSingleValueEvent(object : ValueEventListener {
-            override fun onDataChange(snapshot: DataSnapshot) {
-                if (!isAdded) return
-                val candidates = mutableListOf<HikerProfile>()
-
-                for (userSnapshot in snapshot.children) {
-                    val id = userSnapshot.key ?: continue
-                    if (id == currentUserId) continue
-
-                    val dest = userSnapshot.child("destination").value?.toString() ?: ""
-                    val gender = userSnapshot.child("gender").value?.toString() ?: "Unknown"
-                    if (filterGender != null && gender != filterGender) continue
-
-                    val city = userSnapshot.child("city").value?.toString() ?: "Unknown"
-                    if (filterCity != null && !city.contains(filterCity!!, ignoreCase = true)) continue
-
-                    val age = userSnapshot.child("age").value?.toString()?.toIntOrNull() ?: 0
-                    if (filterAge != null && (age < filterAge!! - 10 || age > filterAge!! + 10)) continue
-
-                    val skillStr = userSnapshot.child("skillLevel").value?.toString() ?: "Beginner"
-                    if (filterSkill != null && skillStr != filterSkill) continue
-                    
-                    val skillInt = when(skillStr) {
-                        "Expert" -> 5
-                        "Advanced" -> 4
-                        "Intermediate" -> 3
-                        else -> 1
-                    }
-
-                    candidates.add(HikerProfile(
-                        userId = id,
-                        fullname = userSnapshot.child("fullname").value?.toString() ?: "Hiker",
-                        skillLevel = skillInt,
-                        experienceYears = (userSnapshot.child("experience").value?.toString()?.toIntOrNull() ?: 1),
-                        preferredPace = 2,
-                        destination = dest,
-                        timelineTimestamp = System.currentTimeMillis(),
-                        gender = gender,
-                        age = age,
-                        city = city,
-                        profileImageUrl = userSnapshot.child("profileImageUrl").value?.toString(),
-                        bio = userSnapshot.child("bio").value?.toString() ?: userSnapshot.child("caption").value?.toString(),
-                        interests = userSnapshot.child("interests").children.map { it.value.toString() }.takeIf { it.isNotEmpty() }
-                    ))
+        // Fetch current user's likes first to filter them out from the matching pool
+        database.getReference("likes").child(currentUserId).addListenerForSingleValueEvent(object : ValueEventListener {
+            override fun onDataChange(likesSnapshot: DataSnapshot) {
+                val likedUserIds = HashSet<String>()
+                for (likeChild in likesSnapshot.children) {
+                    likedUserIds.add(likeChild.key ?: continue)
                 }
 
-                matchedUsers = knnMatcher.findMatches(user, candidates, k = 20).map { it.first }.toMutableList()
-                displayNextMatch()
+                database.getReference("hikers").addListenerForSingleValueEvent(object : ValueEventListener {
+                    override fun onDataChange(snapshot: DataSnapshot) {
+                        if (!isAdded) return
+                        val candidates = mutableListOf<HikerProfile>()
+
+                        for (userSnapshot in snapshot.children) {
+                            val id = userSnapshot.key ?: continue
+                            if (id == currentUserId) continue
+                            if (likedUserIds.contains(id)) continue // Skip already liked/matched users
+
+                            val dest = userSnapshot.child("destination").value?.toString() ?: ""
+                            val gender = userSnapshot.child("gender").value?.toString() ?: "Unknown"
+                            if (filterGender != null && gender != filterGender) continue
+
+                            val location = userSnapshot.child("locationFrom").value?.toString() ?: userSnapshot.child("city").value?.toString() ?: "Unknown"
+                            if (filterCity != null && !location.contains(filterCity!!, ignoreCase = true)) continue
+
+                            val age = userSnapshot.child("age").value?.toString()?.toIntOrNull() ?: 0
+                            if (filterAge != null && (age < filterAge!! - 10 || age > filterAge!! + 10)) continue
+
+                            val skillStr = userSnapshot.child("skillLevel").value?.toString() ?: "Beginner"
+                            if (filterSkill != null && skillStr != filterSkill) continue
+                            
+                            val skillInt = when(skillStr) {
+                                "Expert" -> 5
+                                "Advanced" -> 4
+                                "Intermediate" -> 3
+                                else -> 1
+                            }
+                            
+                            val paceStr = userSnapshot.child("pacing").value?.toString() ?: "Moderate"
+                            val paceInt = when(paceStr) {
+                                "Chill" -> 1
+                                "Fast" -> 3
+                                else -> 2
+                            }
+
+                            candidates.add(HikerProfile(
+                                userId = id,
+                                fullname = userSnapshot.child("fullname").value?.toString() ?: "Hiker",
+                                skillLevel = skillInt,
+                                experienceYears = (userSnapshot.child("experience").value?.toString()?.toIntOrNull() ?: 1),
+                                preferredPace = paceInt,
+                                destination = dest,
+                                timelineTimestamp = System.currentTimeMillis(),
+                                gender = gender,
+                                age = age,
+                                city = location,
+                                profileImageUrl = userSnapshot.child("profileImageUrl").value?.toString(),
+                                bio = userSnapshot.child("bio").value?.toString() ?: userSnapshot.child("caption").value?.toString(),
+                                interests = userSnapshot.child("interests").children.map { it.value.toString() }.takeIf { it.isNotEmpty() }
+                            ))
+                        }
+
+                        matchedUsers = knnMatcher.findMatches(user, candidates, k = 20).map { it.first }.toMutableList()
+                        displayNextMatch()
+                    }
+
+                    override fun onCancelled(error: DatabaseError) {}
+                })
             }
 
             override fun onCancelled(error: DatabaseError) {}
@@ -267,6 +295,18 @@ class MatchingFragment : BaseFragment<FragmentMatchingBinding>(FragmentMatchingB
     private fun saveLike(targetUserId: String, targetUserName: String) {
         val likeRef = database.getReference("likes").child(currentUserId).child(targetUserId)
         likeRef.setValue(true).addOnSuccessListener {
+            // Push profile like notification to the target user's notifications node
+            val currentUserName = currentUserProfile?.fullname ?: "A Hiker"
+            val notifRef = database.getReference("notifications").child(targetUserId).push()
+            val notifId = notifRef.key ?: ""
+            notifRef.setValue(mapOf(
+                "id" to notifId,
+                "title" to "Profile Liked!",
+                "message" to "$currentUserName liked your profile in Matching! Match them back to start chatting.",
+                "timestamp" to System.currentTimeMillis(),
+                "type" to "buddy_invite"
+            ))
+
             checkMatch(targetUserId, targetUserName)
         }
     }
@@ -277,6 +317,28 @@ class MatchingFragment : BaseFragment<FragmentMatchingBinding>(FragmentMatchingB
                 override fun onDataChange(snapshot: DataSnapshot) {
                     if (snapshot.exists()) {
                         Toast.makeText(requireContext(), getString(R.string.match_congrats_format, targetUserName), Toast.LENGTH_LONG).show()
+                        
+                        // Push mutual match notification to the Database for NotificationsFragment to show
+                        val notifRef1 = database.getReference("notifications").child(currentUserId).push()
+                        val notifId1 = notifRef1.key ?: ""
+                        notifRef1.setValue(mapOf(
+                            "id" to notifId1,
+                            "title" to "New Match!",
+                            "message" to "You matched with $targetUserName! Let's arrange a hike together.",
+                            "timestamp" to System.currentTimeMillis(),
+                            "type" to "buddy_invite"
+                        ))
+
+                        val currentUserName = currentUserProfile?.fullname ?: "A Hiker"
+                        val notifRef2 = database.getReference("notifications").child(targetUserId).push()
+                        val notifId2 = notifRef2.key ?: ""
+                        notifRef2.setValue(mapOf(
+                            "id" to notifId2,
+                            "title" to "New Match!",
+                            "message" to "You matched with $currentUserName! Let's arrange a hike together.",
+                            "timestamp" to System.currentTimeMillis(),
+                            "type" to "buddy_invite"
+                        ))
                     }
                     currentMatchIndex++
                     displayNextMatch()

@@ -118,6 +118,7 @@
                 android:layout_height="48dp"
                 android:src="@drawable/ic_avatar_placeholder"
                 android:background="@drawable/circle_border_green"
+                android:scaleType="centerCrop"
                 android:contentDescription="User Avatar" />
 
             <!-- CHANGED: Made clickable/non-focusable to act as a trigger only -->

@@ -1,5 +1,6 @@
 package com.example.sabaygala.adapters
 
+import android.content.Intent
 import android.graphics.PorterDuff
 import android.text.format.DateUtils
 import android.view.LayoutInflater
@@ -143,7 +144,14 @@ class PostAdapter(
 
             llLike.setOnClickListener { onLikeClick(post) }
             llComment.setOnClickListener { onCommentClick(post) }
-            llShare.setOnClickListener { /* share logic */ }
+            llShare.setOnClickListener {
+                val shareIntent = Intent().apply {
+                    action = Intent.ACTION_SEND
+                    putExtra(Intent.EXTRA_TEXT, "${post.userName} shared an adventure on SabayGala:\n\n\"${post.getDisplayContent()}\"")
+                    type = "text/plain"
+                }
+                itemView.context.startActivity(Intent.createChooser(shareIntent, "Share Adventure via"))
+            }
         }
 
         private fun getRelativeTime(timestamp: Long): String {
