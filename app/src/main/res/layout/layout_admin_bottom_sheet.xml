@@ -28,7 +28,7 @@
             android:id="@+id/tv_sheet_title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Pending Trail Validations"
+            android:text="@string/pending_trail_validations_title"
             android:textSize="18sp"
             android:textStyle="bold"
             android:textColor="#2D5016"
@@ -59,31 +59,34 @@
                     android:id="@+id/tv_detail_hiker_name"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Hiker Name"
                     android:textSize="16sp"
-                    android:textStyle="bold"/>
+                    android:textStyle="bold"
+                    xmlns:tools="http://schemas.android.com/tools"
+                    tools:text="Hiker Name" />
 
                 <TextView
                     android:id="@+id/tv_detail_hiker_info"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Age: 25 | Phone: 09123456789"
-                    android:layout_marginTop="4dp"/>
+                    android:layout_marginTop="4dp"
+                    xmlns:tools="http://schemas.android.com/tools"
+                    tools:text="Age: 25 | Phone: 09123456789" />
 
                 <TextView
                     android:id="@+id/tv_detail_emergency_contact"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="ICE: Juan Dela Cruz (09987654321)"
                     android:textColor="#D32F2F"
-                    android:layout_marginTop="8dp"/>
+                    android:layout_marginTop="8dp"
+                    xmlns:tools="http://schemas.android.com/tools"
+                    tools:text="ICE: Juan Dela Cruz (09987654321)" />
 
                 <Button
                     android:id="@+id/btn_respond_sos"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
-                    android:text="Dispatch Rescue Team"
+                    android:text="@string/btn_dispatch_rescue"
                     android:backgroundTint="#D32F2F"
                     android:visibility="gone"/>
 
@@ -92,7 +95,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:text="Wipe User Data"
+                    android:text="@string/btn_wipe_user_data"
                     android:textColor="#D32F2F"
                     style="@style/Widget.MaterialComponents.Button.TextButton"
                     android:visibility="gone"/>

@@ -34,7 +34,7 @@
                 android:id="@+id/notif_title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="New Match!"
+                android:text="@string/new_match_title"
                 android:textColor="@color/forest_green"
                 android:textSize="16sp"
                 android:textStyle="bold" />
@@ -44,7 +44,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="You have a new connection! Tap to chat."
+                android:text="@string/new_match_message"
                 android:textColor="@color/dark_gray"
                 android:textSize="14sp" />
 
@@ -54,9 +54,10 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="end"
                 android:layout_marginTop="8dp"
-                android:text="12:34 PM"
                 android:textColor="@color/gray"
-                android:textSize="12sp" />
+                android:textSize="12sp"
+                xmlns:tools="http://schemas.android.com/tools"
+                tools:text="12:34 PM" />
         </LinearLayout>
     </LinearLayout>
 </androidx.cardview.widget.CardView>

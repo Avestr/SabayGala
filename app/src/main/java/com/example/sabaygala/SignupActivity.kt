@@ -69,9 +69,9 @@ class SignupActivity : AppCompatActivity() {
             }, year, month, day).show()
         }
 
-        setupSpinner(genderSpinner, arrayOf("Male", "Female", "Other"))
+        setupSpinner(genderSpinner, arrayOf(getString(R.string.gender_male), getString(R.string.gender_female), getString(R.string.gender_any)))
         loadDestinations(destinationSpinner)
-        setupSpinner(skillLevelSpinner, arrayOf("Beginner", "Intermediate", "Advanced"))
+        setupSpinner(skillLevelSpinner, arrayOf(getString(R.string.beginner_label), getString(R.string.intermediate_label), getString(R.string.expert_label)))
 
         // Check for Google Onboarding Extras
         val isGoogleOnboarding = intent.getBooleanExtra("IS_GOOGLE_ONBOARDING", false)
@@ -82,7 +82,7 @@ class SignupActivity : AppCompatActivity() {
             emailInput.isEnabled = false
             
             val namePrefix = googleEmail.substringBefore("@").replaceFirstChar { it.uppercase() }
-            fullnameInput.setText("$namePrefix (Google Hiker)")
+            fullnameInput.setText(getString(R.string.google_hiker_format, namePrefix))
             
             passwordInput.visibility = View.GONE
             confirmPasswordInput.visibility = View.GONE
@@ -111,17 +111,17 @@ class SignupActivity : AppCompatActivity() {
 
             if (fullname.isEmpty() || email.isEmpty() || password.isEmpty() || birthdate.isEmpty() || 
                 location.isEmpty() || phone.isEmpty() || emergencyName.isEmpty() || emergencyPhone.isEmpty()) {
-                Toast.makeText(this, "Please fill all fields", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, getString(R.string.error_fill_all_fields), Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
             if (selectedAge < 18) {
-                Toast.makeText(this, "You must be at least 18 years old.", Toast.LENGTH_LONG).show()
+                Toast.makeText(this, getString(R.string.error_age_requirement), Toast.LENGTH_LONG).show()
                 return@setOnClickListener
             }
 
             if (password != confirmPassword) {
-                Toast.makeText(this, "Passwords don't match", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, getString(R.string.error_password_mismatch), Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
@@ -149,7 +149,7 @@ class SignupActivity : AppCompatActivity() {
                     )
                     database.getReference(nodeName).child(userId).setValue(userProfile).addOnCompleteListener { profileTask ->
                         if (profileTask.isSuccessful) {
-                            Toast.makeText(this, "Google Profile Completed!", Toast.LENGTH_LONG).show()
+                            Toast.makeText(this, getString(R.string.msg_google_profile_completed), Toast.LENGTH_LONG).show()
                             val intent = Intent(this, MainActivity::class.java)
                             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                             startActivity(intent)
@@ -157,7 +157,7 @@ class SignupActivity : AppCompatActivity() {
                         }
                     }
                 } else {
-                    Toast.makeText(this, "Auth session lost. Please try signing in again.", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, getString(R.string.error_auth_session_lost), Toast.LENGTH_SHORT).show()
                 }
             } else {
                 // Standard Signup Flow
@@ -187,13 +187,13 @@ class SignupActivity : AppCompatActivity() {
 
                         database.getReference(nodeName).child(userId).setValue(userProfile).addOnCompleteListener { profileTask ->
                             if (profileTask.isSuccessful) {
-                                Toast.makeText(this, "Hiker Account Created!", Toast.LENGTH_LONG).show()
+                                Toast.makeText(this, getString(R.string.msg_hiker_account_created), Toast.LENGTH_LONG).show()
                                 startActivity(Intent(this, LoginActivity::class.java))
                                 finish()
                             }
                         }
                     } else {
-                        Toast.makeText(this, "Signup failed: ${task.exception?.message}", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(this, getString(R.string.error_signup_failed_format, task.exception?.message), Toast.LENGTH_SHORT).show()
                     }
                 }
             }

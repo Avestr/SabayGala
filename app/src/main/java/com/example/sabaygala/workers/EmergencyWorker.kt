@@ -2,6 +2,7 @@ package com.example.sabaygala.workers
 
 import android.content.Context
 import android.util.Log
+import com.example.sabaygala.R
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 import com.google.firebase.auth.FirebaseAuth
@@ -55,7 +56,7 @@ class EmergencyWorker(context: Context, params: WorkerParameters) : CoroutineWor
     }
 
     private fun sendSosViaSemaphore(userName: String, type: String, mapsLink: String) {
-        val apiKey = "e6b70256ce31cddd88ff747dec3aafa5"
+        val apiKey = applicationContext.getString(R.string.semaphore_api_key)
         val toNumber = "09707643545" // Your Responder/Admin number
         
         val message = "🚨 SABAYGALA SOS!\nHiker: $userName\nIssue: $type\nLocation: $mapsLink"

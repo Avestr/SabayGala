@@ -46,12 +46,19 @@ class TrackingService : Service() {
     
     private val serviceScope = CoroutineScope(Dispatchers.IO + SupervisorJob())
     private var currentPath: List<TrailNode> = emptyList()
+    private var pathLatLngs: List<LatLng> = emptyList()
+    private var cumulativePathLengths: List<Double> = emptyList()
     private val deviationThresholdMeters = 50.0 
     
     private var lastLocation: Location? = null
     private var lastMovementTime = System.currentTimeMillis()
     private val inactivityThresholdMillis = 15 * 60 * 1000 // 15 minutes
     private val movementMinDistance = 5.0
+
+    // Adaptive Tracking Interval Constants
+    private val activeUpdateIntervalMillis = 30000L
+    private val stationaryUpdateIntervalMillis = 120000L
+    private var isCurrentlyStationary = false
     
     // Abnormal Pacing Detection Constants
     private val paceCheckIntervalMillis = 10 * 60 * 1000 // Check every 10 mins
@@ -119,7 +126,18 @@ class TrackingService : Service() {
                 if (nodes.isNotEmpty() && edges.isNotEmpty()) {
                     val algorithm = DijkstraAlgorithm(nodes, edges)
                     currentPath = algorithm.findPath(nodes.first().id, nodes.last().id)
-                    totalDistance = SphericalUtil.computeLength(currentPath.map { LatLng(it.latitude, it.longitude) })
+                    pathLatLngs = currentPath.map { LatLng(it.latitude, it.longitude) }
+                    
+                    // Pre-calculate cumulative lengths for O(1) distance calculation
+                    var accumulated = 0.0
+                    val lengths = mutableListOf(0.0)
+                    for (i in 0 until pathLatLngs.size - 1) {
+                        accumulated += SphericalUtil.computeDistanceBetween(pathLatLngs[i], pathLatLngs[i+1])
+                        lengths.add(accumulated)
+                    }
+                    cumulativePathLengths = lengths
+                    
+                    totalDistance = accumulated
                     setupGeofences(nodes.filter { it.isCheckpoint })
                 }
             } catch (e: Exception) {
@@ -129,12 +147,7 @@ class TrackingService : Service() {
     }
 
     private fun scheduleSmsWorker() {
-        val constraints = Constraints.Builder()
-            .setRequiredNetworkType(NetworkType.CONNECTED)
-            .build()
-
         val smsWorkRequest = PeriodicWorkRequestBuilder<SmsWorker>(15, TimeUnit.MINUTES)
-            .setConstraints(constraints)
             .build()
 
         WorkManager.getInstance(this).enqueueUniquePeriodicWork(
@@ -199,6 +212,11 @@ class TrackingService : Service() {
 
         val distance = currentLocation.distanceTo(lastLocation!!)
         if (distance > movementMinDistance) {
+            if (isCurrentlyStationary) {
+                isCurrentlyStationary = false
+                startLocationUpdates(activeUpdateIntervalMillis)
+            }
+            
             val userId = auth.currentUser?.uid
             if (userId != null && lastMovementTime != 0L) {
                 val currentTime = System.currentTimeMillis()
@@ -214,6 +232,11 @@ class TrackingService : Service() {
         } else {
             val elapsed = System.currentTimeMillis() - lastMovementTime
             if (elapsed > inactivityThresholdMillis) {
+                if (!isCurrentlyStationary) {
+                    isCurrentlyStationary = true
+                    startLocationUpdates(stationaryUpdateIntervalMillis)
+                }
+
                 sendSafetyAlert("Inactivity Detected! Are you okay?")
                 sendSmsAlert("INACTIVITY", currentLocation)
                 
@@ -289,17 +312,20 @@ class TrackingService : Service() {
         }
 
         loadActiveTrail(activeTrailId)
-        startLocationUpdates()
+        startLocationUpdates(activeUpdateIntervalMillis)
         isTracking = true
         return START_STICKY
     }
 
     @SuppressLint("MissingPermission")
-    private fun startLocationUpdates() {
+    private fun startLocationUpdates(interval: Long) {
         try {
-            val locationRequest = LocationRequest.Builder(30000)
+            // Remove previous updates before applying new interval
+            fusedLocationProviderClient.removeLocationUpdates(locationCallback)
+
+            val locationRequest = LocationRequest.Builder(interval)
                 .setPriority(Priority.PRIORITY_HIGH_ACCURACY)
-                .setMinUpdateIntervalMillis(15000)
+                .setMinUpdateIntervalMillis(interval / 2)
                 .build()
 
             fusedLocationProviderClient.requestLocationUpdates(
@@ -339,13 +365,15 @@ class TrackingService : Service() {
         activeTrailId?.let { hikerData["trailId"] = it }
 
         database.child("hikers").child(userId).updateChildren(hikerData)
-        database.child("active_hikes").child(userId).updateChildren(hikerData)
+        
+        val activeRef = database.child("active_hikes").child(userId)
+        activeRef.updateChildren(hikerData)
+        activeRef.onDisconnect().removeValue()
     }
 
     private fun calculateDistanceCovered(location: Location): Double {
-        if (currentPath.isEmpty()) return 0.0
+        if (pathLatLngs.isEmpty() || cumulativePathLengths.isEmpty()) return 0.0
         val currentLatLng = LatLng(location.latitude, location.longitude)
-        val pathLatLngs = currentPath.map { LatLng(it.latitude, it.longitude) }
         
         var minDistance = Double.MAX_VALUE
         var closestIndex = 0
@@ -356,7 +384,7 @@ class TrackingService : Service() {
                 closestIndex = i
             }
         }
-        return SphericalUtil.computeLength(pathLatLngs.subList(0, closestIndex + 1))
+        return cumulativePathLengths.getOrElse(closestIndex) { 0.0 }
     }
 
     private fun calculateETA(location: Location, distanceCovered: Double): String {

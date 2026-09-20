@@ -21,11 +21,18 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            resValue("string", "google_maps_key", "AIzaSyCDjWfmvTE3eZerzfiLn8PIiT_oPFOHfOY")
+            resValue("string", "semaphore_api_key", "e6b70256ce31cddd88ff747dec3aafa5")
+        }
+        debug {
+            resValue("string", "google_maps_key", "AIzaSyCDjWfmvTE3eZerzfiLn8PIiT_oPFOHfOY")
+            resValue("string", "semaphore_api_key", "e6b70256ce31cddd88ff747dec3aafa5")
         }
     }
     compileOptions {
@@ -89,7 +96,9 @@ dependencies {
     implementation(libs.androidx.concurrent.futures.ktx)
 
     testImplementation(libs.junit)
+    testImplementation(libs.kotlinx.coroutines.test)
     androidTestImplementation(libs.androidx.junit)
+    androidTestImplementation(libs.kotlinx.coroutines.test)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)

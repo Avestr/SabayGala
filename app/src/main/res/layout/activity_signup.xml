@@ -16,7 +16,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Create Account"
+            android:text="@string/signup_title"
             android:textSize="32sp"
             android:textStyle="bold"
             android:textColor="#2D5016"
@@ -26,7 +26,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Full Name"
+            android:text="@string/label_full_name"
             android:textSize="14sp"
             android:textStyle="bold"
             android:textColor="#2D5016"
@@ -40,13 +40,13 @@
             android:layout_marginBottom="15dp"
             android:importantForAutofill="no"
             android:inputType="textPersonName"
-            android:hint="Full Name" />
+            android:hint="@string/hint_full_name" />
 
         <!-- Email Input -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Email Address"
+            android:text="@string/label_email_address"
             android:textSize="14sp"
             android:textStyle="bold"
             android:textColor="#2D5016"
@@ -60,13 +60,13 @@
             android:inputType="textEmailAddress"
             android:layout_marginBottom="15dp"
             android:importantForAutofill="no"
-            android:hint="Email Address" />
+            android:hint="@string/hint_email_address" />
 
         <!-- Phone Number Input -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Phone Number"
+            android:text="@string/label_phone_number"
             android:textSize="14sp"
             android:textStyle="bold"
             android:textColor="#2D5016"
@@ -80,7 +80,7 @@
             android:inputType="phone"
             android:layout_marginBottom="15dp"
             android:importantForAutofill="no"
-            android:hint="Phone Number" />
+            android:hint="@string/hint_phone_number" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -98,7 +98,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Birthdate"
+                    android:text="@string/label_birthdate"
                     android:textSize="14sp"
                     android:textStyle="bold"
                     android:textColor="#2D5016"
@@ -112,7 +112,7 @@
                     android:focusable="false"
                     android:clickable="true"
                     android:importantForAutofill="no"
-                    android:hint="YYYY-MM-DD" />
+                    android:hint="@string/hint_birthdate_format" />
             </LinearLayout>
 
             <LinearLayout
@@ -123,7 +123,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Gender"
+                    android:text="@string/label_gender"
                     android:textSize="14sp"
                     android:textStyle="bold"
                     android:textColor="#2D5016"
@@ -140,7 +140,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Emergency Contact Information"
+            android:text="@string/label_emergency_contact_info"
             android:textSize="16sp"
             android:textStyle="bold"
             android:textColor="#C62828"
@@ -150,7 +150,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Emergency Contact Person"
+            android:text="@string/label_emergency_contact_person"
             android:textSize="14sp"
             android:textStyle="bold"
             android:textColor="#2D5016"
@@ -164,12 +164,12 @@
             android:layout_marginBottom="10dp"
             android:importantForAutofill="no"
             android:inputType="textPersonName"
-            android:hint="Contact Person" />
+            android:hint="@string/hint_contact_person" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Emergency Contact Number"
+            android:text="@string/label_emergency_contact_number"
             android:textSize="14sp"
             android:textStyle="bold"
             android:textColor="#2D5016"
@@ -183,12 +183,12 @@
             android:inputType="phone"
             android:layout_marginBottom="15dp"
             android:importantForAutofill="no"
-            android:hint="Contact Number" />
+            android:hint="@string/hint_contact_number" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Location (From)"
+            android:text="@string/label_location_from"
             android:textSize="14sp"
             android:textStyle="bold"
             android:textColor="#2D5016"
@@ -202,13 +202,13 @@
             android:layout_marginBottom="15dp"
             android:importantForAutofill="no"
             android:inputType="text"
-            android:hint="Current Location" />
+            android:hint="@string/hint_current_location" />
 
         <!-- Destination Spinner -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Preferred Destination"
+            android:text="@string/label_preferred_destination"
             android:textSize="14sp"
             android:textStyle="bold"
             android:textColor="#2D5016"
@@ -226,7 +226,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Skill Level"
+            android:text="@string/label_skill_level"
             android:textSize="14sp"
             android:textStyle="bold"
             android:textColor="#2D5016"
@@ -244,7 +244,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Password"
+            android:text="@string/label_password"
             android:textSize="14sp"
             android:textStyle="bold"
             android:textColor="#2D5016"
@@ -258,13 +258,13 @@
             android:inputType="textPassword"
             android:layout_marginBottom="15dp"
             android:importantForAutofill="no"
-            android:hint="Password" />
+            android:hint="@string/hint_password" />
 
         <!-- Confirm Password Input -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Confirm Password"
+            android:text="@string/label_confirm_password"
             android:textSize="14sp"
             android:textStyle="bold"
             android:textColor="#2D5016"
@@ -278,14 +278,14 @@
             android:inputType="textPassword"
             android:layout_marginBottom="20dp"
             android:importantForAutofill="no"
-            android:hint="Confirm Password" />
+            android:hint="@string/hint_confirm_password" />
 
         <!-- Sign Up Button -->
         <Button
             android:id="@+id/signup_btn"
             android:layout_width="match_parent"
             android:layout_height="56dp"
-            android:text="Sign Up"
+            android:text="@string/signup_btn_text"
             android:textSize="18sp"
             android:textStyle="bold"
             android:textColor="#FFFFFF"
@@ -302,7 +302,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Already have an account? "
+                android:text="@string/already_have_account_text"
                 android:textSize="14sp"
                 android:textColor="#333333" />
 
@@ -310,7 +310,7 @@
                 android:id="@+id/login_link"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Login"
+                android:text="@string/login_link_text"
                 android:textSize="14sp"
                 android:textStyle="bold"
                 android:textColor="#2D5016" />

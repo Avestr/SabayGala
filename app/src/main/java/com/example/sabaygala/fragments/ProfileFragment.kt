@@ -8,6 +8,8 @@ import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.core.content.ContextCompat
+import androidx.core.os.bundleOf
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
 import com.example.sabaygala.R
@@ -97,11 +99,8 @@ class ProfileFragment : BaseFragment<FragmentProfileBinding>(FragmentProfileBind
             onPostClick = { post -> openPostDetail(post.postId) },
             onAvatarClick = { post ->
                 if (post.userId != targetUserId) {
-                    val fragment = newInstance(post.userId, post.userName)
-                    parentFragmentManager.beginTransaction()
-                        .replace(R.id.fragment_container, fragment)
-                        .addToBackStack(null)
-                        .commit()
+                    val bundle = bundleOf("userId" to post.userId, "userName" to post.userName)
+                    findNavController().navigate(R.id.nav_profile, bundle)
                 }
             }
         )
@@ -149,11 +148,12 @@ class ProfileFragment : BaseFragment<FragmentProfileBinding>(FragmentProfileBind
                     val pacing = snapshot.child("pacing").value?.toString() ?: getString(R.string.moderate_label)
 
                     binding.profileName.text = fullname
+                    binding.profileToolbar.title = if (userId == auth.currentUser?.uid) getString(R.string.my_profile) else fullname
                     binding.profileCaption.text = bio
-                    binding.profileAgeGender.text = if (age.isNotEmpty() && gender.isNotEmpty()) "$age | $gender" else if (age.isNotEmpty()) age else gender
-                    binding.profileLocationFrom.text = "From $locationFrom"
-                    binding.profileDestination.text = "📍 $destination"
-                    binding.profileSkill.text = "⛏️ $skill • $pacing"
+                    binding.profileAgeGender.text = if (age.isNotEmpty() && gender.isNotEmpty()) getString(R.string.age_gender_format, age, gender) else if (age.isNotEmpty()) age else gender
+                    binding.profileLocationFrom.text = getString(R.string.from_location_format, locationFrom)
+                    binding.profileDestination.text = getString(R.string.destination_pill_format, destination)
+                    binding.profileSkill.text = getString(R.string.skill_pacing_format, skill, pacing)
                     
                     // Update timeline title if it's not our own profile
                     if (targetUserId != auth.currentUser?.uid) {
@@ -164,7 +164,18 @@ class ProfileFragment : BaseFragment<FragmentProfileBinding>(FragmentProfileBind
                         Glide.with(this@ProfileFragment)
                             .load(profilePic)
                             .placeholder(R.drawable.ic_avatar_placeholder)
+                            .circleCrop()
                             .into(binding.profileImageLarge)
+                    } else if (userId == auth.currentUser?.uid) {
+                        // Fallback to Auth photo if database is empty for own profile
+                        val authPhoto = auth.currentUser?.photoUrl
+                        if (authPhoto != null) {
+                            Glide.with(this@ProfileFragment)
+                                .load(authPhoto)
+                                .placeholder(R.drawable.ic_avatar_placeholder)
+                                .circleCrop()
+                                .into(binding.profileImageLarge)
+                        }
                     }
 
                     binding.statsBuddies.text = snapshot.child("buddiesCount").value?.toString() ?: "0"

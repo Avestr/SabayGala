@@ -35,13 +35,13 @@
                     android:layout_height="32dp"
                     android:src="@drawable/ic_leaf"
                     app:tint="#FFFFFF"
-                    android:contentDescription="Logo" />
+                    android:contentDescription="@string/desc_logo" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="8dp"
-                    android:text="SabayGala"
+                    android:text="@string/app_name"
                     android:textColor="#FFFFFF"
                     android:textSize="20sp"
                     android:textStyle="bold" />
@@ -53,7 +53,7 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:layout_marginEnd="16dp"
-                android:contentDescription="Search"
+                android:contentDescription="@string/desc_search"
                 android:src="@drawable/ic_search"
                 app:tint="#FFFFFF" />
 
@@ -62,7 +62,7 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:layout_marginEnd="16dp"
-                android:contentDescription="Messages"
+                android:contentDescription="@string/desc_messages"
                 android:src="@drawable/ic_chat"
                 app:tint="#FFFFFF" />
 
@@ -70,7 +70,7 @@
                 android:id="@+id/action_settings"
                 android:layout_width="24dp"
                 android:layout_height="24dp"
-                android:contentDescription="Settings"
+                android:contentDescription="@string/desc_settings"
                 android:src="@drawable/ic_settings"
                 app:tint="#FFFFFF" />
 
@@ -90,11 +90,11 @@
         <com.google.android.material.tabs.TabItem
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Community" />
+            android:text="@string/tab_community" />
         <com.google.android.material.tabs.TabItem
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Buddies" />
+            android:text="@string/tab_buddies" />
     </com.google.android.material.tabs.TabLayout>
 
     <!-- Simplified Post Composer -->
@@ -119,7 +119,7 @@
                 android:src="@drawable/ic_avatar_placeholder"
                 android:background="@drawable/circle_border_green"
                 android:scaleType="centerCrop"
-                android:contentDescription="User Avatar" />
+                android:contentDescription="@string/desc_user_avatar" />
 
             <!-- CHANGED: Made clickable/non-focusable to act as a trigger only -->
             <TextView
@@ -128,7 +128,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:layout_marginStart="12dp"
-                android:hint="What's on your mind?"
+                android:hint="@string/hint_post_composer"
                 android:background="@drawable/bg_status_pill"
                 android:backgroundTint="#F0F2F5"
                 android:padding="12dp"
@@ -143,13 +143,13 @@
                 app:tint="@color/forest_green"
                 android:padding="4dp"
                 android:layout_marginStart="8dp"
-                android:contentDescription="Pick Image" />
+                android:contentDescription="@string/desc_pick_image" />
 
             <Button
                 android:id="@+id/post_button_trigger"
                 android:layout_width="wrap_content"
                 android:layout_height="36dp"
-                android:text="Post"
+                android:text="@string/btn_post"
                 android:backgroundTint="@color/forest_green"
                 android:textColor="#FFFFFF"
                 android:layout_marginStart="8dp" />

@@ -6,13 +6,16 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.example.sabaygala.data.TrailDao
 import com.example.sabaygala.data.TrailDatabase
-import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 
+@OptIn(ExperimentalCoroutinesApi::class)
 @RunWith(AndroidJUnit4::class)
 class SmsQueueManagerTest {
 
@@ -23,11 +26,13 @@ class SmsQueueManagerTest {
     @Before
     fun createDb() {
         val context = ApplicationProvider.getApplicationContext<Context>()
-        db = Room.inMemoryDatabaseBuilder(context, TrailDatabase::class.java).build()
+        db = Room.inMemoryDatabaseBuilder(context, TrailDatabase::class.java)
+            .allowMainThreadQueries()
+            .build()
         dao = db.trailDao()
-        smsQueueManager = SmsQueueManager(context)
-        // Note: In a real test, we would inject the DAO into the manager. 
-        // For now, we are testing the actual singleton database interaction.
+        
+        // Use UnconfinedTestDispatcher to execute launch immediately in tests
+        smsQueueManager = SmsQueueManager(context, UnconfinedTestDispatcher())
     }
 
     @After
@@ -36,14 +41,11 @@ class SmsQueueManagerTest {
     }
 
     @Test
-    fun enqueueSms_shouldSaveToDatabase() = runBlocking {
+    fun enqueueSms_shouldSaveToDatabase() = runTest {
         val phoneNumber = "09123456789"
         val message = "Test SOS Message from Tarak Ridge"
         
         smsQueueManager.sendSms(phoneNumber, message)
-        
-        // Wait a moment for the coroutine in SmsQueueManager to finish
-        Thread.sleep(500)
         
         val pending = dao.getPendingSms()
         assertEquals(1, pending.size)

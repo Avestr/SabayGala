@@ -21,7 +21,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Filter Partners"
+            android:text="@string/filter_partners_title"
             android:textSize="20sp"
             android:textStyle="bold"
             android:textColor="#2D5016"
@@ -31,7 +31,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Destination"
+            android:text="@string/destination_label"
             android:textStyle="bold"
             android:layout_marginBottom="8dp" />
 
@@ -39,7 +39,7 @@
             android:id="@+id/filter_destination_et"
             android:layout_width="match_parent"
             android:layout_height="48dp"
-            android:hint="e.g. Mt. Tarak"
+            android:hint="@string/hint_destination_example"
             android:background="@drawable/spinner_bg"
             android:padding="8dp"
             android:layout_marginBottom="16dp"
@@ -50,7 +50,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Gender"
+            android:text="@string/label_gender"
             android:textStyle="bold"
             android:layout_marginBottom="8dp" />
 
@@ -65,26 +65,26 @@
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Male" />
+                android:text="@string/gender_male" />
             <com.google.android.material.chip.Chip
                 android:id="@+id/chip_female"
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Female" />
+                android:text="@string/gender_female" />
             <com.google.android.material.chip.Chip
                 android:id="@+id/chip_any_gender"
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Any" />
+                android:text="@string/gender_any" />
         </com.google.android.material.chip.ChipGroup>
 
         <!-- Age Filter -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Preferred Age"
+            android:text="@string/label_preferred_age"
             android:textStyle="bold"
             android:layout_marginBottom="8dp" />
 
@@ -92,7 +92,7 @@
             android:id="@+id/filter_age_et"
             android:layout_width="match_parent"
             android:layout_height="48dp"
-            android:hint="Target age (e.g. 25)"
+            android:hint="@string/hint_age_example"
             android:background="@drawable/spinner_bg"
             android:padding="8dp"
             android:layout_marginBottom="16dp"
@@ -103,7 +103,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Hiker Location (City)"
+            android:text="@string/label_hiker_location_city"
             android:textStyle="bold"
             android:layout_marginBottom="8dp" />
 
@@ -111,7 +111,7 @@
             android:id="@+id/filter_city_et"
             android:layout_width="match_parent"
             android:layout_height="48dp"
-            android:hint="e.g. Manila"
+            android:hint="@string/hint_city_example"
             android:background="@drawable/spinner_bg"
             android:padding="8dp"
             android:layout_marginBottom="24dp"
@@ -122,7 +122,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Preferred Skill Level"
+            android:text="@string/label_preferred_skill_level"
             android:textStyle="bold"
             android:layout_marginBottom="8dp" />
 
@@ -137,26 +137,26 @@
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Beginner" />
+                android:text="@string/beginner_label" />
             <com.google.android.material.chip.Chip
                 android:id="@+id/chip_intermediate"
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Intermediate" />
+                android:text="@string/intermediate_label" />
             <com.google.android.material.chip.Chip
                 android:id="@+id/chip_expert"
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Expert" />
+                android:text="@string/expert_label" />
         </com.google.android.material.chip.ChipGroup>
 
         <!-- Preferred Pace -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Preferred Pace"
+            android:text="@string/label_preferred_pace"
             android:textStyle="bold"
             android:layout_marginBottom="8dp" />
 
@@ -171,26 +171,26 @@
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Slow" />
+                android:text="@string/pace_slow" />
             <com.google.android.material.chip.Chip
                 android:id="@+id/chip_moderate"
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Moderate" />
+                android:text="@string/moderate_label" />
             <com.google.android.material.chip.Chip
                 android:id="@+id/chip_fast"
                 style="@style/Widget.MaterialComponents.Chip.Choice"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Fast" />
+                android:text="@string/pace_fast" />
         </com.google.android.material.chip.ChipGroup>
 
         <Button
             android:id="@+id/apply_filter_btn"
             android:layout_width="match_parent"
             android:layout_height="56dp"
-            android:text="Apply Filter"
+            android:text="@string/btn_apply_filter"
             android:backgroundTint="#2D5016"
             app:cornerRadius="12dp" />
 

@@ -4,8 +4,10 @@ import android.content.Context
 import androidx.work.*
 import com.example.sabaygala.data.SmsQueueEntity
 import com.example.sabaygala.data.TrailDatabase
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import java.util.concurrent.TimeUnit
 
@@ -13,16 +15,20 @@ import java.util.concurrent.TimeUnit
  * Manager responsible for enqueuing and triggering SMS transmissions.
  * It ensures that messages are sent reliably by leveraging WorkManager.
  */
-class SmsQueueManager(private val context: Context) {
+class SmsQueueManager(
+    private val context: Context,
+    private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO
+) {
 
     private val dao = TrailDatabase.getDatabase(context).trailDao()
+    private val scope = CoroutineScope(ioDispatcher + SupervisorJob())
 
     /**
      * Enqueues an SMS to be sent. If signal is unavailable, it will wait 
      * in the local Room database until signal is restored.
      */
     fun sendSms(phoneNumber: String, message: String, isHighPriority: Boolean = false) {
-        CoroutineScope(Dispatchers.IO).launch {
+        scope.launch {
             val sms = SmsQueueEntity(
                 phoneNumber = phoneNumber,
                 message = message,
@@ -43,12 +49,7 @@ class SmsQueueManager(private val context: Context) {
      * For routine updates, we use standard constraints.
      */
     private fun triggerSmsWorker(isHighPriority: Boolean) {
-        val constraints = Constraints.Builder()
-            .setRequiredNetworkType(NetworkType.CONNECTED) 
-            .build()
-
         val workRequest = OneTimeWorkRequestBuilder<SmsWorker>()
-            .setConstraints(constraints)
             .setBackoffCriteria(
                 BackoffPolicy.EXPONENTIAL,
                 WorkRequest.MIN_BACKOFF_MILLIS,

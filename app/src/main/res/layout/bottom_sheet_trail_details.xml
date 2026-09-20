@@ -1,176 +1,183 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:background="@drawable/bg_bottom_sheet"
-    android:orientation="vertical"
-    android:padding="24dp">
-
-    <View
-        android:layout_width="40dp"
-        android:layout_height="4dp"
-        android:layout_gravity="center_horizontal"
-        android:layout_marginBottom="16dp"
-        android:background="#D1D1D1" />
-
-    <com.google.android.material.card.MaterialCardView
-        android:layout_width="match_parent"
-        android:layout_height="200dp"
-        android:layout_marginBottom="16dp"
-        app:cardCornerRadius="16dp"
-        app:cardElevation="0dp">
-
-        <ImageView
-            android:id="@+id/detail_trail_image"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:scaleType="centerCrop"
-            android:src="@drawable/ic_trail_placeholder"
-            android:contentDescription="@string/desc_trail_image" />
-    </com.google.android.material.card.MaterialCardView>
-
-    <RelativeLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content">
-
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_alignParentStart="true"
-            android:layout_toStartOf="@+id/btn_download_offline"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <TextView
-                android:id="@+id/detail_trail_name"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/mt_tarak_ridge"
-                android:textColor="@color/forest_green"
-                android:textSize="24sp"
-                android:textStyle="bold" />
-
-            <ImageView
-                android:id="@+id/iv_validation_badge"
-                android:layout_width="20dp"
-                android:layout_height="20dp"
-                android:layout_marginStart="8dp"
-                android:src="@drawable/ic_verified"
-                android:visibility="gone"
-                android:contentDescription="@string/desc_verified_trail"
-                app:tint="@color/forest_green" />
-        </LinearLayout>
-
-        <ImageButton
-            android:id="@+id/btn_download_offline"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:layout_alignParentEnd="true"
-            android:layout_centerVertical="true"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:src="@drawable/ic_download"
-            android:contentDescription="@string/desc_download_offline"
-            app:tint="@color/forest_green" />
-
-    </RelativeLayout>
-
-    <TextView
-        android:id="@+id/detail_trail_location"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:text="@string/mariveles_bataan"
-        android:textColor="@color/gray"
-        android:textSize="16sp" />
+    android:layout_height="wrap_content">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
-        android:orientation="horizontal">
+        android:background="@drawable/bg_bottom_sheet"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <View
+            android:layout_width="40dp"
+            android:layout_height="4dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="16dp"
+            android:background="#D1D1D1" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:layout_marginBottom="16dp"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="0dp">
+
+            <ImageView
+                android:id="@+id/detail_trail_image"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_trail_placeholder"
+                android:contentDescription="@string/desc_trail_image" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_toStartOf="@+id/btn_download_offline"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/detail_trail_name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/mt_tarak_ridge"
+                    android:textColor="@color/forest_green"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <ImageView
+                    android:id="@+id/iv_validation_badge"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_marginStart="8dp"
+                    android:src="@drawable/ic_verified"
+                    android:visibility="gone"
+                    android:contentDescription="@string/desc_verified_trail"
+                    app:tint="@color/forest_green" />
+            </LinearLayout>
+
+            <ImageButton
+                android:id="@+id/btn_download_offline"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_download"
+                android:contentDescription="@string/desc_download_offline"
+                app:tint="@color/forest_green" />
+
+        </RelativeLayout>
+
+        <TextView
+            android:id="@+id/detail_trail_location"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/mariveles_bataan"
+            android:textColor="@color/gray"
+            android:textSize="14sp" />
 
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/elevation_gain" android:textSize="12sp" android:textColor="@color/gray"/>
-            <TextView android:id="@+id/detail_trail_elevation" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/default_elevation" android:textStyle="bold" android:textSize="18sp"/>
+            android:layout_marginTop="20dp"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/elevation_gain" android:textSize="11sp" android:textColor="@color/gray"/>
+                <TextView android:id="@+id/detail_trail_elevation" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/default_elevation" android:textStyle="bold" android:textSize="16sp"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/distance_label" android:textSize="11sp" android:textColor="@color/gray"/>
+                <TextView android:id="@+id/detail_trail_distance" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/default_distance" android:textStyle="bold" android:textSize="16sp"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/time" android:textSize="11sp" android:textColor="@color/gray"/>
+                <TextView android:id="@+id/detail_trail_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/default_time" android:textStyle="bold" android:textSize="16sp"/>
+            </LinearLayout>
         </LinearLayout>
 
-        <LinearLayout
-            android:layout_width="0dp"
+        <TextView
+            android:id="@+id/detail_trail_difficulty"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/distance_label" android:textSize="12sp" android:textColor="@color/gray"/>
-            <TextView android:id="@+id/detail_trail_distance" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/default_distance" android:textStyle="bold" android:textSize="18sp"/>
-        </LinearLayout>
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_difficulty_chip"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="6dp"
+            android:text="@string/major_climb"
+            android:textColor="@android:color/white"
+            android:textSize="12sp"
+            android:textStyle="bold" />
 
-        <LinearLayout
-            android:layout_width="0dp"
+        <!-- REQUIREMENT: Graphical Elevation Profile -->
+        <TextView
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical">
-            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/time" android:textSize="12sp" android:textColor="@color/gray"/>
-            <TextView android:id="@+id/detail_trail_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/default_time" android:textStyle="bold" android:textSize="18sp"/>
-        </LinearLayout>
+            android:layout_marginTop="20dp"
+            android:text="@string/elevation_profile"
+            android:textStyle="bold"
+            android:textSize="15sp" />
+
+        <com.example.sabaygala.ui.ElevationProfileView
+            android:id="@+id/elevation_profile_view"
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:layout_marginTop="8dp"
+            android:background="#F9F9F9" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="@string/description"
+            android:textStyle="bold"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/detail_trail_description"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/tarak_description"
+            android:textColor="@color/dark_gray"
+            android:textSize="13sp"
+            android:lineSpacingExtra="4dp" />
+
+        <Button
+            android:id="@+id/go_to_hike_btn"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="24dp"
+            android:text="@string/btn_go_to_hike"
+            android:textAllCaps="false"
+            android:backgroundTint="@color/forest_green"
+            app:cornerRadius="16dp" />
+
     </LinearLayout>
-
-    <TextView
-        android:id="@+id/detail_trail_difficulty"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:background="@drawable/bg_difficulty_chip"
-        android:paddingHorizontal="12dp"
-        android:paddingVertical="6dp"
-        android:text="@string/major_climb"
-        android:textColor="@android:color/white"
-        android:textStyle="bold" />
-
-    <!-- REQUIREMENT: Graphical Elevation Profile -->
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
-        android:text="@string/elevation_profile"
-        android:textStyle="bold"
-        android:textSize="16sp" />
-
-    <com.example.sabaygala.ui.ElevationProfileView
-        android:id="@+id/elevation_profile_view"
-        android:layout_width="match_parent"
-        android:layout_height="120dp"
-        android:layout_marginTop="8dp"
-        android:background="#F9F9F9" />
-
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
-        android:text="@string/description"
-        android:textStyle="bold"
-        android:textSize="16sp" />
-
-    <TextView
-        android:id="@+id/detail_trail_description"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:text="@string/tarak_description"
-        android:textColor="@color/dark_gray"
-        android:lineSpacingExtra="4dp" />
-
-    <Button
-        android:id="@+id/go_to_hike_btn"
-        android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:layout_marginTop="24dp"
-        android:text="@string/btn_go_to_hike"
-        android:textAllCaps="false"
-        android:backgroundTint="@color/forest_green"
-        app:cornerRadius="16dp" />
-
-</LinearLayout>
+</androidx.core.widget.NestedScrollView>

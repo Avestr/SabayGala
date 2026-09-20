@@ -21,9 +21,12 @@
                 android:layout_marginBottom="24dp">
 
                 <TextView
+                    android:id="@+id/tv_safety_title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_centerInParent="true"
+                    android:layout_centerVertical="true"
+                    android:layout_centerHorizontal="true"
+                    android:layout_toStartOf="@id/btn_safety_tips"
                     android:text="@string/emergency_hotlines_title"
                     android:textColor="@color/forest_green"
                     android:textSize="24sp"

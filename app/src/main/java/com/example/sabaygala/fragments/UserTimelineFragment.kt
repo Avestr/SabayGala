@@ -39,7 +39,7 @@ class UserTimelineFragment : Fragment() {
         val targetUserId = arguments?.getString("userId") ?: currentUserId
         val userName = arguments?.getString("userName") ?: "User"
 
-        binding.timelineTitle.text = if (targetUserId == currentUserId) "My Feed" else userName
+        binding.timelineTitle.text = if (targetUserId == currentUserId) "User Profile Timeline" else userName
 
         binding.timelineToolbar.setNavigationOnClickListener {
             parentFragmentManager.popBackStack()

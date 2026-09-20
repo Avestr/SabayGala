@@ -35,7 +35,7 @@
             android:id="@+id/tv_hotline_name"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Department Name"
+            android:text="@string/department_name_placeholder"
             android:textColor="@color/white"
             android:textSize="16sp"
             android:textStyle="bold" />
@@ -44,7 +44,7 @@
             android:id="@+id/tv_hotline_numbers"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="09XX-XXX-XXXX"
+            android:text="@string/phone_placeholder"
             android:textColor="@color/white"
             android:textSize="14sp" />
     </LinearLayout>

@@ -51,7 +51,7 @@
                             android:src="@drawable/ic_avatar_placeholder"
                             android:padding="2dp"
                             android:scaleType="centerCrop"
-                            app:shapeAppearanceOverlay="@style/ShapeAppearance.MaterialComponents.SmallComponent"
+                            app:shapeAppearanceOverlay="@style/CircleImageView"
                             app:strokeColor="@color/forest_green"
                             app:strokeWidth="2dp" />
 
@@ -66,19 +66,21 @@
                                 android:id="@+id/profile_name"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="User Name"
                                 android:textSize="20sp"
                                 android:textStyle="bold"
-                                android:textColor="@color/dark_gray" />
+                                android:textColor="@color/dark_gray"
+                                xmlns:tools="http://schemas.android.com/tools"
+                                tools:text="User Name" />
 
                             <TextView
                                 android:id="@+id/profile_caption"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
-                                android:text="Nature lover 🌿"
                                 android:textSize="13sp"
-                                android:textColor="@color/gray" />
+                                android:textColor="@color/gray"
+                                xmlns:tools="http://schemas.android.com/tools"
+                                tools:text="Bio placeholder..." />
                         </LinearLayout>
 
                         <!-- Edit Button (Visible only on own profile) -->
@@ -88,7 +90,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_alignParentEnd="true"
-                            android:text="Edit"
+                            android:text="@string/btn_edit"
                             android:textColor="@color/forest_green"
                             android:textSize="12sp"
                             android:visibility="gone"
@@ -108,23 +110,25 @@
                             android:id="@+id/profile_age_gender"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="23 | Male"
                             android:textSize="13sp"
-                            android:textColor="@color/gray" />
+                            android:textColor="@color/gray"
+                            xmlns:tools="http://schemas.android.com/tools"
+                            tools:text="23 | Male" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text=" • "
+                            android:text="@string/separator_dot"
                             android:textColor="@color/gray" />
 
                         <TextView
                             android:id="@+id/profile_location_from"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="From Bataan"
                             android:textSize="13sp"
-                            android:textColor="@color/gray" />
+                            android:textColor="@color/gray"
+                            xmlns:tools="http://schemas.android.com/tools"
+                            tools:text="From Bataan" />
                     </LinearLayout>
 
                     <!-- Stats Row -->
@@ -146,13 +150,13 @@
                                 android:id="@+id/stats_posts"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="0"
+                                android:text="@string/count_zero"
                                 android:textStyle="bold"
                                 android:textColor="@color/forest_green" />
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Posts"
+                                android:text="@string/label_posts"
                                 android:textSize="11sp" />
                         </LinearLayout>
 
@@ -166,13 +170,13 @@
                                 android:id="@+id/stats_buddies"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="0"
+                                android:text="@string/count_zero"
                                 android:textStyle="bold"
                                 android:textColor="@color/forest_green" />
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Buddies"
+                                android:text="@string/label_buddies"
                                 android:textSize="11sp" />
                         </LinearLayout>
 
@@ -186,13 +190,13 @@
                                 android:id="@+id/stats_trails"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="0"
+                                android:text="@string/count_zero"
                                 android:textStyle="bold"
                                 android:textColor="@color/forest_green" />
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Trails"
+                                android:text="@string/label_trails"
                                 android:textSize="11sp" />
                         </LinearLayout>
                     </LinearLayout>
@@ -206,7 +210,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:layout_marginBottom="8dp"
-                android:text="Achievement Badges"
+                android:text="@string/achievements_title"
                 android:textStyle="bold"
                 android:textColor="@color/forest_green"
                 android:visibility="gone" />
@@ -266,7 +270,7 @@
                         android:id="@+id/profile_post_btn"
                         android:layout_width="wrap_content"
                         android:layout_height="36dp"
-                        android:text="Post"
+                        android:text="@string/btn_post"
                         android:backgroundTint="@color/forest_green"
                         android:textSize="12sp"
                         android:layout_marginStart="8dp" />
@@ -291,18 +295,20 @@
                         android:id="@+id/profile_destination"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="📍 Mount Tarak Ridge"
                         android:textSize="14sp"
-                        android:textColor="@color/dark_gray" />
+                        android:textColor="@color/dark_gray"
+                        xmlns:tools="http://schemas.android.com/tools"
+                        tools:text="📍 Mount Tarak Ridge" />
 
                     <TextView
                         android:id="@+id/profile_skill"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:text="⛏️ Beginner"
                         android:textSize="14sp"
-                        android:textColor="@color/dark_gray" />
+                        android:textColor="@color/dark_gray"
+                        xmlns:tools="http://schemas.android.com/tools"
+                        tools:text="⛏️ Beginner" />
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
@@ -312,7 +318,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:layout_marginBottom="8dp"
-                android:text="Recent Adventures"
+                android:text="@string/recent_adventures_title"
                 android:textStyle="bold"
                 android:textColor="@color/forest_green" />
 

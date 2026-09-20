@@ -12,7 +12,7 @@
         android:layout_height="?attr/actionBarSize"
         android:background="@color/forest_green"
         android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
-        app:title="Account Settings"
+        app:title="@string/settings_title"
         app:navigationIcon="@drawable/ic_arrow_back" />
 
     <LinearLayout
@@ -24,7 +24,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Account Management"
+            android:text="@string/label_account_management"
             android:textSize="18sp"
             android:textStyle="bold"
             android:textColor="@color/forest_green"
@@ -34,7 +34,7 @@
             android:id="@+id/btn_edit_profile_settings"
             android:layout_width="match_parent"
             android:layout_height="56dp"
-            android:text="Edit Profile Information"
+            android:text="@string/btn_edit_profile_info"
             android:backgroundTint="@color/forest_green"
             android:textColor="@android:color/white"
             android:layout_marginBottom="12dp"
@@ -44,7 +44,7 @@
             android:id="@+id/btn_logout_settings"
             android:layout_width="match_parent"
             android:layout_height="56dp"
-            android:text="LOG OUT"
+            android:text="@string/logout"
             android:backgroundTint="@color/like_red"
             android:textColor="@android:color/white"
             app:cornerRadius="12dp" />
@@ -54,7 +54,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="32dp"
             android:gravity="center"
-            android:text="SabayGala v1.0.0"
+            android:text="@string/app_version_format"
             android:textColor="@color/gray"
             android:textSize="12sp" />
 

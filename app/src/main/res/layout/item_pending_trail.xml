@@ -25,7 +25,7 @@
                 android:id="@+id/tv_trail_name"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Trail Name"
+                android:text="@string/trail_name"
                 android:textSize="16sp"
                 android:textStyle="bold"
                 android:textColor="@color/forest_green" />
@@ -34,7 +34,7 @@
                 android:id="@+id/tv_trail_info"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Location • 0.0 km"
+                android:text="@string/trail_info_placeholder"
                 android:textSize="12sp"
                 android:textColor="@color/gray" />
         </LinearLayout>
@@ -44,7 +44,7 @@
             style="@style/Widget.MaterialComponents.Button.TextButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Approve"
+            android:text="@string/btn_approve"
             android:textColor="@color/forest_green" />
 
     </LinearLayout>

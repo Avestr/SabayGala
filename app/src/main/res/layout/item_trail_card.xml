@@ -23,7 +23,7 @@
                 android:layout_height="match_parent"
                 android:scaleType="centerCrop"
                 android:src="@drawable/ic_trail_placeholder"
-                android:contentDescription="Trail image" />
+                android:contentDescription="@string/desc_trail_image" />
 
             <!-- Offline Badge -->
             <ImageView
@@ -34,7 +34,7 @@
                 android:layout_margin="12dp"
                 android:src="@drawable/ic_check_circle"
                 android:visibility="gone"
-                android:contentDescription="Available offline"
+                android:contentDescription="@string/desc_available_offline"
                 app:tint="@android:color/white"
                 android:background="@drawable/bg_circle_overlay"
                 android:padding="4dp" />
@@ -58,7 +58,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/mt_tarak_ridge"
                     android:textColor="@color/dark_gray"
-                    android:textSize="18sp"
+                    android:textSize="16sp"
                     android:textStyle="bold" />
 
                 <ImageView
@@ -81,7 +81,7 @@
                 android:drawablePadding="4dp"
                 android:text="@string/mariveles_bataan"
                 android:textColor="@color/gray"
-                android:textSize="14sp" />
+                android:textSize="13sp" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -106,7 +106,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/default_elevation"
                         android:textColor="@color/dark_gray"
-                        android:textSize="14sp"
+                        android:textSize="13sp"
                         android:textStyle="bold" />
                 </LinearLayout>
 
@@ -127,7 +127,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/default_distance"
                         android:textColor="@color/dark_gray"
-                        android:textSize="14sp"
+                        android:textSize="13sp"
                         android:textStyle="bold" />
                 </LinearLayout>
 
@@ -148,7 +148,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/default_time"
                         android:textColor="@color/dark_gray"
-                        android:textSize="14sp"
+                        android:textSize="13sp"
                         android:textStyle="bold" />
                 </LinearLayout>
             </LinearLayout>

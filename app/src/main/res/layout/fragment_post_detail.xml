@@ -45,7 +45,7 @@
                     android:adjustViewBounds="true"
                     android:scaleType="fitCenter"
                     android:src="@drawable/ic_trail_placeholder"
-                    android:contentDescription="Post Image" />
+                    android:contentDescription="@string/desc_post_image" />
             </FrameLayout>
 
             <!-- Post Information Card -->
@@ -75,7 +75,7 @@
                             android:layout_width="45dp"
                             android:layout_height="45dp"
                             android:src="@drawable/ic_avatar_placeholder"
-                            android:contentDescription="User Avatar" />
+                            android:contentDescription="@string/desc_user_avatar" />
 
                         <LinearLayout
                             android:layout_width="0dp"
@@ -122,7 +122,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Comments"
+                        android:text="@string/comments_title"
                         android:textStyle="bold"
                         android:textColor="@color/forest_green"
                         android:layout_marginBottom="12dp" />
@@ -158,7 +158,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:hint="Write a comment..."
+                android:hint="@string/hint_write_comment"
                 android:inputType="text"
                 android:autofillHints="none"
                 android:background="@drawable/comment_background"
@@ -174,7 +174,7 @@
                 android:background="?attr/selectableItemBackgroundBorderless"
                 app:tint="@color/forest_green"
                 android:layout_marginStart="8dp"
-                android:contentDescription="Send" />
+                android:contentDescription="@string/desc_send" />
         </LinearLayout>
     </androidx.cardview.widget.CardView>
 

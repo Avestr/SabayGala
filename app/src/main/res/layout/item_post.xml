@@ -42,18 +42,20 @@
                     android:id="@+id/tvUserName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/ethan_forest_placeholder"
                     android:textStyle="bold"
-                    android:textSize="16sp"
-                    android:textColor="@color/dark_gray" />
+                    android:textSize="15sp"
+                    android:textColor="@color/dark_gray"
+                    xmlns:tools="http://schemas.android.com/tools"
+                    tools:text="User Name" />
 
                 <TextView
                     android:id="@+id/tvDateTime"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/date_time_placeholder"
                     android:textSize="12sp"
-                    android:textColor="@color/gray" />
+                    android:textColor="@color/gray"
+                    xmlns:tools="http://schemas.android.com/tools"
+                    tools:text="Date · Time" />
             </LinearLayout>
 
             <!-- Difficulty Chip (Updated text color for visibility) -->
@@ -104,20 +106,22 @@
                     android:id="@+id/tvTrailName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/mt_batulao"
                     android:textColor="@android:color/white"
-                    android:textSize="20sp"
-                    android:textStyle="bold" />
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    xmlns:tools="http://schemas.android.com/tools"
+                    tools:text="Trail Name" />
 
                 <TextView
                     android:id="@+id/tvTrailLocation"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:text="@string/nasugbu_batangas"
                     android:textColor="@android:color/white"
                     android:textSize="14sp"
-                    android:alpha="0.9" />
+                    android:alpha="0.9"
+                    xmlns:tools="http://schemas.android.com/tools"
+                    tools:text="Location" />
             </LinearLayout>
         </RelativeLayout>
 
@@ -129,10 +133,11 @@
             android:layout_marginHorizontal="12dp"
             android:layout_marginTop="8dp"
             android:layout_marginBottom="4dp"
-            android:text="@string/post_content_placeholder"
-            android:textSize="15sp"
+            android:textSize="14sp"
             android:textColor="@color/dark_gray"
-            android:lineSpacingExtra="2dp" />
+            android:lineSpacingExtra="2dp"
+            xmlns:tools="http://schemas.android.com/tools"
+            tools:text="Post content goes here..." />
 
         <!-- Action Buttons: Like, Comment, Share (always at bottom) -->
         <LinearLayout

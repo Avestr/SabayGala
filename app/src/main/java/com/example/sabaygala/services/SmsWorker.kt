@@ -3,6 +3,8 @@ package com.example.sabaygala.services
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
+import android.os.Build
+import android.telephony.ServiceState
 import android.telephony.SmsManager
 import android.telephony.TelephonyManager
 import android.util.Log
@@ -39,14 +41,26 @@ class SmsWorker(context: Context, params: WorkerParameters) : CoroutineWorker(co
         // 1. Check for Telephony Service Availability
         val telephonyManager = applicationContext.getSystemService(Context.TELEPHONY_SERVICE) as TelephonyManager
         
-        // networkType requires READ_PHONE_STATE
-        if (telephonyManager.networkType == TelephonyManager.NETWORK_TYPE_UNKNOWN) {
-            Log.w("SmsWorker", "No cellular signal detected. Deferring SMS queue.")
+        // Use ServiceState if available (API 26+) for more accurate SMS availability check
+        val isVoiceInService = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            try {
+                telephonyManager.serviceState?.state == ServiceState.STATE_IN_SERVICE
+            } catch (e: SecurityException) {
+                // Fallback to networkType if permission is restricted
+                telephonyManager.networkType != TelephonyManager.NETWORK_TYPE_UNKNOWN
+            }
+        } else {
+            @Suppress("DEPRECATION")
+            telephonyManager.networkType != TelephonyManager.NETWORK_TYPE_UNKNOWN
+        }
+
+        if (!isVoiceInService) {
+            Log.w("SmsWorker", "No cellular voice service detected. Deferring SMS queue.")
             return@withContext Result.retry()
         }
 
         val smsManager = try {
-            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 applicationContext.getSystemService(SmsManager::class.java)
             } else {
                 @Suppress("DEPRECATION")

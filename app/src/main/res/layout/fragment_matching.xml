@@ -91,12 +91,13 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="@string/default_profile_name"
                                 android:textColor="@android:color/white"
-                                android:textSize="28sp"
+                                android:textSize="22sp"
                                 android:textStyle="bold"
                                 android:shadowColor="#80000000"
-                                android:shadowRadius="4" />
+                                android:shadowRadius="4"
+                                xmlns:tools="http://schemas.android.com/tools"
+                                tools:text="Alex Hiker, 28" />
 
                             <ImageButton
                                 android:id="@+id/btn_message"
@@ -116,10 +117,11 @@
                             android:layout_marginTop="4dp"
                             app:drawableStartCompat="@drawable/ic_location_white"
                             android:drawablePadding="6dp"
-                            android:text="@string/default_location"
                             android:textColor="@android:color/white"
                             android:textSize="14sp"
-                            android:alpha="0.9" />
+                            android:alpha="0.9"
+                            xmlns:tools="http://schemas.android.com/tools"
+                            tools:text="Manila" />
 
                         <!-- Destination & Skill -->
                         <TextView
@@ -129,10 +131,11 @@
                             android:layout_marginTop="8dp"
                             app:drawableStartCompat="@drawable/ic_trail_white"
                             android:drawablePadding="8dp"
-                            android:text="@string/default_wants_to_hike"
                             android:textColor="@android:color/white"
-                            android:textSize="16sp"
-                            android:alpha="0.95" />
+                            android:textSize="14sp"
+                            android:alpha="0.95"
+                            xmlns:tools="http://schemas.android.com/tools"
+                            tools:text="Wants to hike: Mount Tarak Ridge" />
 
                         <TextView
                             android:id="@+id/profile_skill"
@@ -141,10 +144,11 @@
                             android:layout_marginTop="6dp"
                             app:drawableStartCompat="@drawable/ic_skill_white"
                             android:drawablePadding="8dp"
-                            android:text="@string/default_skill"
                             android:textColor="@android:color/white"
                             android:textSize="15sp"
-                            android:alpha="0.95" />
+                            android:alpha="0.95"
+                            xmlns:tools="http://schemas.android.com/tools"
+                            tools:text="Skill: Intermediate" />
 
                         <!-- About -->
                         <TextView
@@ -161,11 +165,12 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
-                            android:text="@string/default_bio"
                             android:textColor="@android:color/white"
                             android:textSize="14sp"
                             android:alpha="0.9"
-                            android:lineSpacingExtra="2dp" />
+                            android:lineSpacingExtra="2dp"
+                            xmlns:tools="http://schemas.android.com/tools"
+                            tools:text="Loves sunrise hikes and trail runs." />
 
                         <!-- Interests -->
                         <TextView

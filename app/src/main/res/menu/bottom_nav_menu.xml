@@ -3,21 +3,21 @@
     <item
         android:id="@+id/nav_home"
         android:icon="@drawable/ic_home_24dp"
-        android:title="Home" />
+        android:title="@string/nav_home" />
     <item
         android:id="@+id/nav_matching"
         android:icon="@drawable/ic_people_24dp"
-        android:title="Matching" />
+        android:title="@string/nav_matching" />
     <item
         android:id="@+id/nav_map"
         android:icon="@drawable/ic_map_24dp"
-        android:title="Map" />
+        android:title="@string/nav_map" />
     <item
         android:id="@+id/nav_dashboard"
         android:icon="@drawable/ic_dashboard_24dp"
-        android:title="Dashboard" />
+        android:title="@string/nav_dashboard" />
     <item
         android:id="@+id/nav_safety"
         android:icon="@drawable/ic_shield_24dp"
-        android:title="Safety" />
+        android:title="@string/nav_safety" />
 </menu>

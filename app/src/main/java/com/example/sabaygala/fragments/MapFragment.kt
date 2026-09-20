@@ -7,6 +7,8 @@ import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.Paint
+import android.graphics.drawable.Drawable
 import android.location.Location
 import android.location.LocationManager
 import android.os.Build
@@ -61,6 +63,9 @@ import kotlinx.coroutines.delay
 import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.LinearLayout
+import com.bumptech.glide.Glide
+import com.bumptech.glide.request.target.CustomTarget
+import com.bumptech.glide.request.transition.Transition
 import com.example.sabaygala.data.TrailEntity
 import com.example.sabaygala.data.TrailDatabase
 import com.google.maps.android.SphericalUtil
@@ -127,6 +132,15 @@ class MapFragment : Fragment(), OnMapReadyCallback {
         setupUI()
         initLocationTracking()
         setupAdminAlertListener()
+        clearStaleBuddiesFromDb()
+        
+        // Sync UI with TrackingService state
+        isTracking = TrackingService.isTracking
+        if (isTracking) {
+            binding.startHikeBtn.text = getString(R.string.finish_active_hike)
+            binding.hikingProgressContainer.visibility = View.VISIBLE
+            startLocationUpdates()
+        }
 
         return binding.root
     }
@@ -163,8 +177,8 @@ class MapFragment : Fragment(), OnMapReadyCallback {
                 viewLifecycleOwner.lifecycleScope.launch {
                     repository.downloadTrailForOffline(it.trail.id)
                     primeMapCache(it.nodes)
-                    binding.trailStatusText.text = "✅ Trail Saved Offline"
-                    Toast.makeText(requireContext(), "${it.trail.name} saved to your 'Offline' tab.", Toast.LENGTH_LONG).show()
+                    binding.trailStatusText.text = getString(R.string.label_trail_saved_offline)
+                    Toast.makeText(requireContext(), getString(R.string.msg_trail_saved_offline_format, it.trail.name), Toast.LENGTH_LONG).show()
                 }
             }
         }
@@ -212,7 +226,7 @@ class MapFragment : Fragment(), OnMapReadyCallback {
                     loc?.let {
                         lastKnownLocation = it
                         mMap.animateCamera(CameraUpdateFactory.newLatLngZoom(LatLng(it.latitude, it.longitude), 15f))
-                    } ?: Toast.makeText(requireContext(), "Waiting for GPS signal...", Toast.LENGTH_SHORT).show()
+                    } ?: Toast.makeText(requireContext(), getString(R.string.msg_gps_waiting), Toast.LENGTH_SHORT).show()
                 }
             } else {
                 lastKnownLocation?.let {
@@ -243,30 +257,35 @@ class MapFragment : Fragment(), OnMapReadyCallback {
         recordingPolyline?.remove()
         recordingPolyline = mMap.addPolyline(PolylineOptions().color(Color.RED).width(12f).zIndex(100f))
         
-        binding.btnRecordStartStop.text = "Stop Recording"
-        binding.recordingStatus.text = "Recording path..."
+        binding.btnRecordStartStop.text = getString(R.string.stop_recording)
+        binding.recordingStatus.text = getString(R.string.msg_recording_path)
         binding.recChronometer.base = SystemClock.elapsedRealtime()
         binding.recChronometer.start()
         
         // Reset labels
-        binding.recLiveDistance.text = "0.0km"
-        binding.recLiveElevation.text = "0m"
+        binding.recLiveDistance.text = getString(R.string.default_0_0km_no_space)
+        binding.recLiveElevation.text = getString(R.string.default_0m)
         
         startLocationUpdates() // Force high-accuracy updates for recording
-        Toast.makeText(requireContext(), "Recording trail path...", Toast.LENGTH_SHORT).show()
+        Toast.makeText(requireContext(), getString(R.string.msg_recording_path), Toast.LENGTH_SHORT).show()
     }
 
     private fun stopRecordingTrail() {
         isRecording = false
-        binding.btnRecordStartStop.text = "Record Trail"
-        binding.recordingStatus.text = "Recording stopped"
+        binding.btnRecordStartStop.text = getString(R.string.start_recording)
+        binding.recordingStatus.text = getString(R.string.recording_stopped)
         binding.recChronometer.stop()
+        
+        val userId = FirebaseAuth.getInstance().currentUser?.uid
+        if (userId != null) {
+            firebaseDb.child("active_hikes").child(userId).removeValue()
+        }
         
         if (recordedTrailPoints.size > 1) { // Accept points to show the save panel dialog option
             binding.btnSaveTrail.visibility = View.VISIBLE
-            Toast.makeText(requireContext(), "Recording complete. You can now save the trail.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(requireContext(), getString(R.string.msg_recording_complete), Toast.LENGTH_SHORT).show()
         } else {
-            Toast.makeText(requireContext(), "Recording too short to save.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(requireContext(), getString(R.string.msg_recording_too_short), Toast.LENGTH_SHORT).show()
             clearRecordedData()
         }
     }
@@ -275,7 +294,7 @@ class MapFragment : Fragment(), OnMapReadyCallback {
         lastKnownLocation?.let { loc ->
             val context = requireContext()
             val et = EditText(context)
-            et.hint = "e.g. Base Camp or Rest Area"
+            et.hint = getString(R.string.hint_checkpoint_name)
             
             val container = LinearLayout(context)
             val lp = LinearLayout.LayoutParams(
@@ -287,10 +306,10 @@ class MapFragment : Fragment(), OnMapReadyCallback {
             container.addView(et, lp)
 
             AlertDialog.Builder(context)
-                .setTitle("Name your Checkpoint")
-                .setMessage("Give this location a specific name for the trail record.")
+                .setTitle(getString(R.string.dialog_checkpoint_title))
+                .setMessage(getString(R.string.dialog_checkpoint_msg))
                 .setView(container)
-                .setPositiveButton("Add") { _, _ ->
+                .setPositiveButton(getString(R.string.btn_add)) { _, _ ->
                     val name = et.text.toString().trim().takeIf { it.isNotBlank() } ?: "Checkpoint ${recordedTrailPoints.size}"
                     val pos = LatLng(loc.latitude, loc.longitude)
                     val marker = mMap.addMarker(MarkerOptions()
@@ -299,31 +318,31 @@ class MapFragment : Fragment(), OnMapReadyCallback {
                         .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_AZURE)))
                     marker?.showInfoWindow()
                     
-                    Toast.makeText(context, "$name added to path", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, getString(R.string.msg_checkpoint_added_format, name), Toast.LENGTH_SHORT).show()
                 }
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(getString(R.string.btn_cancel), null)
                 .show()
         }
     }
 
     private fun showSaveTrailDialog() {
-        val dialogView = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_save_trail, null)
+        val dialogView = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_save_trail, binding.root as? ViewGroup, false)
         val etName = dialogView.findViewById<EditText>(R.id.etTrailName)
         val etDesc = dialogView.findViewById<EditText>(R.id.etTrailDescription)
 
         AlertDialog.Builder(requireContext())
-            .setTitle("Save Recorded Trail")
+            .setTitle(getString(R.string.dialog_save_recorded_title))
             .setView(dialogView)
-            .setPositiveButton("Save") { _, _ ->
+            .setPositiveButton(getString(R.string.btn_save_trail)) { _, _ ->
                 val name = etName.text.toString().trim()
                 val desc = etDesc.text.toString().trim()
                 if (name.isNotEmpty()) {
                     saveRecordedTrail(name, desc)
                 } else {
-                    Toast.makeText(requireContext(), "Name is required", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(requireContext(), getString(R.string.error_name_required), Toast.LENGTH_SHORT).show()
                 }
             }
-            .setNegativeButton("Cancel", null)
+            .setNegativeButton(getString(R.string.btn_cancel), null)
             .show()
     }
 
@@ -357,7 +376,7 @@ class MapFragment : Fragment(), OnMapReadyCallback {
                 TrailDatabase.getDatabase(requireContext()).trailDao().insertNodes(nodeEntities)
                 
                 withContext(Dispatchers.Main) {
-                    Toast.makeText(requireContext(), "Trail saved! Waiting for LGU validation.", Toast.LENGTH_LONG).show()
+                    Toast.makeText(requireContext(), getString(R.string.msg_trail_save_success), Toast.LENGTH_LONG).show()
                     
                     // Requirement: Admin Web Dashboard Sync
                     // Directly sync the new trail to Firebase under a 'pending_trails' node for the website
@@ -374,7 +393,7 @@ class MapFragment : Fragment(), OnMapReadyCallback {
                 }
             } catch (e: Exception) {
                 withContext(Dispatchers.Main) {
-                    Toast.makeText(requireContext(), "Failed to save: ${e.message}", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(requireContext(), getString(R.string.error_save_failed_format, e.message), Toast.LENGTH_SHORT).show()
                 }
             }
         }
@@ -416,7 +435,7 @@ class MapFragment : Fragment(), OnMapReadyCallback {
             if (match != null) {
                 loadAndSelectTrail(match.trail.id)
             } else {
-                Toast.makeText(requireContext(), "Trail not found in Bataan database.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), getString(R.string.error_trail_not_found), Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -427,7 +446,7 @@ class MapFragment : Fragment(), OnMapReadyCallback {
                 if (!isAdded) return
                 val alert = snapshot.child("current_message").value?.toString()
                 if (!alert.isNullOrEmpty()) {
-                    Toast.makeText(requireContext(), "Admin Alert: $alert", Toast.LENGTH_LONG).show()
+                    Toast.makeText(requireContext(), getString(R.string.msg_admin_alert_format, alert), Toast.LENGTH_LONG).show()
                 }
             }
             override fun onCancelled(error: DatabaseError) {}
@@ -484,7 +503,7 @@ class MapFragment : Fragment(), OnMapReadyCallback {
     private fun startTracking() {
         // 1. PERMISSION CHECK
         if (ActivityCompat.checkSelfPermission(requireContext(), Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-            Toast.makeText(requireContext(), "Location permission is required to start hike tracking.", Toast.LENGTH_LONG).show()
+            Toast.makeText(requireContext(), getString(R.string.error_location_required_tracking), Toast.LENGTH_LONG).show()
             checkLocationPermissions()
             return
         }
@@ -520,21 +539,21 @@ class MapFragment : Fragment(), OnMapReadyCallback {
 
     private fun showLocationSettingsDialog() {
         AlertDialog.Builder(requireContext())
-            .setTitle("Location Services Disabled")
-            .setMessage("Your GPS/Location is turned off. SabayGala needs it to keep you safe and track your progress. Please enable it in Settings.")
-            .setPositiveButton("Settings") { _, _ ->
+            .setTitle(getString(R.string.dialog_location_disabled_title))
+            .setMessage(getString(R.string.dialog_location_disabled_msg))
+            .setPositiveButton(getString(R.string.btn_settings)) { _, _ ->
                 startActivity(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS))
             }
-            .setNegativeButton("Cancel", null)
+            .setNegativeButton(getString(R.string.btn_cancel), null)
             .show()
     }
 
     private fun showSafetyDisclosureDialog(onAccept: () -> Unit) {
         AlertDialog.Builder(requireContext())
-            .setTitle("Hiking Safety")
-            .setMessage("By starting tracking, your location will be shared with Bataan Responders in real-time.")
-            .setPositiveButton("Start") { _, _ -> onAccept() }
-            .setNegativeButton("Cancel", null)
+            .setTitle(getString(R.string.dialog_safety_disclosure_title))
+            .setMessage(getString(R.string.dialog_safety_disclosure_msg))
+            .setPositiveButton(getString(R.string.btn_start)) { _, _ -> onAccept() }
+            .setNegativeButton(getString(R.string.btn_cancel), null)
             .show()
     }
 
@@ -594,8 +613,8 @@ class MapFragment : Fragment(), OnMapReadyCallback {
             activity?.runOnUiThread {
                 if (_binding != null) {
                     val distKm = recordingDistanceMeters / 1000.0
-                    binding.recLiveDistance.text = String.format(Locale.getDefault(), "%.1fkm", distKm)
-                    binding.recLiveElevation.text = "${recordingElevationGainMeters}m"
+                    binding.recLiveDistance.text = getString(R.string.distance_km_format, String.format(Locale.getDefault(), "%.1f", distKm))
+                    binding.recLiveElevation.text = getString(R.string.elevation_format, recordingElevationGainMeters)
                 }
             }
         }
@@ -603,8 +622,18 @@ class MapFragment : Fragment(), OnMapReadyCallback {
 
     private fun updateLocationInFirebase(location: Location) {
         val user = FirebaseAuth.getInstance().currentUser ?: return
-        val locData = mapOf("lat" to location.latitude, "lon" to location.longitude, "fullname" to (user.displayName ?: "Hiker"))
-        firebaseDb.child("active_hikes").child(user.uid).updateChildren(locData)
+        val userId = user.uid
+        val locData = mapOf(
+            "lat" to location.latitude, 
+            "lon" to location.longitude, 
+            "fullname" to (user.displayName ?: "Hiker"),
+            "profileImageUrl" to (user.photoUrl?.toString() ?: ""),
+            "timestamp" to ServerValue.TIMESTAMP
+        )
+        
+        val ref = firebaseDb.child("active_hikes").child(userId)
+        ref.updateChildren(locData)
+        ref.onDisconnect().removeValue()
     }
 
     private fun updateHikingProgress(location: Location) {
@@ -627,8 +656,7 @@ class MapFragment : Fragment(), OnMapReadyCallback {
         val minutesToFinish = (remainingDistance / speedMps / 60.0).toInt()
         activity?.runOnUiThread {
             if (_binding != null) {
-                val progressText = "$percentage% • Finish in ${minutesToFinish}m"
-                binding.tvProgressPercentage.text = progressText
+                binding.tvProgressPercentage.text = getString(R.string.progress_status_format, percentage, minutesToFinish)
                 binding.progressBarHiking.progress = percentage
             }
         }
@@ -646,6 +674,19 @@ class MapFragment : Fragment(), OnMapReadyCallback {
         fusedLocationClient.removeLocationUpdates(locationCallback)
     }
 
+    private fun clearStaleBuddiesFromDb() {
+        // One-time cleanup of extremely old entries from DB to avoid cluttering the UI on start
+        firebaseDb.child("active_hikes").get().addOnSuccessListener { snapshot ->
+            val now = System.currentTimeMillis()
+            snapshot.children.forEach { buddySnap ->
+                val timestamp = buddySnap.child("timestamp").getValue(Long::class.java) ?: 0L
+                if (timestamp == 0L || now - timestamp > 3600000) { // Older than 1 hour or no timestamp
+                    buddySnap.ref.removeValue()
+                }
+            }
+        }
+    }
+
     private fun setupBuddyTracking() {
         buddyTrackingListener = firebaseDb.child("active_hikes").addValueEventListener(object : ValueEventListener {
             override fun onDataChange(snapshot: DataSnapshot) {
@@ -659,7 +700,17 @@ class MapFragment : Fragment(), OnMapReadyCallback {
                     val lat = buddySnap.child("lat").getValue(Double::class.java) ?: return@forEach
                     val lon = buddySnap.child("lon").getValue(Double::class.java) ?: return@forEach
                     val name = buddySnap.child("fullname").getValue(String::class.java) ?: "Buddy"
-                    updateBuddyOnMap(buddyId, name, LatLng(lat, lon))
+                    val imageUrl = buddySnap.child("profileImageUrl").getValue(String::class.java) ?: ""
+                    val timestamp = buddySnap.child("timestamp").getValue(Long::class.java) ?: 0L
+                    
+                    // REQUIREMENT: Stale Data Filter
+                    // If a buddy hasn't updated in 15 minutes, or has NO timestamp, they are likely offline
+                    if (timestamp == 0L || System.currentTimeMillis() - timestamp > 900000) {
+                        return@forEach
+                    }
+
+                    activeBuddyIds.add(buddyId)
+                    updateBuddyOnMap(buddyId, name, LatLng(lat, lon), imageUrl = imageUrl)
                 }
                 val toRemove = buddyMarkers.keys.filter { it !in activeBuddyIds }
                 toRemove.forEach { id ->
@@ -671,15 +722,72 @@ class MapFragment : Fragment(), OnMapReadyCallback {
         })
     }
 
-    private fun updateBuddyOnMap(id: String, name: String, position: LatLng, isOffline: Boolean = false) {
-        if (buddyMarkers.containsKey(id)) {
-            buddyMarkers[id]?.position = position
+    private fun updateBuddyOnMap(id: String, name: String, position: LatLng, isOffline: Boolean = false, imageUrl: String = "") {
+        val existingMarker = buddyMarkers[id]
+        if (existingMarker != null) {
+            existingMarker.position = position
+            if (imageUrl.isNotEmpty() && !isOffline && existingMarker.tag == null) {
+                existingMarker.remove()
+                buddyMarkers.remove(id)
+                loadProfileMarker(id, name, position, imageUrl)
+            }
         } else {
             val label = if (isOffline) getString(R.string.hiker_last_seen_format, name) else name
-            val icon = bitmapDescriptorFromVector(requireContext(), if (isOffline) R.drawable.ic_hiker_offline else R.drawable.ic_hiker_buddy)
-            val marker = mMap.addMarker(MarkerOptions().position(position).title(label).icon(icon))
-            if (marker != null) buddyMarkers[id] = marker
+            
+            if (imageUrl.isNotEmpty() && !isOffline) {
+                loadProfileMarker(id, label, position, imageUrl)
+            } else {
+                val icon = bitmapDescriptorFromVector(requireContext(), if (isOffline) R.drawable.ic_hiker_offline else R.drawable.ic_hiker_buddy)
+                val marker = mMap.addMarker(MarkerOptions().position(position).title(label).icon(icon))
+                if (marker != null) {
+                    marker.tag = null 
+                    buddyMarkers[id] = marker
+                }
+            }
         }
+    }
+
+    private fun loadProfileMarker(id: String, name: String, position: LatLng, url: String) {
+        Glide.with(this)
+            .asBitmap()
+            .load(url)
+            .circleCrop()
+            .override(120, 120)
+            .into(object : CustomTarget<Bitmap>() {
+                override fun onResourceReady(resource: Bitmap, transition: Transition<in Bitmap>?) {
+                    if (_binding == null || !isAdded) return
+                    
+                    val borderSize = 10
+                    val size = resource.width + borderSize * 2
+                    val result = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+                    val canvas = Canvas(result)
+                    
+                    val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+                    paint.color = Color.WHITE
+                    canvas.drawCircle(size / 2f, size / 2f, size / 2f, paint)
+                    
+                    canvas.drawBitmap(resource, borderSize.toFloat(), borderSize.toFloat(), null)
+                    
+                    val markerIcon = BitmapDescriptorFactory.fromBitmap(result)
+                    buddyMarkers[id]?.remove()
+                    
+                    val marker = mMap.addMarker(MarkerOptions().position(position).title(name).icon(markerIcon))
+                    if (marker != null) {
+                        marker.tag = url 
+                        buddyMarkers[id] = marker
+                    }
+                }
+                override fun onLoadCleared(placeholder: Drawable?) {}
+                override fun onLoadFailed(errorDrawable: Drawable?) {
+                    if (!isAdded) return
+                    val icon = bitmapDescriptorFromVector(requireContext(), R.drawable.ic_hiker_buddy)
+                    val marker = mMap.addMarker(MarkerOptions().position(position).title(name).icon(icon))
+                    if (marker != null) {
+                        marker.tag = null
+                        buddyMarkers[id] = marker
+                    }
+                }
+            })
     }
 
     private fun loadOfflineBuddies() {
@@ -804,7 +912,7 @@ class MapFragment : Fragment(), OnMapReadyCallback {
             }
             
             safestPathPolyline = mMap.addPolyline(polyOptions)
-            Toast.makeText(requireContext(), "Safest path calculated and shown in yellow.", Toast.LENGTH_LONG).show()
+            Toast.makeText(requireContext(), getString(R.string.msg_safest_path_calculated), Toast.LENGTH_LONG).show()
         }
     }
 
@@ -878,7 +986,7 @@ class MapFragment : Fragment(), OnMapReadyCallback {
 
     private fun showGearShopDetailsBottomSheet(shop: GearShopData) {
         val dialog = BottomSheetDialog(requireContext())
-        val view = layoutInflater.inflate(R.layout.bottom_sheet_gear_shop, null)
+        val view = layoutInflater.inflate(R.layout.bottom_sheet_gear_shop, binding.root as? ViewGroup, false)
         
         val tvName = view.findViewById<TextView>(R.id.shop_name)
         val tvDesc = view.findViewById<TextView>(R.id.shop_description)
@@ -971,7 +1079,7 @@ class MapFragment : Fragment(), OnMapReadyCallback {
                     mMap.animateCamera(CameraUpdateFactory.newLatLngBounds(boundsBuilder.build(), 150))
                     Log.d("MapFragment", "Polyline drawn with ${currentTrailPoints.size} points")
                 } else {
-                    Toast.makeText(requireContext(), "Trail has no path data.", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(requireContext(), getString(R.string.error_no_path_data), Toast.LENGTH_SHORT).show()
                 }
             }
         }
@@ -1011,6 +1119,8 @@ class MapFragment : Fragment(), OnMapReadyCallback {
         adminAlertListener?.let { firebaseDb.child("admin_alerts").removeEventListener(it) }
         buddyTrackingListener?.let { firebaseDb.child("active_hikes").removeEventListener(it) }
         stopLocationUpdates()
+        buddyMarkers.forEach { it.value.remove() }
+        buddyMarkers.clear()
         super.onDestroyView()
         _binding = null
     }

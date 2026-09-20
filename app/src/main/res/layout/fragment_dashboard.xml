@@ -20,6 +20,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/forest_green"
+        app:tabMode="scrollable"
+        app:tabTextAppearance="@style/CustomTabText"
         app:tabTextColor="#CCFFFFFF"
         app:tabSelectedTextColor="#FFFFFF"
         app:tabIndicatorColor="#FFFFFF"

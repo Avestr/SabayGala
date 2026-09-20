@@ -40,9 +40,10 @@
                     android:id="@+id/tv_hiker_name"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/hiker_name_placeholder"
                     android:textSize="18sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    xmlns:tools="http://schemas.android.com/tools"
+                    tools:text="Hiker Name" />
 
                 <TextView
                     android:id="@+id/tv_alert_type"

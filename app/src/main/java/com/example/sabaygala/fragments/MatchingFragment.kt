@@ -266,13 +266,13 @@ class MatchingFragment : BaseFragment<FragmentMatchingBinding>(FragmentMatchingB
         binding.profileDestination.text = if (hiker.destination.isNotEmpty()) getString(R.string.wants_to_hike_format, hiker.destination) else getString(R.string.open_to_any_trail)
 
         val skillLabel = when (hiker.skillLevel) {
-            5 -> "Expert"
-            4 -> "Advanced"
-            3 -> "Intermediate"
-            else -> "Beginner"
+            5 -> getString(R.string.expert_label)
+            4 -> getString(R.string.advanced_label)
+            3 -> getString(R.string.intermediate_label)
+            else -> getString(R.string.beginner_label)
         }
         binding.profileSkill.text = getString(R.string.skill_label_format, skillLabel)
-        binding.profileBio.text = hiker.bio ?: getString(R.string.default_bio)
+        binding.profileBio.text = hiker.bio ?: ""
 
         Glide.with(this)
             .load(hiker.profileImageUrl)
@@ -280,7 +280,7 @@ class MatchingFragment : BaseFragment<FragmentMatchingBinding>(FragmentMatchingB
             .into(binding.profileImage)
 
         binding.chipGroupInterests.removeAllViews()
-        val interests = hiker.interests ?: listOf("Sunrise", "Camping", "Trail Run", "Photography")
+        val interests = hiker.interests ?: emptyList()
         interests.forEach { interest ->
             val chip = Chip(requireContext()).apply {
                 text = interest
@@ -301,8 +301,8 @@ class MatchingFragment : BaseFragment<FragmentMatchingBinding>(FragmentMatchingB
             val notifId = notifRef.key ?: ""
             notifRef.setValue(mapOf(
                 "id" to notifId,
-                "title" to "Profile Liked!",
-                "message" to "$currentUserName liked your profile in Matching! Match them back to start chatting.",
+                "title" to getString(R.string.notif_profile_liked_title),
+                "message" to getString(R.string.notif_profile_liked_msg_format, currentUserName),
                 "timestamp" to System.currentTimeMillis(),
                 "type" to "buddy_invite"
             ))
@@ -323,8 +323,8 @@ class MatchingFragment : BaseFragment<FragmentMatchingBinding>(FragmentMatchingB
                         val notifId1 = notifRef1.key ?: ""
                         notifRef1.setValue(mapOf(
                             "id" to notifId1,
-                            "title" to "New Match!",
-                            "message" to "You matched with $targetUserName! Let's arrange a hike together.",
+                            "title" to getString(R.string.notif_new_match_title),
+                            "message" to getString(R.string.notif_new_match_msg_format, targetUserName),
                             "timestamp" to System.currentTimeMillis(),
                             "type" to "buddy_invite"
                         ))
@@ -334,8 +334,8 @@ class MatchingFragment : BaseFragment<FragmentMatchingBinding>(FragmentMatchingB
                         val notifId2 = notifRef2.key ?: ""
                         notifRef2.setValue(mapOf(
                             "id" to notifId2,
-                            "title" to "New Match!",
-                            "message" to "You matched with $currentUserName! Let's arrange a hike together.",
+                            "title" to getString(R.string.notif_new_match_title),
+                            "message" to getString(R.string.notif_new_match_msg_format, currentUserName),
                             "timestamp" to System.currentTimeMillis(),
                             "type" to "buddy_invite"
                         ))

@@ -81,7 +81,7 @@
 
         <meta-data
             android:name="com.google.android.geo.API_KEY"
-            android:value="AIzaSyCDjWfmvTE3eZerzfiLn8PIiT_oPFOHfOY" />
+            android:value="@string/google_maps_key" />
 
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_channel_id"

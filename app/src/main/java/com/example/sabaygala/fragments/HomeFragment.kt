@@ -88,7 +88,7 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
         binding.composerAvatar.setOnClickListener {
             val uid = auth.currentUser?.uid ?: return@setOnClickListener
             val bundle = bundleOf("userId" to uid, "userName" to (auth.currentUser?.displayName ?: "User"))
-            findNavController().navigate(R.id.nav_user_timeline, bundle)
+            findNavController().navigate(R.id.nav_profile, bundle)
         }
 
         val currentUserId = auth.currentUser?.uid
