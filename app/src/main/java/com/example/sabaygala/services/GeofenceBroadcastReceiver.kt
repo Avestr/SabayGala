@@ -55,6 +55,7 @@ class GeofenceBroadcastReceiver : BroadcastReceiver() {
                 updateFirebaseCheckIn(checkpointId)
                 checkAndAwardBadge(context, checkpointId)
                 sendCheckpointNotification(context, checkpointId)
+                logCheckpointActivity(checkpointId)
             }
         }
     }
@@ -145,5 +146,18 @@ class GeofenceBroadcastReceiver : BroadcastReceiver() {
             .build()
 
         notificationManager.notify(checkpointId.hashCode(), notification)
+    }
+
+    private fun logCheckpointActivity(checkpointId: String) {
+        val userId = FirebaseAuth.getInstance().currentUser?.uid ?: return
+        val db = FirebaseDatabase.getInstance(DB_URL).reference
+        val eventId = "event_${System.currentTimeMillis()}"
+        val event = mapOf(
+            "userId" to userId,
+            "eventType" to "checkpoint_reached",
+            "checkpointId" to checkpointId,
+            "timestamp" to ServerValue.TIMESTAMP
+        )
+        db.child("user_activity").child(eventId).setValue(event)
     }
 }

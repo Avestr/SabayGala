@@ -229,6 +229,7 @@
     <string name="desc_download_trail_map">Download trail map</string>
     <string name="desc_open_record_panel">Open trail recording panel</string>
     <string name="desc_send_emergency_sos">Send Emergency SOS</string>
+    <string name="desc_expand_panel">Expand panel</string>
     <string name="default_0m">0m</string>
     <string name="default_0_0km">0.0 km</string>
     <string name="easy_label">Easy</string>
@@ -447,4 +448,9 @@
     <string name="hiker_ice_placeholder">ICE: Juan Dela Cruz (09987654321)</string>
     <string name="btn_dispatch_rescue">Dispatch Rescue Team</string>
     <string name="btn_wipe_user_data">Wipe User Data</string>
+    <string name="default_safety_warning">Trail is under warning.</string>
+    <string name="trail_under_hazard">📍 URGENT: Trail is currently CLOSED due to hazards.</string>
+    <string name="trail_under_review">⚠️ This trail is still under admin review and not ready for navigation.</string>
+    <string name="hike_started_log">Hike started on %1$s</string>
+    <string name="hike_hazard_alert_log">Hazard alert: %1$s</string>
 </resources>

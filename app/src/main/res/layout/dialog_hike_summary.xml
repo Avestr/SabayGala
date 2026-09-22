@@ -67,6 +67,28 @@
             </LinearLayout>
         </GridLayout>
 
+        <TextView
+            android:id="@+id/tv_sum_gps_warning"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="⚠️ Low GPS accuracy was detected during this recording."
+            android:textColor="@color/sunrise_orange"
+            android:textSize="12sp"
+            android:textStyle="italic"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tv_admin_disclaimer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Your trail will be reviewed by an administrator before it becomes an official trail."
+            android:textColor="@color/gray"
+            android:textSize="12sp"
+            android:gravity="center"
+            android:visibility="gone" />
+
         <!-- Metadata Form -->
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"

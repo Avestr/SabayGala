@@ -69,6 +69,12 @@ interface TrailDao {
     @Query("UPDATE trails SET isValidated = :status WHERE id = :trailId")
     suspend fun updateTrailValidation(trailId: String, status: Boolean)
 
+    @Query("UPDATE trails SET safetyStatus = :status, safetyReason = :reason, safetyExpiresAt = :expiresAt WHERE id = :trailId")
+    suspend fun updateTrailSafetyStatus(trailId: String, status: String, reason: String, expiresAt: Long)
+
+    @Query("UPDATE trail_nodes SET hazardStatus = :status, description = :description WHERE id = :nodeId")
+    suspend fun updateNodeHazardStatus(nodeId: String, status: String, description: String)
+
     // LGU Admin: Route Maintenance
     @Query("UPDATE trail_edges SET hazardMultiplier = :multiplier, lastHazardUpdate = :timestamp WHERE startNodeId = :startId AND endNodeId = :endId")
     suspend fun updateRouteHazard(startId: String, endId: String, multiplier: Double, timestamp: Long)
@@ -112,4 +118,13 @@ interface TrailDao {
 
     @Query("DELETE FROM trail_edges")
     suspend fun clearAllEdges()
+
+    @Query("DELETE FROM trail_nodes WHERE trailId = :trailId")
+    suspend fun deleteNodesByTrailId(trailId: String)
+
+    @Query("DELETE FROM trail_edges WHERE trailId = :trailId")
+    suspend fun deleteEdgesByTrailId(trailId: String)
+
+    @Query("DELETE FROM trail_nodes WHERE id = :nodeId")
+    suspend fun deleteNodeById(nodeId: String)
 }

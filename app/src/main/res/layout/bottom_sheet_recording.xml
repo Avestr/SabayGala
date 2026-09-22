@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:background="@drawable/bg_bottom_sheet">
+
+    <View
+        android:layout_width="40dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="16dp"
+        android:background="#DDDDDD" />
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <TextView
+            android:id="@+id/bs_recording_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/record_new_trail"
+            android:textColor="@color/forest_green"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <ImageButton
+            android:id="@+id/bs_btn_close"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_alignParentEnd="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@android:drawable/ic_menu_close_clear_cancel"
+            app:tint="@color/gray" />
+    </RelativeLayout>
+
+    <GridLayout
+        android:id="@+id/bs_recording_live_stats"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:columnCount="3"
+        android:rowCount="2"
+        android:background="@drawable/bg_stats_panel"
+        android:padding="12dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_columnWeight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/dist_label" android:textSize="11sp" android:textColor="@color/gray" android:textStyle="bold"/>
+            <TextView android:id="@+id/bs_rec_live_distance" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/default_0_0km_no_space" android:textStyle="bold" android:textColor="@color/forest_green" android:textSize="14sp"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_columnWeight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/gain_label" android:textSize="11sp" android:textColor="@color/gray" android:textStyle="bold"/>
+            <TextView android:id="@+id/bs_rec_live_elevation" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/default_0m" android:textStyle="bold" android:textColor="@color/forest_green" android:textSize="14sp"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_columnWeight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/time_caps_label" android:textSize="11sp" android:textColor="@color/gray" android:textStyle="bold"/>
+            <Chronometer android:id="@+id/bs_rec_chronometer" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/forest_green" android:textStyle="bold" android:textSize="14sp"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_columnWeight="1"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/speed_label" android:textSize="11sp" android:textColor="@color/gray" android:textStyle="bold"/>
+            <TextView android:id="@+id/bs_rec_live_speed" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/default_speed" android:textStyle="bold" android:textColor="@color/forest_green" android:textSize="14sp"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_columnWeight="1"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/accuracy_label" android:textSize="11sp" android:textColor="@color/gray" android:textStyle="bold"/>
+            <TextView android:id="@+id/bs_rec_live_accuracy" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/default_accuracy" android:textStyle="bold" android:textColor="@color/forest_green" android:textSize="14sp"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_columnWeight="1"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/waypoints_label" android:textSize="11sp" android:textColor="@color/gray" android:textStyle="bold"/>
+            <TextView android:id="@+id/bs_rec_live_waypoints" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/count_zero" android:textStyle="bold" android:textColor="@color/forest_green" android:textSize="14sp"/>
+        </LinearLayout>
+    </GridLayout>
+
+    <TextView
+        android:id="@+id/bs_recording_status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:background="@drawable/bg_status_pill"
+        android:padding="12dp"
+        android:text="@string/ready_to_record"
+        android:textColor="@color/dark_gray"
+        android:textSize="13sp"
+        android:gravity="center" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/bs_btn_record_start_stop"
+            android:layout_width="0dp"
+            android:layout_height="54dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="12dp"
+            android:text="@string/start_recording"
+            android:textAllCaps="false"
+            android:textStyle="bold"
+            android:backgroundTint="@color/forest_green"
+            android:textColor="@android:color/white"
+            app:cornerRadius="27dp" />
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/bs_btn_add_checkpoint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_place_white"
+            app:fabSize="normal"
+            app:backgroundTint="@color/sunrise_orange"
+            app:tint="@android:color/white"
+            app:elevation="4dp" />
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/bs_btn_save_trail"
+        android:layout_width="match_parent"
+        android:layout_height="54dp"
+        android:layout_marginTop="12dp"
+        android:text="@string/btn_save_trail"
+        android:textAllCaps="false"
+        android:textStyle="bold"
+        android:backgroundTint="@color/moss_green"
+        android:textColor="@android:color/white"
+        android:visibility="gone"
+        app:cornerRadius="27dp" />
+
+</LinearLayout>

@@ -22,6 +22,7 @@ import com.example.sabaygala.algorithms.TrailMathUtils
 import android.provider.Settings
 import android.util.Log
 import android.view.LayoutInflater
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
@@ -74,6 +75,7 @@ import com.example.sabaygala.data.TrailDatabase
 import com.example.sabaygala.workers.AdminTrailValidationWorker
 import com.google.maps.android.SphericalUtil
 import com.example.sabaygala.workers.EmergencyWorker
+import com.google.android.material.switchmaterial.SwitchMaterial
 import kotlinx.coroutines.flow.first
 import java.util.Locale
 
@@ -108,9 +110,18 @@ class MapFragment : Fragment(), OnMapReadyCallback {
     private var recordingDistanceMeters = 0.0
     private var recordingElevationGainMeters = 0
     private var recordingLastElevation: Double? = null
+    private var recordingMaxAccuracyError = 0f
+    
+    // Live Activity Stats (from Service)
+    private var lastServiceDistanceMeters = 0.0
+    private var lastServiceElevationGain = 0
+    private var lastServiceSpeed = 0f
+    private var lastServiceAccuracy = 0f
 
     private var lastKnownLocation: Location? = null
     private var adminAlertListener: ValueEventListener? = null
+    private var safetyStatusListener: ValueEventListener? = null
+    private var checkpointStatusListener: ValueEventListener? = null
     private var buddyTrackingListener: ValueEventListener? = null
     private var accuracyCircle: Circle? = null
     
@@ -125,6 +136,11 @@ class MapFragment : Fragment(), OnMapReadyCallback {
                 val gain = intent.getIntExtra("gain", 0)
                 val isRec = intent.getBooleanExtra("isRecording", false)
                 val waypointsCount = intent.getIntExtra("waypointsCount", 0)
+
+                lastServiceDistanceMeters = dist
+                lastServiceElevationGain = gain
+                lastServiceSpeed = speed
+                lastServiceAccuracy = accuracy
 
                 updateLiveUI(lat, lon, accuracy, speed, dist, gain, isRec, waypointsCount)
             }
@@ -198,10 +214,6 @@ class MapFragment : Fragment(), OnMapReadyCallback {
             } else false
         }
 
-        binding.emergencyFab.setOnClickListener {
-            showEmergencyBottomSheet()
-        }
-
         binding.btnDownloadMap.setOnClickListener {
             selectedTrail?.let {
                 viewLifecycleOwner.lifecycleScope.launch {
@@ -213,18 +225,27 @@ class MapFragment : Fragment(), OnMapReadyCallback {
             }
         }
 
-        binding.btnFindGear.setOnClickListener {
-            showNearbyGearShops()
-        }
-        
-        binding.btnOpenRecordPanel.setOnClickListener {
+        binding.sideBtnRecord.setOnClickListener {
             binding.bottomPanel.visibility = View.GONE
             binding.recordingPanel.visibility = View.VISIBLE
+        }
+
+        binding.sideBtnEmergency.setOnClickListener {
+            showEmergencyBottomSheet()
+        }
+
+        binding.btnFindGear.setOnClickListener {
+            showNearbyGearShops()
         }
 
         binding.btnCloseRecording.setOnClickListener {
             binding.recordingPanel.visibility = View.GONE
             binding.bottomPanel.visibility = View.VISIBLE
+        }
+
+        binding.btnCollapseRecording.setOnClickListener {
+            binding.recordingPanel.visibility = View.GONE
+            binding.sideBtnExpand.visibility = View.VISIBLE
         }
 
         binding.btnRecordStartStop.setOnClickListener {
@@ -263,6 +284,18 @@ class MapFragment : Fragment(), OnMapReadyCallback {
                     mMap.animateCamera(CameraUpdateFactory.newLatLngZoom(LatLng(it.latitude, it.longitude), 15f))
                 }
             }
+        }
+        
+        binding.btnCollapseToggle.setOnClickListener {
+            // Minimize logic: Completely hide bottom panel
+            binding.bottomPanel.visibility = View.GONE
+            binding.sideBtnExpand.visibility = View.VISIBLE
+        }
+
+        binding.sideBtnExpand.setOnClickListener {
+            // Expand logic: Restore bottom panel
+            binding.bottomPanel.visibility = View.VISIBLE
+            binding.sideBtnExpand.visibility = View.GONE
         }
     }
 
@@ -328,6 +361,8 @@ class MapFragment : Fragment(), OnMapReadyCallback {
         binding.ivGpsSignal.setColorFilter(signalColor)
 
         if (isRec) {
+            if (accuracy > recordingMaxAccuracyError) recordingMaxAccuracyError = accuracy
+            
             binding.recLiveDistance.text = "%.2fkm".format(dist / 1000.0)
             binding.recLiveElevation.text = "+${gain}m"
             binding.recLiveSpeed.text = "%.1f km/h".format(speed * 3.6)
@@ -363,21 +398,55 @@ class MapFragment : Fragment(), OnMapReadyCallback {
         val view = layoutInflater.inflate(R.layout.dialog_hike_summary, binding.root as? ViewGroup, false)
         dialog.setContentView(view)
 
-        // Populate with final stats from the live recording UI
-        val finalDist = if (isFromActivity) binding.tvProgressPercentage.text.toString() else binding.recLiveDistance.text.toString()
-        view.findViewById<TextView>(R.id.sum_distance).text = finalDist
-        view.findViewById<TextView>(R.id.sum_gain).text = if (isFromActivity) "Verified" else binding.recLiveElevation.text.toString()
+        // REQUIREMENT: Differentiate Activity vs Recording
+        val adminDisclaimer = view.findViewById<TextView>(R.id.tv_admin_disclaimer)
+        val etTrailName = view.findViewById<EditText>(R.id.et_sum_trail_name)
         
-        // Get actual elapsed time
-        val elapsedMillis = if (!isFromActivity) {
-            SystemClock.elapsedRealtime() - binding.recChronometer.base
+        if (isFromActivity) {
+            adminDisclaimer.visibility = View.GONE
+            etTrailName.setText(selectedTrail?.trail?.name ?: "My Hike")
+            etTrailName.isEnabled = false // User shouldn't change trail name for an existing trail activity
         } else {
-            // For activity, we could track start/end time
-            System.currentTimeMillis() - startTime 
+            adminDisclaimer.visibility = View.VISIBLE
+            etTrailName.hint = "New Trail Name"
         }
-        val hours = (elapsedMillis / 3600000).toInt()
-        val minutes = (elapsedMillis % 3600000 / 60000).toInt()
-        val seconds = (elapsedMillis % 60000 / 1000).toInt()
+
+        // Requirement: Accuracy warning
+        if (recordingMaxAccuracyError > 20f || lastServiceAccuracy > 20f) {
+            view.findViewById<TextView>(R.id.tv_sum_gps_warning).visibility = View.VISIBLE
+        }
+
+        // Populate with final stats
+        val finalDist = if (isFromActivity) {
+            "%.2f km".format(lastServiceDistanceMeters / 1000.0)
+        } else {
+            "%.2f km".format(recordingDistanceMeters / 1000.0)
+        }
+        
+        val finalGain = if (isFromActivity) {
+            "+${lastServiceElevationGain}m"
+        } else {
+            "+${recordingElevationGainMeters}m"
+        }
+
+        view.findViewById<TextView>(R.id.sum_distance).text = finalDist
+        view.findViewById<TextView>(R.id.sum_gain).text = finalGain
+        
+        // Fix Time Calculation
+        val elapsedMillis = if (isFromActivity) {
+            if (startTime > 0) System.currentTimeMillis() - startTime else 0L
+        } else {
+            SystemClock.elapsedRealtime() - binding.recChronometer.base
+        }
+        
+        // Safety check for negative or extreme values (bug fix for 497241:47:11)
+        val sanitizedMillis = if (elapsedMillis < 0 || elapsedMillis > 86400000) 0L else elapsedMillis
+        
+        val totalSeconds = sanitizedMillis / 1000
+        val hours = totalSeconds / 3600
+        val minutes = (totalSeconds % 3600) / 60
+        val seconds = totalSeconds % 60
+        
         val timeString = if (hours > 0) {
             String.format(Locale.getDefault(), "%02d:%02d:%02d", hours, minutes, seconds)
         } else {
@@ -385,7 +454,7 @@ class MapFragment : Fragment(), OnMapReadyCallback {
         }
         view.findViewById<TextView>(R.id.sum_time).text = timeString
 
-        // Set up Spinners (Surface Type & Visibility)
+        // Set up Spinners
         val surfaceSpinner = view.findViewById<Spinner>(R.id.spinner_surface)
         val surfaceOptions = arrayOf("Dirt", "Rocky", "Paved", "Mixed", "Technical")
         val surfaceAdapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_item, surfaceOptions)
@@ -398,18 +467,35 @@ class MapFragment : Fragment(), OnMapReadyCallback {
         visibilityAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         visibilitySpinner.adapter = visibilityAdapter
 
+        val hazardGroup = view.findViewById<ChipGroup>(R.id.chip_group_hazards)
+        val waterSwitch = view.findViewById<SwitchMaterial>(R.id.switch_water_access)
+
         view.findViewById<Button>(R.id.btn_sum_post).setOnClickListener {
-            val name = view.findViewById<EditText>(R.id.et_sum_trail_name).text.toString().trim()
+            val name = etTrailName.text.toString().trim()
             val note = view.findViewById<EditText>(R.id.et_sum_note).text.toString().trim()
             val surface = surfaceSpinner.selectedItem.toString()
             val visibility = if (visibilitySpinner.selectedItemPosition == 0) "public" else "matches"
             
+            val selectedHazards = mutableListOf<String>()
+            for (i in 0 until hazardGroup.childCount) {
+                val chip = hazardGroup.getChildAt(i) as? Chip
+                if (chip?.isChecked == true) {
+                    selectedHazards.add(chip.text.toString())
+                }
+            }
+            val hazardStr = selectedHazards.joinToString(", ")
+            val waterAccess = waterSwitch.isChecked
+
             if (name.isEmpty()) {
                 Toast.makeText(requireContext(), "Please enter a trail name", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
-            saveAndUploadTrail(name, note, surface, visibility, timeString)
+            if (isFromActivity) {
+                postActivityToCommunity(name, note, surface, visibility, timeString, hazardStr, waterAccess)
+            } else {
+                saveAndUploadTrail(name, note, surface, visibility, timeString, hazardStr, waterAccess)
+            }
             dialog.dismiss()
         }
         
@@ -421,7 +507,49 @@ class MapFragment : Fragment(), OnMapReadyCallback {
         dialog.show()
     }
 
-    private fun saveAndUploadTrail(name: String, note: String, surface: String, visibility: String, duration: String) {
+    private fun postActivityToCommunity(name: String, note: String, surface: String, visibility: String, duration: String, hazards: String, waterAccess: Boolean) {
+        val user = FirebaseAuth.getInstance().currentUser ?: return
+        val postId = "activity_${System.currentTimeMillis()}"
+        
+        // Build rich content including surface and hazards
+        val richContent = buildString {
+            append(note)
+            if (hazards.isNotEmpty()) append("\n\nHazards: $hazards")
+            if (waterAccess) append("\nWater Source: Available")
+            append("\nSurface: $surface")
+            append("\nDuration: $duration")
+        }
+
+        val hikePost = HikePost(
+            postId = postId,
+            userId = user.uid,
+            userName = user.displayName ?: "Hiker",
+            userAvatar = user.photoUrl?.toString(),
+            trailName = name,
+            content = richContent,
+            trailLocation = selectedTrail?.trail?.location ?: "Bataan",
+            difficulty = selectedTrail?.trail?.difficulty ?: "Moderate",
+            visibility = visibility,
+            hikeTime = duration,
+            timestamp = ServerValue.TIMESTAMP
+        )
+        
+        firebaseDb.child("posts").child(postId).setValue(hikePost)
+        
+        Toast.makeText(requireContext(), "Activity shared with the community!", Toast.LENGTH_LONG).show()
+        clearMapArtifacts()
+        binding.trailStatsContainer.visibility = View.GONE
+        binding.btnDownloadMap.visibility = View.GONE
+        binding.mtnName.text = getString(R.string.select_trail)
+        binding.trailStatusText.text = getString(R.string.select_trail_to_begin)
+        
+        // Reset activity state
+        startTime = 0
+        lastServiceDistanceMeters = 0.0
+        lastServiceElevationGain = 0
+    }
+
+    private fun saveAndUploadTrail(name: String, note: String, surface: String, visibility: String, duration: String, hazards: String, waterAccess: Boolean) {
         val trailId = "trail_${System.currentTimeMillis()}"
         val finalDistance = calculatePathDistance(recordedTrailPoints)
         
@@ -439,6 +567,8 @@ class MapFragment : Fragment(), OnMapReadyCallback {
                 durationSeconds = (SystemClock.elapsedRealtime() - binding.recChronometer.base) / 1000,
                 elevationGain = recordingElevationGainMeters,
                 surfaceType = surface,
+                hazards = hazards,
+                waterAccess = waterAccess,
                 status = "pending",
                 creatorId = FirebaseAuth.getInstance().currentUser?.uid
             )
@@ -449,7 +579,8 @@ class MapFragment : Fragment(), OnMapReadyCallback {
                     trailId = trailId,
                     latitude = p.latitude,
                     longitude = p.longitude,
-                    isCheckpoint = index == 0 || index == smoothedPoints.size - 1
+                    isCheckpoint = index == 0 || index == smoothedPoints.size - 1,
+                    sequenceIndex = index
                 )
             }
             
@@ -570,7 +701,8 @@ class MapFragment : Fragment(), OnMapReadyCallback {
                 trailId = trailId,
                 latitude = point.latitude,
                 longitude = point.longitude,
-                isCheckpoint = index == 0 || index == recordedTrailPoints.size - 1
+                isCheckpoint = index == 0 || index == recordedTrailPoints.size - 1,
+                sequenceIndex = index
             )
         }
 
@@ -673,9 +805,12 @@ class MapFragment : Fragment(), OnMapReadyCallback {
         mMap.setMinZoomPreference(10.0f) // Prevent zooming out to whole world
         mMap.setMaxZoomPreference(19.0f)
         
-        mMap.uiSettings.isZoomControlsEnabled = true
+        mMap.uiSettings.isZoomControlsEnabled = false
         mMap.uiSettings.isCompassEnabled = true
-        mMap.uiSettings.isMyLocationButtonEnabled = true
+        mMap.uiSettings.isMyLocationButtonEnabled = false
+        
+        // Turn map view to Hybrid / Satellite view for trails/mountains visualization
+        mMap.mapType = GoogleMap.MAP_TYPE_HYBRID
         
         checkLocationPermissions()
         setupBuddyTracking()
@@ -718,10 +853,11 @@ class MapFragment : Fragment(), OnMapReadyCallback {
             return
         }
 
+        startTime = System.currentTimeMillis()
         val intent = Intent(requireContext(), TrackingService::class.java).apply {
             putExtra("trailId", selectedTrail?.trail?.id)
             putExtra("trailName", selectedTrail?.trail?.name)
-            putExtra("startTime", System.currentTimeMillis())
+            putExtra("startTime", startTime)
         }
         
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -1228,8 +1364,14 @@ class MapFragment : Fragment(), OnMapReadyCallback {
         return BitmapDescriptorFactory.fromBitmap(bitmap)
     }
 
-    private fun loadAndSelectTrail(trailId: String) {
-        clearMapArtifacts()
+    private fun loadAndSelectTrail(trailId: String, animateCamera: Boolean = true) {
+        if (selectedTrail?.trail?.id != trailId) {
+            clearMapArtifacts()
+        }
+        
+        // Requirement: Real-time Admin Sync for Safety
+        startSafetyStatusListeners(trailId)
+
         viewLifecycleOwner.lifecycleScope.launch {
             Log.d("MapFragment", "Loading trail: $trailId")
             val trail = repository.getTrailById(trailId) ?: return@launch
@@ -1245,48 +1387,211 @@ class MapFragment : Fragment(), OnMapReadyCallback {
                 
                 binding.trailStatsContainer.visibility = View.VISIBLE
                 binding.btnDownloadMap.visibility = View.VISIBLE
-                binding.trailStatusText.text = "📍 Trail Selected: ${trail.trail.name}"
+                
+                // Requirement: Approved Route Rule
+                if (!trail.trail.isValidated) {
+                    binding.trailStatusText.text = getString(R.string.trail_under_review)
+                    binding.startHikeBtn.isEnabled = false
+                    binding.startHikeBtn.alpha = 0.5f
+                } else {
+                    binding.trailStatusText.text = "📍 Trail Selected: ${trail.trail.name}"
+                    binding.startHikeBtn.isEnabled = true
+                    binding.startHikeBtn.alpha = 1.0f
+                }
+
+                // Initial safety check
+                updateSafetyBanner(trail.trail.safetyStatus, trail.trail.safetyReason)
                 
                 trailPolyline?.remove()
                 nodeMarkers.forEach { it.remove() }
                 nodeMarkers.clear()
                 currentTrailPoints.clear()
                 
-                val trailColor = try { trail.trail.color.toColorInt() } catch (e: Exception) { Color.parseColor("#4CAF50") }
-                
-                val polyOptions = PolylineOptions().width(14f).color(trailColor).geodesic(true).zIndex(100f)
-                
-                // FIXED: Use a more stable sorting for trail nodes (natural string sort for tarak_1, tarak_2)
-                val sortedNodes = trail.nodes.sortedBy { node ->
-                    node.id.filter { it.isDigit() }.toIntOrNull() ?: 0
+                // Requirement: Route coloring based on safety
+                val baseColor = try { trail.trail.color.toColorInt() } catch (e: Exception) { Color.parseColor("#4CAF50") }
+                val routeColor = when (trail.trail.safetyStatus) {
+                    "HAZARD" -> Color.RED
+                    "WARNING" -> Color.parseColor("#FB8C00") // Orange
+                    else -> baseColor
                 }
                 
-                if (sortedNodes.isEmpty()) {
-                    Log.w("MapFragment", "Trail nodes are empty for $trailId")
-                }
-
+                val polyOptions = PolylineOptions().width(14f).color(routeColor).geodesic(true).zIndex(100f)
+                
+                // REQUIREMENT: High-Precision Trail Pathing
+                // Sort by sequenceIndex to ensure paths don't jump around
+                val sortedNodes = trail.nodes.sortedBy { it.sequenceIndex }
+                
                 sortedNodes.forEach { node ->
                     val latLng = LatLng(node.latitude, node.longitude)
                     polyOptions.add(latLng)
                     currentTrailPoints.add(latLng)
                     
                     if (node.isCheckpoint || node.name.isNotEmpty()) {
+                        // Requirement: Marker colors based on hazard status
+                        val markerHue = when (node.hazardStatus) {
+                            "HAZARD" -> BitmapDescriptorFactory.HUE_RED
+                            "WARNING" -> BitmapDescriptorFactory.HUE_ORANGE
+                            else -> BitmapDescriptorFactory.HUE_GREEN
+                        }
+
                         val marker = mMap.addMarker(MarkerOptions()
                             .position(latLng)
                             .title(node.name)
-                            .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_GREEN)))
-                        marker?.let { nodeMarkers.add(it) }
+                            .snippet(node.description)
+                            .icon(BitmapDescriptorFactory.defaultMarker(markerHue)))
+                        marker?.let { 
+                            it.tag = node.id
+                            nodeMarkers.add(it) 
+                        }
                     }
+                }
+
+                // Point-to-Point Markers (Start and End of the trail path)
+                if (sortedNodes.isNotEmpty()) {
+                    val startNode = sortedNodes.first()
+                    val endNode = sortedNodes.last()
+                    
+                    val startMarker = mMap.addMarker(MarkerOptions()
+                        .position(LatLng(startNode.latitude, startNode.longitude))
+                        .title("Trail Start")
+                        .snippet("${startNode.latitude}, ${startNode.longitude}")
+                        .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_GREEN)))
+                    startMarker?.let { nodeMarkers.add(it) }
+
+                    if (sortedNodes.size > 1) {
+                        val endMarker = mMap.addMarker(MarkerOptions()
+                            .position(LatLng(endNode.latitude, endNode.longitude))
+                            .title("Trail End")
+                            .snippet("${endNode.latitude}, ${endNode.longitude}")
+                            .icon(BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_RED)))
+                        endMarker?.let { nodeMarkers.add(it) }
+                    }
+                }
+
+                // Wire up Graphical Elevation Profile and Option C zoom interaction
+                val elevationsList = sortedNodes.map { it.elevation }
+                if (elevationsList.isNotEmpty()) {
+                    binding.elevationProfileView.setElevations(elevationsList)
+                    binding.elevationProfileView.visibility = View.VISIBLE
+                    
+                    binding.elevationProfileView.setOnTouchListener { v, event ->
+                        if (event.action == MotionEvent.ACTION_UP) {
+                            if (event.x < v.width / 2) {
+                                val startNode = sortedNodes.first()
+                                mMap.animateCamera(CameraUpdateFactory.newLatLngZoom(LatLng(startNode.latitude, startNode.longitude), 17f))
+                                Toast.makeText(requireContext(), "Zoomed to Trail Start", Toast.LENGTH_SHORT).show()
+                            } else {
+                                val endNode = sortedNodes.last()
+                                mMap.animateCamera(CameraUpdateFactory.newLatLngZoom(LatLng(endNode.latitude, endNode.longitude), 17f))
+                                Toast.makeText(requireContext(), "Zoomed to Trail End", Toast.LENGTH_SHORT).show()
+                            }
+                            v.performClick()
+                        }
+                        true
+                    }
+                } else {
+                    binding.elevationProfileView.visibility = View.GONE
                 }
                 
                 if (currentTrailPoints.isNotEmpty()) {
                     trailPolyline = mMap.addPolyline(polyOptions)
-                    val boundsBuilder = LatLngBounds.builder()
-                    currentTrailPoints.forEach { boundsBuilder.include(it) }
-                    mMap.animateCamera(CameraUpdateFactory.newLatLngBounds(boundsBuilder.build(), 150))
+                    
+                    if (animateCamera) {
+                        val boundsBuilder = LatLngBounds.builder()
+                        currentTrailPoints.forEach { boundsBuilder.include(it) }
+                        mMap.animateCamera(CameraUpdateFactory.newLatLngBounds(boundsBuilder.build(), 150))
+                    }
                     Log.d("MapFragment", "Polyline drawn with ${currentTrailPoints.size} points")
                 } else {
                     Toast.makeText(requireContext(), getString(R.string.error_no_path_data), Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+    }
+
+    private fun startSafetyStatusListeners(trailId: String) {
+        // Clear previous listeners
+        safetyStatusListener?.let { firebaseDb.child("trail_route_status").child(trailId).removeEventListener(it) }
+        checkpointStatusListener?.let { firebaseDb.child("trail_nodes").child(trailId).removeEventListener(it) }
+
+        safetyStatusListener = object : ValueEventListener {
+            override fun onDataChange(snapshot: DataSnapshot) {
+                val status = snapshot.child("status").value?.toString() ?: "SAFE"
+                val reason = snapshot.child("reason").value?.toString() ?: ""
+                updateSafetyBanner(status, reason)
+                
+                // Redraw polyline if status changed
+                trailPolyline?.let { poly ->
+                    val color = when (status) {
+                        "HAZARD" -> Color.RED
+                        "WARNING" -> Color.parseColor("#FB8C00")
+                        else -> selectedTrail?.trail?.color?.toColorInt() ?: Color.GREEN
+                    }
+                    poly.color = color
+                }
+            }
+            override fun onCancelled(error: DatabaseError) {}
+        }
+
+        checkpointStatusListener = object : ValueEventListener {
+            override fun onDataChange(snapshot: DataSnapshot) {
+                // OPTIMIZED: Update only markers instead of full reload to prevent flickering
+                snapshot.children.forEach { nodeSnap ->
+                    val nodeId = nodeSnap.key ?: return@forEach
+                    val status = nodeSnap.child("hazardStatus").value?.toString() ?: "SAFE"
+                    
+                    val marker = nodeMarkers.find { it.tag == nodeId }
+                    marker?.let { m ->
+                        activity?.runOnUiThread {
+                            val markerHue = when (status) {
+                                "HAZARD" -> BitmapDescriptorFactory.HUE_RED
+                                "WARNING" -> BitmapDescriptorFactory.HUE_ORANGE
+                                else -> BitmapDescriptorFactory.HUE_GREEN
+                            }
+                            m.setIcon(BitmapDescriptorFactory.defaultMarker(markerHue))
+                        }
+                    }
+                }
+                
+                // If a new node was added or structure changed significantly, then reload
+                // but usually admins just update safety status
+            }
+            override fun onCancelled(error: DatabaseError) {}
+        }
+
+        firebaseDb.child("trail_route_status").child(trailId).addValueEventListener(safetyStatusListener!!)
+        firebaseDb.child("trail_nodes").child(trailId).addValueEventListener(checkpointStatusListener!!)
+    }
+
+    private fun updateSafetyBanner(status: String, reason: String) {
+        activity?.runOnUiThread {
+            if (_binding == null) return@runOnUiThread
+            
+            when (status) {
+                "HAZARD" -> {
+                    binding.safetyBanner.visibility = View.VISIBLE
+                    binding.safetyBanner.setCardBackgroundColor(Color.parseColor("#FFEBEE"))
+                    binding.safetyBannerIcon.setImageResource(R.drawable.ic_safety)
+                    binding.safetyBannerIcon.setColorFilter(Color.RED)
+                    binding.safetyBannerText.text = if (reason.isNotEmpty()) reason else getString(R.string.trail_under_hazard)
+                    binding.startHikeBtn.isEnabled = false
+                    binding.startHikeBtn.alpha = 0.5f
+                }
+                "WARNING" -> {
+                    binding.safetyBanner.visibility = View.VISIBLE
+                    binding.safetyBanner.setCardBackgroundColor(Color.parseColor("#FFF3E0"))
+                    binding.safetyBannerIcon.setImageResource(R.drawable.ic_safety)
+                    binding.safetyBannerIcon.setColorFilter(Color.parseColor("#FB8C00"))
+                    binding.safetyBannerText.text = if (reason.isNotEmpty()) reason else getString(R.string.default_safety_warning)
+                    binding.startHikeBtn.isEnabled = true
+                    binding.startHikeBtn.alpha = 1.0f
+                }
+                else -> {
+                    binding.safetyBanner.visibility = View.GONE
+                    if (selectedTrail?.trail?.isValidated == true) {
+                        binding.startHikeBtn.isEnabled = true
+                        binding.startHikeBtn.alpha = 1.0f
+                    }
                 }
             }
         }
@@ -1325,11 +1630,13 @@ class MapFragment : Fragment(), OnMapReadyCallback {
     override fun onDestroyView() {
         try {
             requireContext().unregisterReceiver(trackingReceiver)
-        } catch (e: Exception) {
-            // Receiver might not be registered
-        }
+        } catch (e: Exception) {}
+        
         adminAlertListener?.let { firebaseDb.child("admin_alerts").removeEventListener(it) }
+        safetyStatusListener?.let { selectedTrail?.trail?.id?.let { tid -> firebaseDb.child("trail_route_status").child(tid).removeEventListener(it) } }
+        checkpointStatusListener?.let { selectedTrail?.trail?.id?.let { tid -> firebaseDb.child("trail_nodes").child(tid).removeEventListener(it) } }
         buddyTrackingListener?.let { firebaseDb.child("active_hikes").removeEventListener(it) }
+        
         stopLocationUpdates()
         buddyMarkers.forEach { it.value.remove() }
         buddyMarkers.clear()

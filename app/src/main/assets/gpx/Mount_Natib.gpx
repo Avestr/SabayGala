@@ -1,0 +1,5432 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx xmlns="http://www.topografix.com/GPX/1/1" creator="AllTrails https://www.alltrails.com/ - Mount Natib" version="1.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+  <metadata>
+    <name>Mount Natib</name>
+    <link href="https://www.gpsies.com/">
+      <text>Mount Natib on AllTrails</text>
+    </link>
+    <time>2026-09-22T14:05:28Z</time>
+  </metadata>
+  <wpt lat="14.71170900" lon="120.4008080">
+    <ele>1267.0000</ele>
+    <name>Mt. Natib</name>
+    <sym>Generic, Summit, Valley, Mountain pass, Water, Food, Danger, First Aid, Sprint, Straight, Left, TSLL, TSHL, Right, TSLR, TSHR, TU, Residence, Hostel, Parking, Station, Attention, Information, Viewpoint, Sightseeing, Barbecue, Camping ground, Geocache, Playground, Bathing facilities, Service station</sym>
+    <type>Generic, Summit, Valley, Mountain pass, Water, Food, Danger, First Aid, Sprint, Straight, Left, TSLL, TSHL, Right, TSLR, TSHR, TU, Residence, Hostel, Parking, Station, Attention, Information, Viewpoint, Sightseeing, Barbecue, Camping ground, Geocache, Playground, Bathing facilities, Service station</type>
+  </wpt>
+  <rte>
+    <name>Mount Natib on AllTrails</name>
+    <rtept lat="14.74198000" lon="120.4156800">
+      <ele>575.00000</ele>
+      <time>2009-12-31T23:00:00Z</time>
+    </rtept>
+    <rtept lat="14.74214000" lon="120.4156100">
+      <ele>574.00000</ele>
+      <time>2009-12-31T23:00:06Z</time>
+    </rtept>
+    <rtept lat="14.74213000" lon="120.4156000">
+      <ele>574.00000</ele>
+      <time>2009-12-31T23:00:07Z</time>
+    </rtept>
+    <rtept lat="14.74205000" lon="120.4154000">
+      <ele>576.00000</ele>
+      <time>2009-12-31T23:00:15Z</time>
+    </rtept>
+    <rtept lat="14.74202000" lon="120.4153100">
+      <ele>577.00000</ele>
+      <time>2009-12-31T23:00:19Z</time>
+    </rtept>
+    <rtept lat="14.74199000" lon="120.4151900">
+      <ele>578.00000</ele>
+      <time>2009-12-31T23:00:24Z</time>
+    </rtept>
+    <rtept lat="14.74196000" lon="120.4150400">
+      <ele>579.00000</ele>
+      <time>2009-12-31T23:00:30Z</time>
+    </rtept>
+    <rtept lat="14.74194000" lon="120.4148800">
+      <ele>584.00000</ele>
+      <time>2009-12-31T23:00:36Z</time>
+    </rtept>
+    <rtept lat="14.74193000" lon="120.4146800">
+      <ele>591.00000</ele>
+      <time>2009-12-31T23:00:44Z</time>
+    </rtept>
+    <rtept lat="14.74194000" lon="120.4144000">
+      <ele>597.00000</ele>
+      <time>2009-12-31T23:00:55Z</time>
+    </rtept>
+    <rtept lat="14.74194000" lon="120.4142100">
+      <ele>599.00000</ele>
+      <time>2009-12-31T23:01:02Z</time>
+    </rtept>
+    <rtept lat="14.74193000" lon="120.4140800">
+      <ele>597.00000</ele>
+      <time>2009-12-31T23:01:07Z</time>
+    </rtept>
+    <rtept lat="14.74192000" lon="120.4139500">
+      <ele>594.00000</ele>
+      <time>2009-12-31T23:01:12Z</time>
+    </rtept>
+    <rtept lat="14.74187000" lon="120.4137700">
+      <ele>598.00000</ele>
+      <time>2009-12-31T23:01:19Z</time>
+    </rtept>
+    <rtept lat="14.74181000" lon="120.4135400">
+      <ele>604.00000</ele>
+      <time>2009-12-31T23:01:29Z</time>
+    </rtept>
+    <rtept lat="14.74179000" lon="120.4133400">
+      <ele>608.00000</ele>
+      <time>2009-12-31T23:01:36Z</time>
+    </rtept>
+    <rtept lat="14.74178000" lon="120.4131700">
+      <ele>610.00000</ele>
+      <time>2009-12-31T23:01:43Z</time>
+    </rtept>
+    <rtept lat="14.74179000" lon="120.4130200">
+      <ele>612.00000</ele>
+      <time>2009-12-31T23:01:49Z</time>
+    </rtept>
+    <rtept lat="14.74182000" lon="120.4128400">
+      <ele>615.00000</ele>
+      <time>2009-12-31T23:01:56Z</time>
+    </rtept>
+    <rtept lat="14.74188000" lon="120.4126200">
+      <ele>619.00000</ele>
+      <time>2009-12-31T23:02:05Z</time>
+    </rtept>
+    <rtept lat="14.74193000" lon="120.4125000">
+      <ele>620.00000</ele>
+      <time>2009-12-31T23:02:10Z</time>
+    </rtept>
+    <rtept lat="14.74195000" lon="120.4124000">
+      <ele>620.00000</ele>
+      <time>2009-12-31T23:02:14Z</time>
+    </rtept>
+    <rtept lat="14.74197000" lon="120.4122600">
+      <ele>619.00000</ele>
+      <time>2009-12-31T23:02:19Z</time>
+    </rtept>
+    <rtept lat="14.74196000" lon="120.4121100">
+      <ele>622.00000</ele>
+      <time>2009-12-31T23:02:25Z</time>
+    </rtept>
+    <rtept lat="14.74195000" lon="120.4120000">
+      <ele>623.00000</ele>
+      <time>2009-12-31T23:02:29Z</time>
+    </rtept>
+    <rtept lat="14.74194000" lon="120.4117600">
+      <ele>624.00000</ele>
+      <time>2009-12-31T23:02:39Z</time>
+    </rtept>
+    <rtept lat="14.74195000" lon="120.4115300">
+      <ele>625.00000</ele>
+      <time>2009-12-31T23:02:47Z</time>
+    </rtept>
+    <rtept lat="14.74198000" lon="120.4113700">
+      <ele>628.00000</ele>
+      <time>2009-12-31T23:02:54Z</time>
+    </rtept>
+    <rtept lat="14.74203000" lon="120.4112400">
+      <ele>633.00000</ele>
+      <time>2009-12-31T23:02:59Z</time>
+    </rtept>
+    <rtept lat="14.74211000" lon="120.4110600">
+      <ele>638.00000</ele>
+      <time>2009-12-31T23:03:07Z</time>
+    </rtept>
+    <rtept lat="14.74226000" lon="120.4108600">
+      <ele>642.00000</ele>
+      <time>2009-12-31T23:03:17Z</time>
+    </rtept>
+    <rtept lat="14.74239000" lon="120.4106300">
+      <ele>642.00000</ele>
+      <time>2009-12-31T23:03:27Z</time>
+    </rtept>
+    <rtept lat="14.74248000" lon="120.4104700">
+      <ele>645.00000</ele>
+      <time>2009-12-31T23:03:34Z</time>
+    </rtept>
+    <rtept lat="14.74262000" lon="120.4102500">
+      <ele>650.00000</ele>
+      <time>2009-12-31T23:03:44Z</time>
+    </rtept>
+    <rtept lat="14.74289000" lon="120.4098100">
+      <ele>654.00000</ele>
+      <time>2009-12-31T23:04:05Z</time>
+    </rtept>
+    <rtept lat="14.74301000" lon="120.4096500">
+      <ele>657.00000</ele>
+      <time>2009-12-31T23:04:12Z</time>
+    </rtept>
+    <rtept lat="14.74313000" lon="120.4095100">
+      <ele>662.00000</ele>
+      <time>2009-12-31T23:04:20Z</time>
+    </rtept>
+    <rtept lat="14.74321000" lon="120.4094400">
+      <ele>663.00000</ele>
+      <time>2009-12-31T23:04:24Z</time>
+    </rtept>
+    <rtept lat="14.74327000" lon="120.4093500">
+      <ele>667.00000</ele>
+      <time>2009-12-31T23:04:28Z</time>
+    </rtept>
+    <rtept lat="14.74332000" lon="120.4092700">
+      <ele>670.00000</ele>
+      <time>2009-12-31T23:04:32Z</time>
+    </rtept>
+    <rtept lat="14.74339000" lon="120.4091400">
+      <ele>675.00000</ele>
+      <time>2009-12-31T23:04:37Z</time>
+    </rtept>
+    <rtept lat="14.74346000" lon="120.4090200">
+      <ele>680.00000</ele>
+      <time>2009-12-31T23:04:43Z</time>
+    </rtept>
+    <rtept lat="14.74352000" lon="120.4089500">
+      <ele>682.00000</ele>
+      <time>2009-12-31T23:04:47Z</time>
+    </rtept>
+    <rtept lat="14.74361000" lon="120.4089000">
+      <ele>683.00000</ele>
+      <time>2009-12-31T23:04:51Z</time>
+    </rtept>
+    <rtept lat="14.74373000" lon="120.4088600">
+      <ele>680.00000</ele>
+      <time>2009-12-31T23:04:56Z</time>
+    </rtept>
+    <rtept lat="14.74381000" lon="120.4088400">
+      <ele>678.00000</ele>
+      <time>2009-12-31T23:04:59Z</time>
+    </rtept>
+    <rtept lat="14.74391000" lon="120.4088200">
+      <ele>675.00000</ele>
+      <time>2009-12-31T23:05:03Z</time>
+    </rtept>
+    <rtept lat="14.74398000" lon="120.4088200">
+      <ele>673.00000</ele>
+      <time>2009-12-31T23:05:06Z</time>
+    </rtept>
+    <rtept lat="14.74407000" lon="120.4088100">
+      <ele>671.00000</ele>
+      <time>2009-12-31T23:05:09Z</time>
+    </rtept>
+    <rtept lat="14.74411000" lon="120.4088000">
+      <ele>670.00000</ele>
+      <time>2009-12-31T23:05:11Z</time>
+    </rtept>
+    <rtept lat="14.74414000" lon="120.4087900">
+      <ele>669.00000</ele>
+      <time>2009-12-31T23:05:12Z</time>
+    </rtept>
+    <rtept lat="14.74416000" lon="120.4087700">
+      <ele>668.00000</ele>
+      <time>2009-12-31T23:05:13Z</time>
+    </rtept>
+    <rtept lat="14.74418000" lon="120.4087400">
+      <ele>668.00000</ele>
+      <time>2009-12-31T23:05:15Z</time>
+    </rtept>
+    <rtept lat="14.74418000" lon="120.4087100">
+      <ele>668.00000</ele>
+      <time>2009-12-31T23:05:16Z</time>
+    </rtept>
+    <rtept lat="14.74418000" lon="120.4086600">
+      <ele>668.00000</ele>
+      <time>2009-12-31T23:05:18Z</time>
+    </rtept>
+    <rtept lat="14.74416000" lon="120.4086100">
+      <ele>669.00000</ele>
+      <time>2009-12-31T23:05:20Z</time>
+    </rtept>
+    <rtept lat="14.74413000" lon="120.4085400">
+      <ele>669.00000</ele>
+      <time>2009-12-31T23:05:23Z</time>
+    </rtept>
+    <rtept lat="14.74408000" lon="120.4084800">
+      <ele>670.00000</ele>
+      <time>2009-12-31T23:05:26Z</time>
+    </rtept>
+    <rtept lat="14.74397000" lon="120.4083700">
+      <ele>675.00000</ele>
+      <time>2009-12-31T23:05:32Z</time>
+    </rtept>
+    <rtept lat="14.74384000" lon="120.4082500">
+      <ele>679.00000</ele>
+      <time>2009-12-31T23:05:39Z</time>
+    </rtept>
+    <rtept lat="14.74375000" lon="120.4081500">
+      <ele>681.00000</ele>
+      <time>2009-12-31T23:05:45Z</time>
+    </rtept>
+    <rtept lat="14.74358000" lon="120.4079600">
+      <ele>686.00000</ele>
+      <time>2009-12-31T23:05:55Z</time>
+    </rtept>
+    <rtept lat="14.74348000" lon="120.4078200">
+      <ele>691.00000</ele>
+      <time>2009-12-31T23:06:01Z</time>
+    </rtept>
+    <rtept lat="14.74342000" lon="120.4077000">
+      <ele>694.00000</ele>
+      <time>2009-12-31T23:06:06Z</time>
+    </rtept>
+    <rtept lat="14.74335000" lon="120.4075400">
+      <ele>698.00000</ele>
+      <time>2009-12-31T23:06:13Z</time>
+    </rtept>
+    <rtept lat="14.74329000" lon="120.4073800">
+      <ele>700.00000</ele>
+      <time>2009-12-31T23:06:20Z</time>
+    </rtept>
+    <rtept lat="14.74321000" lon="120.4072200">
+      <ele>704.00000</ele>
+      <time>2009-12-31T23:06:27Z</time>
+    </rtept>
+    <rtept lat="14.74311000" lon="120.4070400">
+      <ele>704.00000</ele>
+      <time>2009-12-31T23:06:35Z</time>
+    </rtept>
+    <rtept lat="14.74298000" lon="120.4068600">
+      <ele>706.00000</ele>
+      <time>2009-12-31T23:06:44Z</time>
+    </rtept>
+    <rtept lat="14.74286000" lon="120.4066700">
+      <ele>708.00000</ele>
+      <time>2009-12-31T23:06:52Z</time>
+    </rtept>
+    <rtept lat="14.74279000" lon="120.4065400">
+      <ele>708.00000</ele>
+      <time>2009-12-31T23:06:58Z</time>
+    </rtept>
+    <rtept lat="14.74274000" lon="120.4064600">
+      <ele>708.00000</ele>
+      <time>2009-12-31T23:07:02Z</time>
+    </rtept>
+    <rtept lat="14.74269000" lon="120.4063900">
+      <ele>708.00000</ele>
+      <time>2009-12-31T23:07:05Z</time>
+    </rtept>
+    <rtept lat="14.74263000" lon="120.4063500">
+      <ele>709.00000</ele>
+      <time>2009-12-31T23:07:08Z</time>
+    </rtept>
+    <rtept lat="14.74257000" lon="120.4063200">
+      <ele>710.00000</ele>
+      <time>2009-12-31T23:07:11Z</time>
+    </rtept>
+    <rtept lat="14.74251000" lon="120.4062800">
+      <ele>711.00000</ele>
+      <time>2009-12-31T23:07:14Z</time>
+    </rtept>
+    <rtept lat="14.74244000" lon="120.4062300">
+      <ele>714.00000</ele>
+      <time>2009-12-31T23:07:17Z</time>
+    </rtept>
+    <rtept lat="14.74226000" lon="120.4060900">
+      <ele>720.00000</ele>
+      <time>2009-12-31T23:07:26Z</time>
+    </rtept>
+    <rtept lat="14.74211000" lon="120.4059800">
+      <ele>727.00000</ele>
+      <time>2009-12-31T23:07:33Z</time>
+    </rtept>
+    <rtept lat="14.74203000" lon="120.4059200">
+      <ele>730.00000</ele>
+      <time>2009-12-31T23:07:37Z</time>
+    </rtept>
+    <rtept lat="14.74199000" lon="120.4058800">
+      <ele>732.00000</ele>
+      <time>2009-12-31T23:07:40Z</time>
+    </rtept>
+    <rtept lat="14.74196000" lon="120.4058400">
+      <ele>734.00000</ele>
+      <time>2009-12-31T23:07:42Z</time>
+    </rtept>
+    <rtept lat="14.74194000" lon="120.4057800">
+      <ele>737.00000</ele>
+      <time>2009-12-31T23:07:44Z</time>
+    </rtept>
+    <rtept lat="14.74193000" lon="120.4057100">
+      <ele>740.00000</ele>
+      <time>2009-12-31T23:07:47Z</time>
+    </rtept>
+    <rtept lat="14.74194000" lon="120.4056300">
+      <ele>743.00000</ele>
+      <time>2009-12-31T23:07:50Z</time>
+    </rtept>
+    <rtept lat="14.74197000" lon="120.4055100">
+      <ele>744.00000</ele>
+      <time>2009-12-31T23:07:55Z</time>
+    </rtept>
+    <rtept lat="14.74203000" lon="120.4052800">
+      <ele>741.00000</ele>
+      <time>2009-12-31T23:08:04Z</time>
+    </rtept>
+    <rtept lat="14.74207000" lon="120.4051100">
+      <ele>736.00000</ele>
+      <time>2009-12-31T23:08:11Z</time>
+    </rtept>
+    <rtept lat="14.74209000" lon="120.4050200">
+      <ele>734.00000</ele>
+      <time>2009-12-31T23:08:14Z</time>
+    </rtept>
+    <rtept lat="14.74209000" lon="120.4049800">
+      <ele>734.00000</ele>
+      <time>2009-12-31T23:08:16Z</time>
+    </rtept>
+    <rtept lat="14.74208000" lon="120.4049200">
+      <ele>733.00000</ele>
+      <time>2009-12-31T23:08:18Z</time>
+    </rtept>
+    <rtept lat="14.74206000" lon="120.4048700">
+      <ele>733.00000</ele>
+      <time>2009-12-31T23:08:20Z</time>
+    </rtept>
+    <rtept lat="14.74203000" lon="120.4048200">
+      <ele>733.00000</ele>
+      <time>2009-12-31T23:08:23Z</time>
+    </rtept>
+    <rtept lat="14.74198000" lon="120.4047800">
+      <ele>734.00000</ele>
+      <time>2009-12-31T23:08:25Z</time>
+    </rtept>
+    <rtept lat="14.74191000" lon="120.4047300">
+      <ele>735.00000</ele>
+      <time>2009-12-31T23:08:28Z</time>
+    </rtept>
+    <rtept lat="14.74181000" lon="120.4046500">
+      <ele>739.00000</ele>
+      <time>2009-12-31T23:08:34Z</time>
+    </rtept>
+    <rtept lat="14.74170000" lon="120.4045700">
+      <ele>743.00000</ele>
+      <time>2009-12-31T23:08:39Z</time>
+    </rtept>
+    <rtept lat="14.74163000" lon="120.4045200">
+      <ele>746.00000</ele>
+      <time>2009-12-31T23:08:42Z</time>
+    </rtept>
+    <rtept lat="14.74159000" lon="120.4044800">
+      <ele>748.00000</ele>
+      <time>2009-12-31T23:08:45Z</time>
+    </rtept>
+    <rtept lat="14.74157000" lon="120.4044400">
+      <ele>749.00000</ele>
+      <time>2009-12-31T23:08:46Z</time>
+    </rtept>
+    <rtept lat="14.74156000" lon="120.4044100">
+      <ele>751.00000</ele>
+      <time>2009-12-31T23:08:48Z</time>
+    </rtept>
+    <rtept lat="14.74156000" lon="120.4043500">
+      <ele>752.00000</ele>
+      <time>2009-12-31T23:08:50Z</time>
+    </rtept>
+    <rtept lat="14.74158000" lon="120.4043000">
+      <ele>751.00000</ele>
+      <time>2009-12-31T23:08:52Z</time>
+    </rtept>
+    <rtept lat="14.74160000" lon="120.4042600">
+      <ele>751.00000</ele>
+      <time>2009-12-31T23:08:54Z</time>
+    </rtept>
+    <rtept lat="14.74165000" lon="120.4041800">
+      <ele>749.00000</ele>
+      <time>2009-12-31T23:08:57Z</time>
+    </rtept>
+    <rtept lat="14.74170000" lon="120.4041100">
+      <ele>747.00000</ele>
+      <time>2009-12-31T23:09:01Z</time>
+    </rtept>
+    <rtept lat="14.74173000" lon="120.4040500">
+      <ele>745.00000</ele>
+      <time>2009-12-31T23:09:03Z</time>
+    </rtept>
+    <rtept lat="14.74175000" lon="120.4039700">
+      <ele>744.00000</ele>
+      <time>2009-12-31T23:09:07Z</time>
+    </rtept>
+    <rtept lat="14.74175000" lon="120.4038900">
+      <ele>744.00000</ele>
+      <time>2009-12-31T23:09:10Z</time>
+    </rtept>
+    <rtept lat="14.74174000" lon="120.4038400">
+      <ele>743.00000</ele>
+      <time>2009-12-31T23:09:12Z</time>
+    </rtept>
+    <rtept lat="14.74170000" lon="120.4037700">
+      <ele>743.00000</ele>
+      <time>2009-12-31T23:09:15Z</time>
+    </rtept>
+    <rtept lat="14.74163000" lon="120.4037000">
+      <ele>745.00000</ele>
+      <time>2009-12-31T23:09:19Z</time>
+    </rtept>
+    <rtept lat="14.74156000" lon="120.4036500">
+      <ele>748.00000</ele>
+      <time>2009-12-31T23:09:22Z</time>
+    </rtept>
+    <rtept lat="14.74150000" lon="120.4035900">
+      <ele>751.00000</ele>
+      <time>2009-12-31T23:09:25Z</time>
+    </rtept>
+    <rtept lat="14.74143000" lon="120.4035000">
+      <ele>754.00000</ele>
+      <time>2009-12-31T23:09:30Z</time>
+    </rtept>
+    <rtept lat="14.74134000" lon="120.4033700">
+      <ele>759.00000</ele>
+      <time>2009-12-31T23:09:36Z</time>
+    </rtept>
+    <rtept lat="14.74124000" lon="120.4031900">
+      <ele>768.00000</ele>
+      <time>2009-12-31T23:09:44Z</time>
+    </rtept>
+    <rtept lat="14.74118000" lon="120.4030600">
+      <ele>774.00000</ele>
+      <time>2009-12-31T23:09:50Z</time>
+    </rtept>
+    <rtept lat="14.74114000" lon="120.4028600">
+      <ele>775.00000</ele>
+      <time>2009-12-31T23:09:58Z</time>
+    </rtept>
+    <rtept lat="14.74114000" lon="120.4027200">
+      <ele>774.00000</ele>
+      <time>2009-12-31T23:10:03Z</time>
+    </rtept>
+    <rtept lat="14.74116000" lon="120.4026000">
+      <ele>772.00000</ele>
+      <time>2009-12-31T23:10:08Z</time>
+    </rtept>
+    <rtept lat="14.74120000" lon="120.4024900">
+      <ele>769.00000</ele>
+      <time>2009-12-31T23:10:12Z</time>
+    </rtept>
+    <rtept lat="14.74129000" lon="120.4023800">
+      <ele>767.00000</ele>
+      <time>2009-12-31T23:10:18Z</time>
+    </rtept>
+    <rtept lat="14.74139000" lon="120.4022300">
+      <ele>767.00000</ele>
+      <time>2009-12-31T23:10:25Z</time>
+    </rtept>
+    <rtept lat="14.74141000" lon="120.4021800">
+      <ele>767.00000</ele>
+      <time>2009-12-31T23:10:27Z</time>
+    </rtept>
+    <rtept lat="14.74141000" lon="120.4021200">
+      <ele>768.00000</ele>
+      <time>2009-12-31T23:10:29Z</time>
+    </rtept>
+    <rtept lat="14.74139000" lon="120.4020600">
+      <ele>769.00000</ele>
+      <time>2009-12-31T23:10:32Z</time>
+    </rtept>
+    <rtept lat="14.74133000" lon="120.4019600">
+      <ele>771.00000</ele>
+      <time>2009-12-31T23:10:36Z</time>
+    </rtept>
+    <rtept lat="14.74128000" lon="120.4018800">
+      <ele>772.00000</ele>
+      <time>2009-12-31T23:10:40Z</time>
+    </rtept>
+    <rtept lat="14.74116000" lon="120.4017800">
+      <ele>774.00000</ele>
+      <time>2009-12-31T23:10:46Z</time>
+    </rtept>
+    <rtept lat="14.74098000" lon="120.4016800">
+      <ele>778.00000</ele>
+      <time>2009-12-31T23:10:54Z</time>
+    </rtept>
+    <rtept lat="14.74077000" lon="120.4015800">
+      <ele>783.00000</ele>
+      <time>2009-12-31T23:11:04Z</time>
+    </rtept>
+    <rtept lat="14.74065000" lon="120.4015200">
+      <ele>786.00000</ele>
+      <time>2009-12-31T23:11:09Z</time>
+    </rtept>
+    <rtept lat="14.74058000" lon="120.4014800">
+      <ele>788.00000</ele>
+      <time>2009-12-31T23:11:12Z</time>
+    </rtept>
+    <rtept lat="14.74052000" lon="120.4014300">
+      <ele>789.00000</ele>
+      <time>2009-12-31T23:11:15Z</time>
+    </rtept>
+    <rtept lat="14.74050000" lon="120.4013900">
+      <ele>789.00000</ele>
+      <time>2009-12-31T23:11:17Z</time>
+    </rtept>
+    <rtept lat="14.74047000" lon="120.4013400">
+      <ele>790.00000</ele>
+      <time>2009-12-31T23:11:19Z</time>
+    </rtept>
+    <rtept lat="14.74046000" lon="120.4012800">
+      <ele>791.00000</ele>
+      <time>2009-12-31T23:11:22Z</time>
+    </rtept>
+    <rtept lat="14.74045000" lon="120.4011400">
+      <ele>792.00000</ele>
+      <time>2009-12-31T23:11:27Z</time>
+    </rtept>
+    <rtept lat="14.74045000" lon="120.4010000">
+      <ele>794.00000</ele>
+      <time>2009-12-31T23:11:32Z</time>
+    </rtept>
+    <rtept lat="14.74046000" lon="120.4009300">
+      <ele>795.00000</ele>
+      <time>2009-12-31T23:11:35Z</time>
+    </rtept>
+    <rtept lat="14.74048000" lon="120.4008500">
+      <ele>796.00000</ele>
+      <time>2009-12-31T23:11:38Z</time>
+    </rtept>
+    <rtept lat="14.74052000" lon="120.4007700">
+      <ele>795.00000</ele>
+      <time>2009-12-31T23:11:42Z</time>
+    </rtept>
+    <rtept lat="14.74055000" lon="120.4007300">
+      <ele>794.00000</ele>
+      <time>2009-12-31T23:11:44Z</time>
+    </rtept>
+    <rtept lat="14.74059000" lon="120.4006600">
+      <ele>794.00000</ele>
+      <time>2009-12-31T23:11:47Z</time>
+    </rtept>
+    <rtept lat="14.74061000" lon="120.4006000">
+      <ele>794.00000</ele>
+      <time>2009-12-31T23:11:49Z</time>
+    </rtept>
+    <rtept lat="14.74062000" lon="120.4005300">
+      <ele>794.00000</ele>
+      <time>2009-12-31T23:11:52Z</time>
+    </rtept>
+    <rtept lat="14.74061000" lon="120.4004600">
+      <ele>793.00000</ele>
+      <time>2009-12-31T23:11:55Z</time>
+    </rtept>
+    <rtept lat="14.74059000" lon="120.4004200">
+      <ele>793.00000</ele>
+      <time>2009-12-31T23:11:57Z</time>
+    </rtept>
+    <rtept lat="14.74057000" lon="120.4003900">
+      <ele>793.00000</ele>
+      <time>2009-12-31T23:11:58Z</time>
+    </rtept>
+    <rtept lat="14.74053000" lon="120.4003500">
+      <ele>794.00000</ele>
+      <time>2009-12-31T23:12:00Z</time>
+    </rtept>
+    <rtept lat="14.74047000" lon="120.4003200">
+      <ele>796.00000</ele>
+      <time>2009-12-31T23:12:03Z</time>
+    </rtept>
+    <rtept lat="14.74038000" lon="120.4002900">
+      <ele>799.00000</ele>
+      <time>2009-12-31T23:12:07Z</time>
+    </rtept>
+    <rtept lat="14.74031000" lon="120.4002500">
+      <ele>802.00000</ele>
+      <time>2009-12-31T23:12:10Z</time>
+    </rtept>
+    <rtept lat="14.74025000" lon="120.4002100">
+      <ele>805.00000</ele>
+      <time>2009-12-31T23:12:13Z</time>
+    </rtept>
+    <rtept lat="14.74022000" lon="120.4001500">
+      <ele>806.00000</ele>
+      <time>2009-12-31T23:12:15Z</time>
+    </rtept>
+    <rtept lat="14.74021000" lon="120.4001100">
+      <ele>807.00000</ele>
+      <time>2009-12-31T23:12:17Z</time>
+    </rtept>
+    <rtept lat="14.74021000" lon="120.4000700">
+      <ele>807.00000</ele>
+      <time>2009-12-31T23:12:19Z</time>
+    </rtept>
+    <rtept lat="14.74021000" lon="120.4000000">
+      <ele>808.00000</ele>
+      <time>2009-12-31T23:12:21Z</time>
+    </rtept>
+    <rtept lat="14.74022000" lon="120.3999400">
+      <ele>808.00000</ele>
+      <time>2009-12-31T23:12:24Z</time>
+    </rtept>
+    <rtept lat="14.74024000" lon="120.3998600">
+      <ele>808.00000</ele>
+      <time>2009-12-31T23:12:27Z</time>
+    </rtept>
+    <rtept lat="14.74026000" lon="120.3997700">
+      <ele>808.00000</ele>
+      <time>2009-12-31T23:12:30Z</time>
+    </rtept>
+    <rtept lat="14.74028000" lon="120.3996900">
+      <ele>807.00000</ele>
+      <time>2009-12-31T23:12:34Z</time>
+    </rtept>
+    <rtept lat="14.74028000" lon="120.3996100">
+      <ele>805.00000</ele>
+      <time>2009-12-31T23:12:37Z</time>
+    </rtept>
+    <rtept lat="14.74027000" lon="120.3995500">
+      <ele>805.00000</ele>
+      <time>2009-12-31T23:12:39Z</time>
+    </rtept>
+    <rtept lat="14.74024000" lon="120.3994700">
+      <ele>805.00000</ele>
+      <time>2009-12-31T23:12:42Z</time>
+    </rtept>
+    <rtept lat="14.74020000" lon="120.3993900">
+      <ele>807.00000</ele>
+      <time>2009-12-31T23:12:46Z</time>
+    </rtept>
+    <rtept lat="14.74013000" lon="120.3992800">
+      <ele>811.00000</ele>
+      <time>2009-12-31T23:12:51Z</time>
+    </rtept>
+    <rtept lat="14.74003000" lon="120.3991800">
+      <ele>817.00000</ele>
+      <time>2009-12-31T23:12:57Z</time>
+    </rtept>
+    <rtept lat="14.73989000" lon="120.3990500">
+      <ele>819.00000</ele>
+      <time>2009-12-31T23:13:04Z</time>
+    </rtept>
+    <rtept lat="14.73976000" lon="120.3989200">
+      <ele>821.00000</ele>
+      <time>2009-12-31T23:13:11Z</time>
+    </rtept>
+    <rtept lat="14.73969000" lon="120.3988100">
+      <ele>822.00000</ele>
+      <time>2009-12-31T23:13:16Z</time>
+    </rtept>
+    <rtept lat="14.73963000" lon="120.3987100">
+      <ele>824.00000</ele>
+      <time>2009-12-31T23:13:21Z</time>
+    </rtept>
+    <rtept lat="14.73960000" lon="120.3986200">
+      <ele>824.00000</ele>
+      <time>2009-12-31T23:13:25Z</time>
+    </rtept>
+    <rtept lat="14.73955000" lon="120.3985000">
+      <ele>825.00000</ele>
+      <time>2009-12-31T23:13:30Z</time>
+    </rtept>
+    <rtept lat="14.73950000" lon="120.3983200">
+      <ele>825.00000</ele>
+      <time>2009-12-31T23:13:37Z</time>
+    </rtept>
+    <rtept lat="14.73944000" lon="120.3981700">
+      <ele>827.00000</ele>
+      <time>2009-12-31T23:13:43Z</time>
+    </rtept>
+    <rtept lat="14.73937000" lon="120.3980600">
+      <ele>829.00000</ele>
+      <time>2009-12-31T23:13:48Z</time>
+    </rtept>
+    <rtept lat="14.73908000" lon="120.3979500">
+      <ele>832.00000</ele>
+      <time>2009-12-31T23:14:01Z</time>
+    </rtept>
+    <rtept lat="14.73893000" lon="120.3979900">
+      <ele>835.00000</ele>
+      <time>2009-12-31T23:14:07Z</time>
+    </rtept>
+    <rtept lat="14.73870000" lon="120.3979900">
+      <ele>823.00000</ele>
+      <time>2009-12-31T23:14:16Z</time>
+    </rtept>
+    <rtept lat="14.73860000" lon="120.3980500">
+      <ele>820.00000</ele>
+      <time>2009-12-31T23:14:21Z</time>
+    </rtept>
+    <rtept lat="14.73848000" lon="120.3980200">
+      <ele>811.00000</ele>
+      <time>2009-12-31T23:14:26Z</time>
+    </rtept>
+    <rtept lat="14.73840000" lon="120.3982000">
+      <ele>817.00000</ele>
+      <time>2009-12-31T23:14:33Z</time>
+    </rtept>
+    <rtept lat="14.73832000" lon="120.3984400">
+      <ele>827.00000</ele>
+      <time>2009-12-31T23:14:43Z</time>
+    </rtept>
+    <rtept lat="14.73811000" lon="120.3986100">
+      <ele>826.00000</ele>
+      <time>2009-12-31T23:14:54Z</time>
+    </rtept>
+    <rtept lat="14.73797000" lon="120.3987700">
+      <ele>824.00000</ele>
+      <time>2009-12-31T23:15:02Z</time>
+    </rtept>
+    <rtept lat="14.73790000" lon="120.3989000">
+      <ele>823.00000</ele>
+      <time>2009-12-31T23:15:08Z</time>
+    </rtept>
+    <rtept lat="14.73773000" lon="120.3990400">
+      <ele>817.00000</ele>
+      <time>2009-12-31T23:15:17Z</time>
+    </rtept>
+    <rtept lat="14.73752000" lon="120.3991700">
+      <ele>812.00000</ele>
+      <time>2009-12-31T23:15:26Z</time>
+    </rtept>
+    <rtept lat="14.73738000" lon="120.3993800">
+      <ele>812.00000</ele>
+      <time>2009-12-31T23:15:36Z</time>
+    </rtept>
+    <rtept lat="14.73728000" lon="120.3997000">
+      <ele>823.00000</ele>
+      <time>2009-12-31T23:15:49Z</time>
+    </rtept>
+    <rtept lat="14.73698000" lon="120.3998800">
+      <ele>824.00000</ele>
+      <time>2009-12-31T23:16:03Z</time>
+    </rtept>
+    <rtept lat="14.73675000" lon="120.3999100">
+      <ele>820.00000</ele>
+      <time>2009-12-31T23:16:13Z</time>
+    </rtept>
+    <rtept lat="14.73656000" lon="120.3998700">
+      <ele>815.00000</ele>
+      <time>2009-12-31T23:16:20Z</time>
+    </rtept>
+    <rtept lat="14.73625000" lon="120.3998800">
+      <ele>813.00000</ele>
+      <time>2009-12-31T23:16:33Z</time>
+    </rtept>
+    <rtept lat="14.73604000" lon="120.3999000">
+      <ele>812.00000</ele>
+      <time>2009-12-31T23:16:41Z</time>
+    </rtept>
+    <rtept lat="14.73591000" lon="120.3998800">
+      <ele>815.00000</ele>
+      <time>2009-12-31T23:16:46Z</time>
+    </rtept>
+    <rtept lat="14.73571000" lon="120.3997900">
+      <ele>823.00000</ele>
+      <time>2009-12-31T23:16:55Z</time>
+    </rtept>
+    <rtept lat="14.73563000" lon="120.3995700">
+      <ele>820.00000</ele>
+      <time>2009-12-31T23:17:04Z</time>
+    </rtept>
+    <rtept lat="14.73568000" lon="120.3989300">
+      <ele>801.00000</ele>
+      <time>2009-12-31T23:17:29Z</time>
+    </rtept>
+    <rtept lat="14.73565000" lon="120.3986900">
+      <ele>799.00000</ele>
+      <time>2009-12-31T23:17:38Z</time>
+    </rtept>
+    <rtept lat="14.73569000" lon="120.3985000">
+      <ele>793.00000</ele>
+      <time>2009-12-31T23:17:46Z</time>
+    </rtept>
+    <rtept lat="14.73565000" lon="120.3983500">
+      <ele>791.00000</ele>
+      <time>2009-12-31T23:17:52Z</time>
+    </rtept>
+    <rtept lat="14.73564000" lon="120.3982200">
+      <ele>788.00000</ele>
+      <time>2009-12-31T23:17:57Z</time>
+    </rtept>
+    <rtept lat="14.73573000" lon="120.3979400">
+      <ele>773.00000</ele>
+      <time>2009-12-31T23:18:09Z</time>
+    </rtept>
+    <rtept lat="14.73563000" lon="120.3978000">
+      <ele>771.00000</ele>
+      <time>2009-12-31T23:18:15Z</time>
+    </rtept>
+    <rtept lat="14.73548000" lon="120.3976900">
+      <ele>771.00000</ele>
+      <time>2009-12-31T23:18:23Z</time>
+    </rtept>
+    <rtept lat="14.73535000" lon="120.3975700">
+      <ele>766.00000</ele>
+      <time>2009-12-31T23:18:30Z</time>
+    </rtept>
+    <rtept lat="14.73521000" lon="120.3975600">
+      <ele>765.00000</ele>
+      <time>2009-12-31T23:18:35Z</time>
+    </rtept>
+    <rtept lat="14.73502000" lon="120.3975600">
+      <ele>761.00000</ele>
+      <time>2009-12-31T23:18:43Z</time>
+    </rtept>
+    <rtept lat="14.73499000" lon="120.3976300">
+      <ele>763.00000</ele>
+      <time>2009-12-31T23:18:46Z</time>
+    </rtept>
+    <rtept lat="14.73491000" lon="120.3977200">
+      <ele>761.00000</ele>
+      <time>2009-12-31T23:18:51Z</time>
+    </rtept>
+    <rtept lat="14.73481000" lon="120.3978300">
+      <ele>759.00000</ele>
+      <time>2009-12-31T23:18:56Z</time>
+    </rtept>
+    <rtept lat="14.73475000" lon="120.3979300">
+      <ele>760.00000</ele>
+      <time>2009-12-31T23:19:01Z</time>
+    </rtept>
+    <rtept lat="14.73471000" lon="120.3980200">
+      <ele>761.00000</ele>
+      <time>2009-12-31T23:19:05Z</time>
+    </rtept>
+    <rtept lat="14.73466000" lon="120.3981100">
+      <ele>762.00000</ele>
+      <time>2009-12-31T23:19:09Z</time>
+    </rtept>
+    <rtept lat="14.73463000" lon="120.3982000">
+      <ele>763.00000</ele>
+      <time>2009-12-31T23:19:12Z</time>
+    </rtept>
+    <rtept lat="14.73458000" lon="120.3983400">
+      <ele>764.00000</ele>
+      <time>2009-12-31T23:19:18Z</time>
+    </rtept>
+    <rtept lat="14.73451000" lon="120.3984400">
+      <ele>761.00000</ele>
+      <time>2009-12-31T23:19:23Z</time>
+    </rtept>
+    <rtept lat="14.73440000" lon="120.3984700">
+      <ele>754.00000</ele>
+      <time>2009-12-31T23:19:28Z</time>
+    </rtept>
+    <rtept lat="14.73421000" lon="120.3984800">
+      <ele>744.00000</ele>
+      <time>2009-12-31T23:19:35Z</time>
+    </rtept>
+    <rtept lat="14.73407000" lon="120.3985100">
+      <ele>739.00000</ele>
+      <time>2009-12-31T23:19:41Z</time>
+    </rtept>
+    <rtept lat="14.73401000" lon="120.3985800">
+      <ele>738.00000</ele>
+      <time>2009-12-31T23:19:45Z</time>
+    </rtept>
+    <rtept lat="14.73401000" lon="120.3986500">
+      <ele>739.00000</ele>
+      <time>2009-12-31T23:19:47Z</time>
+    </rtept>
+    <rtept lat="14.73405000" lon="120.3988400">
+      <ele>747.00000</ele>
+      <time>2009-12-31T23:19:55Z</time>
+    </rtept>
+    <rtept lat="14.73413000" lon="120.3989800">
+      <ele>756.00000</ele>
+      <time>2009-12-31T23:20:01Z</time>
+    </rtept>
+    <rtept lat="14.73414000" lon="120.3991300">
+      <ele>763.00000</ele>
+      <time>2009-12-31T23:20:07Z</time>
+    </rtept>
+    <rtept lat="14.73405000" lon="120.3993100">
+      <ele>762.00000</ele>
+      <time>2009-12-31T23:20:15Z</time>
+    </rtept>
+    <rtept lat="14.73396000" lon="120.3993200">
+      <ele>757.00000</ele>
+      <time>2009-12-31T23:20:18Z</time>
+    </rtept>
+    <rtept lat="14.73361000" lon="120.3993000">
+      <ele>739.00000</ele>
+      <time>2009-12-31T23:20:32Z</time>
+    </rtept>
+    <rtept lat="14.73350000" lon="120.3993700">
+      <ele>737.00000</ele>
+      <time>2009-12-31T23:20:38Z</time>
+    </rtept>
+    <rtept lat="14.73346000" lon="120.3994900">
+      <ele>738.00000</ele>
+      <time>2009-12-31T23:20:42Z</time>
+    </rtept>
+    <rtept lat="14.73347000" lon="120.3995600">
+      <ele>740.00000</ele>
+      <time>2009-12-31T23:20:45Z</time>
+    </rtept>
+    <rtept lat="14.73352000" lon="120.3997000">
+      <ele>746.00000</ele>
+      <time>2009-12-31T23:20:51Z</time>
+    </rtept>
+    <rtept lat="14.73355000" lon="120.3998500">
+      <ele>749.00000</ele>
+      <time>2009-12-31T23:20:57Z</time>
+    </rtept>
+    <rtept lat="14.73352000" lon="120.3999600">
+      <ele>749.00000</ele>
+      <time>2009-12-31T23:21:01Z</time>
+    </rtept>
+    <rtept lat="14.73355000" lon="120.4000400">
+      <ele>751.00000</ele>
+      <time>2009-12-31T23:21:05Z</time>
+    </rtept>
+    <rtept lat="14.73362000" lon="120.4001500">
+      <ele>754.00000</ele>
+      <time>2009-12-31T23:21:10Z</time>
+    </rtept>
+    <rtept lat="14.73368000" lon="120.4002500">
+      <ele>756.00000</ele>
+      <time>2009-12-31T23:21:14Z</time>
+    </rtept>
+    <rtept lat="14.73367000" lon="120.4003500">
+      <ele>757.00000</ele>
+      <time>2009-12-31T23:21:18Z</time>
+    </rtept>
+    <rtept lat="14.73369000" lon="120.4004300">
+      <ele>758.00000</ele>
+      <time>2009-12-31T23:21:21Z</time>
+    </rtept>
+    <rtept lat="14.73373000" lon="120.4005000">
+      <ele>761.00000</ele>
+      <time>2009-12-31T23:21:25Z</time>
+    </rtept>
+    <rtept lat="14.73371000" lon="120.4005900">
+      <ele>762.00000</ele>
+      <time>2009-12-31T23:21:28Z</time>
+    </rtept>
+    <rtept lat="14.73374000" lon="120.4006500">
+      <ele>765.00000</ele>
+      <time>2009-12-31T23:21:31Z</time>
+    </rtept>
+    <rtept lat="14.73379000" lon="120.4006900">
+      <ele>768.00000</ele>
+      <time>2009-12-31T23:21:33Z</time>
+    </rtept>
+    <rtept lat="14.73380000" lon="120.4007100">
+      <ele>769.00000</ele>
+      <time>2009-12-31T23:21:34Z</time>
+    </rtept>
+    <rtept lat="14.73396000" lon="120.4010100">
+      <ele>786.00000</ele>
+      <time>2009-12-31T23:21:47Z</time>
+    </rtept>
+    <rtept lat="14.73405000" lon="120.4013600">
+      <ele>806.00000</ele>
+      <time>2009-12-31T23:22:01Z</time>
+    </rtept>
+    <rtept lat="14.73407000" lon="120.4014900">
+      <ele>813.00000</ele>
+      <time>2009-12-31T23:22:07Z</time>
+    </rtept>
+    <rtept lat="14.73409000" lon="120.4017000">
+      <ele>825.00000</ele>
+      <time>2009-12-31T23:22:15Z</time>
+    </rtept>
+    <rtept lat="14.73419000" lon="120.4018700">
+      <ele>834.00000</ele>
+      <time>2009-12-31T23:22:22Z</time>
+    </rtept>
+    <rtept lat="14.73427000" lon="120.4020400">
+      <ele>842.00000</ele>
+      <time>2009-12-31T23:22:30Z</time>
+    </rtept>
+    <rtept lat="14.73427000" lon="120.4021600">
+      <ele>848.00000</ele>
+      <time>2009-12-31T23:22:34Z</time>
+    </rtept>
+    <rtept lat="14.73423000" lon="120.4023300">
+      <ele>855.00000</ele>
+      <time>2009-12-31T23:22:41Z</time>
+    </rtept>
+    <rtept lat="14.73414000" lon="120.4024900">
+      <ele>860.00000</ele>
+      <time>2009-12-31T23:22:48Z</time>
+    </rtept>
+    <rtept lat="14.73403000" lon="120.4026500">
+      <ele>855.00000</ele>
+      <time>2009-12-31T23:22:56Z</time>
+    </rtept>
+    <rtept lat="14.73384000" lon="120.4028200">
+      <ele>845.00000</ele>
+      <time>2009-12-31T23:23:06Z</time>
+    </rtept>
+    <rtept lat="14.73340000" lon="120.4030400">
+      <ele>864.00000</ele>
+      <time>2009-12-31T23:23:26Z</time>
+    </rtept>
+    <rtept lat="14.73302000" lon="120.4030600">
+      <ele>868.00000</ele>
+      <time>2009-12-31T23:23:41Z</time>
+    </rtept>
+    <rtept lat="14.73227000" lon="120.4029300">
+      <ele>844.00000</ele>
+      <time>2009-12-31T23:24:11Z</time>
+    </rtept>
+    <rtept lat="14.73196000" lon="120.4027000">
+      <ele>847.00000</ele>
+      <time>2009-12-31T23:24:26Z</time>
+    </rtept>
+    <rtept lat="14.73167000" lon="120.4022400">
+      <ele>837.00000</ele>
+      <time>2009-12-31T23:24:48Z</time>
+    </rtept>
+    <rtept lat="14.73157000" lon="120.4018400">
+      <ele>834.00000</ele>
+      <time>2009-12-31T23:25:04Z</time>
+    </rtept>
+    <rtept lat="14.73207000" lon="120.4016100">
+      <ele>854.00000</ele>
+      <time>2009-12-31T23:25:26Z</time>
+    </rtept>
+    <rtept lat="14.73225000" lon="120.4015400">
+      <ele>850.00000</ele>
+      <time>2009-12-31T23:25:33Z</time>
+    </rtept>
+    <rtept lat="14.73262000" lon="120.4008700">
+      <ele>806.00000</ele>
+      <time>2009-12-31T23:26:03Z</time>
+    </rtept>
+    <rtept lat="14.73268000" lon="120.4006900">
+      <ele>794.00000</ele>
+      <time>2009-12-31T23:26:11Z</time>
+    </rtept>
+    <rtept lat="14.73266000" lon="120.4002200">
+      <ele>773.00000</ele>
+      <time>2009-12-31T23:26:29Z</time>
+    </rtept>
+    <rtept lat="14.73248000" lon="120.3999000">
+      <ele>760.00000</ele>
+      <time>2009-12-31T23:26:43Z</time>
+    </rtept>
+    <rtept lat="14.73228000" lon="120.3994400">
+      <ele>733.00000</ele>
+      <time>2009-12-31T23:27:03Z</time>
+    </rtept>
+    <rtept lat="14.73197000" lon="120.3993200">
+      <ele>726.00000</ele>
+      <time>2009-12-31T23:27:16Z</time>
+    </rtept>
+    <rtept lat="14.73178000" lon="120.3993800">
+      <ele>728.00000</ele>
+      <time>2009-12-31T23:27:24Z</time>
+    </rtept>
+    <rtept lat="14.73164000" lon="120.3995300">
+      <ele>734.00000</ele>
+      <time>2009-12-31T23:27:32Z</time>
+    </rtept>
+    <rtept lat="14.73160000" lon="120.3996700">
+      <ele>741.00000</ele>
+      <time>2009-12-31T23:27:38Z</time>
+    </rtept>
+    <rtept lat="14.73153000" lon="120.3996800">
+      <ele>741.00000</ele>
+      <time>2009-12-31T23:27:40Z</time>
+    </rtept>
+    <rtept lat="14.73139000" lon="120.3996400">
+      <ele>737.00000</ele>
+      <time>2009-12-31T23:27:46Z</time>
+    </rtept>
+    <rtept lat="14.73126000" lon="120.3995800">
+      <ele>730.00000</ele>
+      <time>2009-12-31T23:27:52Z</time>
+    </rtept>
+    <rtept lat="14.73115000" lon="120.3994400">
+      <ele>721.00000</ele>
+      <time>2009-12-31T23:27:59Z</time>
+    </rtept>
+    <rtept lat="14.73097000" lon="120.3994900">
+      <ele>721.00000</ele>
+      <time>2009-12-31T23:28:06Z</time>
+    </rtept>
+    <rtept lat="14.73067000" lon="120.3994800">
+      <ele>718.00000</ele>
+      <time>2009-12-31T23:28:18Z</time>
+    </rtept>
+    <rtept lat="14.73058000" lon="120.3994000">
+      <ele>716.00000</ele>
+      <time>2009-12-31T23:28:23Z</time>
+    </rtept>
+    <rtept lat="14.73051000" lon="120.3993800">
+      <ele>716.00000</ele>
+      <time>2009-12-31T23:28:26Z</time>
+    </rtept>
+    <rtept lat="14.73041000" lon="120.3994100">
+      <ele>716.00000</ele>
+      <time>2009-12-31T23:28:30Z</time>
+    </rtept>
+    <rtept lat="14.73034000" lon="120.3994700">
+      <ele>716.00000</ele>
+      <time>2009-12-31T23:28:34Z</time>
+    </rtept>
+    <rtept lat="14.73019000" lon="120.3995300">
+      <ele>718.00000</ele>
+      <time>2009-12-31T23:28:40Z</time>
+    </rtept>
+    <rtept lat="14.73003000" lon="120.3995900">
+      <ele>721.00000</ele>
+      <time>2009-12-31T23:28:47Z</time>
+    </rtept>
+    <rtept lat="14.72992000" lon="120.3996000">
+      <ele>724.00000</ele>
+      <time>2009-12-31T23:28:51Z</time>
+    </rtept>
+    <rtept lat="14.72984000" lon="120.3995800">
+      <ele>726.00000</ele>
+      <time>2009-12-31T23:28:55Z</time>
+    </rtept>
+    <rtept lat="14.72980000" lon="120.3995400">
+      <ele>726.00000</ele>
+      <time>2009-12-31T23:28:57Z</time>
+    </rtept>
+    <rtept lat="14.72968000" lon="120.3994300">
+      <ele>730.00000</ele>
+      <time>2009-12-31T23:29:03Z</time>
+    </rtept>
+    <rtept lat="14.72958000" lon="120.3992200">
+      <ele>740.00000</ele>
+      <time>2009-12-31T23:29:12Z</time>
+    </rtept>
+    <rtept lat="14.72959000" lon="120.3989800">
+      <ele>746.00000</ele>
+      <time>2009-12-31T23:29:22Z</time>
+    </rtept>
+    <rtept lat="14.72965000" lon="120.3986700">
+      <ele>748.00000</ele>
+      <time>2009-12-31T23:29:34Z</time>
+    </rtept>
+    <rtept lat="14.72962000" lon="120.3984800">
+      <ele>751.00000</ele>
+      <time>2009-12-31T23:29:41Z</time>
+    </rtept>
+    <rtept lat="14.72932000" lon="120.3984700">
+      <ele>757.00000</ele>
+      <time>2009-12-31T23:29:54Z</time>
+    </rtept>
+    <rtept lat="14.72899000" lon="120.3985600">
+      <ele>765.00000</ele>
+      <time>2009-12-31T23:30:07Z</time>
+    </rtept>
+    <rtept lat="14.72875000" lon="120.3986700">
+      <ele>769.00000</ele>
+      <time>2009-12-31T23:30:18Z</time>
+    </rtept>
+    <rtept lat="14.72799000" lon="120.3992500">
+      <ele>773.00000</ele>
+      <time>2009-12-31T23:30:55Z</time>
+    </rtept>
+    <rtept lat="14.72772000" lon="120.3995000">
+      <ele>775.00000</ele>
+      <time>2009-12-31T23:31:10Z</time>
+    </rtept>
+    <rtept lat="14.72729000" lon="120.3999200">
+      <ele>783.00000</ele>
+      <time>2009-12-31T23:31:34Z</time>
+    </rtept>
+    <rtept lat="14.72690000" lon="120.4003900">
+      <ele>798.00000</ele>
+      <time>2009-12-31T23:31:58Z</time>
+    </rtept>
+    <rtept lat="14.72664000" lon="120.4006200">
+      <ele>799.00000</ele>
+      <time>2009-12-31T23:32:11Z</time>
+    </rtept>
+    <rtept lat="14.72637000" lon="120.4006400">
+      <ele>806.00000</ele>
+      <time>2009-12-31T23:32:22Z</time>
+    </rtept>
+    <rtept lat="14.72620000" lon="120.4006900">
+      <ele>810.00000</ele>
+      <time>2009-12-31T23:32:29Z</time>
+    </rtept>
+    <rtept lat="14.72608000" lon="120.4007100">
+      <ele>814.00000</ele>
+      <time>2009-12-31T23:32:34Z</time>
+    </rtept>
+    <rtept lat="14.72600000" lon="120.4007600">
+      <ele>816.00000</ele>
+      <time>2009-12-31T23:32:38Z</time>
+    </rtept>
+    <rtept lat="14.72594000" lon="120.4008100">
+      <ele>818.00000</ele>
+      <time>2009-12-31T23:32:41Z</time>
+    </rtept>
+    <rtept lat="14.72576000" lon="120.4008400">
+      <ele>824.00000</ele>
+      <time>2009-12-31T23:32:48Z</time>
+    </rtept>
+    <rtept lat="14.72557000" lon="120.4008900">
+      <ele>831.00000</ele>
+      <time>2009-12-31T23:32:56Z</time>
+    </rtept>
+    <rtept lat="14.72536000" lon="120.4009700">
+      <ele>835.00000</ele>
+      <time>2009-12-31T23:33:05Z</time>
+    </rtept>
+    <rtept lat="14.72521000" lon="120.4010200">
+      <ele>838.00000</ele>
+      <time>2009-12-31T23:33:11Z</time>
+    </rtept>
+    <rtept lat="14.72506000" lon="120.4010600">
+      <ele>842.00000</ele>
+      <time>2009-12-31T23:33:18Z</time>
+    </rtept>
+    <rtept lat="14.72493000" lon="120.4010900">
+      <ele>843.00000</ele>
+      <time>2009-12-31T23:33:23Z</time>
+    </rtept>
+    <rtept lat="14.72478000" lon="120.4011800">
+      <ele>842.00000</ele>
+      <time>2009-12-31T23:33:30Z</time>
+    </rtept>
+    <rtept lat="14.72462000" lon="120.4012500">
+      <ele>841.00000</ele>
+      <time>2009-12-31T23:33:37Z</time>
+    </rtept>
+    <rtept lat="14.72447000" lon="120.4013200">
+      <ele>842.00000</ele>
+      <time>2009-12-31T23:33:43Z</time>
+    </rtept>
+    <rtept lat="14.72436000" lon="120.4014400">
+      <ele>844.00000</ele>
+      <time>2009-12-31T23:33:50Z</time>
+    </rtept>
+    <rtept lat="14.72428000" lon="120.4016600">
+      <ele>846.00000</ele>
+      <time>2009-12-31T23:33:59Z</time>
+    </rtept>
+    <rtept lat="14.72424000" lon="120.4017800">
+      <ele>846.00000</ele>
+      <time>2009-12-31T23:34:04Z</time>
+    </rtept>
+    <rtept lat="14.72408000" lon="120.4018600">
+      <ele>848.00000</ele>
+      <time>2009-12-31T23:34:11Z</time>
+    </rtept>
+    <rtept lat="14.72402000" lon="120.4018900">
+      <ele>849.00000</ele>
+      <time>2009-12-31T23:34:14Z</time>
+    </rtept>
+    <rtept lat="14.72395000" lon="120.4019000">
+      <ele>851.00000</ele>
+      <time>2009-12-31T23:34:16Z</time>
+    </rtept>
+    <rtept lat="14.72389000" lon="120.4019200">
+      <ele>852.00000</ele>
+      <time>2009-12-31T23:34:19Z</time>
+    </rtept>
+    <rtept lat="14.72373000" lon="120.4019300">
+      <ele>855.00000</ele>
+      <time>2009-12-31T23:34:25Z</time>
+    </rtept>
+    <rtept lat="14.72364000" lon="120.4019000">
+      <ele>857.00000</ele>
+      <time>2009-12-31T23:34:29Z</time>
+    </rtept>
+    <rtept lat="14.72355000" lon="120.4019000">
+      <ele>859.00000</ele>
+      <time>2009-12-31T23:34:33Z</time>
+    </rtept>
+    <rtept lat="14.72349000" lon="120.4019000">
+      <ele>859.00000</ele>
+      <time>2009-12-31T23:34:35Z</time>
+    </rtept>
+    <rtept lat="14.72342000" lon="120.4018700">
+      <ele>861.00000</ele>
+      <time>2009-12-31T23:34:38Z</time>
+    </rtept>
+    <rtept lat="14.72334000" lon="120.4018600">
+      <ele>862.00000</ele>
+      <time>2009-12-31T23:34:41Z</time>
+    </rtept>
+    <rtept lat="14.72320000" lon="120.4018700">
+      <ele>864.00000</ele>
+      <time>2009-12-31T23:34:47Z</time>
+    </rtept>
+    <rtept lat="14.72310000" lon="120.4018400">
+      <ele>866.00000</ele>
+      <time>2009-12-31T23:34:51Z</time>
+    </rtept>
+    <rtept lat="14.72300000" lon="120.4018800">
+      <ele>867.00000</ele>
+      <time>2009-12-31T23:34:55Z</time>
+    </rtept>
+    <rtept lat="14.72291000" lon="120.4019100">
+      <ele>869.00000</ele>
+      <time>2009-12-31T23:34:59Z</time>
+    </rtept>
+    <rtept lat="14.72280000" lon="120.4018800">
+      <ele>872.00000</ele>
+      <time>2009-12-31T23:35:04Z</time>
+    </rtept>
+    <rtept lat="14.72275000" lon="120.4019400">
+      <ele>873.00000</ele>
+      <time>2009-12-31T23:35:07Z</time>
+    </rtept>
+    <rtept lat="14.72274000" lon="120.4019900">
+      <ele>874.00000</ele>
+      <time>2009-12-31T23:35:09Z</time>
+    </rtept>
+    <rtept lat="14.72265000" lon="120.4021000">
+      <ele>878.00000</ele>
+      <time>2009-12-31T23:35:14Z</time>
+    </rtept>
+    <rtept lat="14.72263000" lon="120.4021800">
+      <ele>880.00000</ele>
+      <time>2009-12-31T23:35:18Z</time>
+    </rtept>
+    <rtept lat="14.72263000" lon="120.4022300">
+      <ele>880.00000</ele>
+      <time>2009-12-31T23:35:20Z</time>
+    </rtept>
+    <rtept lat="14.72264000" lon="120.4023800">
+      <ele>878.00000</ele>
+      <time>2009-12-31T23:35:25Z</time>
+    </rtept>
+    <rtept lat="14.72260000" lon="120.4025700">
+      <ele>878.00000</ele>
+      <time>2009-12-31T23:35:33Z</time>
+    </rtept>
+    <rtept lat="14.72263000" lon="120.4027400">
+      <ele>875.00000</ele>
+      <time>2009-12-31T23:35:40Z</time>
+    </rtept>
+    <rtept lat="14.72272000" lon="120.4028100">
+      <ele>872.00000</ele>
+      <time>2009-12-31T23:35:44Z</time>
+    </rtept>
+    <rtept lat="14.72287000" lon="120.4030100">
+      <ele>869.00000</ele>
+      <time>2009-12-31T23:35:54Z</time>
+    </rtept>
+    <rtept lat="14.72298000" lon="120.4030900">
+      <ele>868.00000</ele>
+      <time>2009-12-31T23:35:59Z</time>
+    </rtept>
+    <rtept lat="14.72305000" lon="120.4031900">
+      <ele>867.00000</ele>
+      <time>2009-12-31T23:36:04Z</time>
+    </rtept>
+    <rtept lat="14.72308000" lon="120.4034500">
+      <ele>864.00000</ele>
+      <time>2009-12-31T23:36:14Z</time>
+    </rtept>
+    <rtept lat="14.72307000" lon="120.4035800">
+      <ele>863.00000</ele>
+      <time>2009-12-31T23:36:19Z</time>
+    </rtept>
+    <rtept lat="14.72307000" lon="120.4036800">
+      <ele>861.00000</ele>
+      <time>2009-12-31T23:36:23Z</time>
+    </rtept>
+    <rtept lat="14.72300000" lon="120.4037300">
+      <ele>858.00000</ele>
+      <time>2009-12-31T23:36:27Z</time>
+    </rtept>
+    <rtept lat="14.72287000" lon="120.4037700">
+      <ele>854.00000</ele>
+      <time>2009-12-31T23:36:32Z</time>
+    </rtept>
+    <rtept lat="14.72275000" lon="120.4038100">
+      <ele>849.00000</ele>
+      <time>2009-12-31T23:36:37Z</time>
+    </rtept>
+    <rtept lat="14.72254000" lon="120.4038600">
+      <ele>839.00000</ele>
+      <time>2009-12-31T23:36:46Z</time>
+    </rtept>
+    <rtept lat="14.72244000" lon="120.4038900">
+      <ele>835.00000</ele>
+      <time>2009-12-31T23:36:50Z</time>
+    </rtept>
+    <rtept lat="14.72231000" lon="120.4038300">
+      <ele>834.00000</ele>
+      <time>2009-12-31T23:36:56Z</time>
+    </rtept>
+    <rtept lat="14.72213000" lon="120.4037400">
+      <ele>835.00000</ele>
+      <time>2009-12-31T23:37:04Z</time>
+    </rtept>
+    <rtept lat="14.72207000" lon="120.4036200">
+      <ele>839.00000</ele>
+      <time>2009-12-31T23:37:09Z</time>
+    </rtept>
+    <rtept lat="14.72199000" lon="120.4034500">
+      <ele>848.00000</ele>
+      <time>2009-12-31T23:37:16Z</time>
+    </rtept>
+    <rtept lat="14.72192000" lon="120.4031800">
+      <ele>865.00000</ele>
+      <time>2009-12-31T23:37:27Z</time>
+    </rtept>
+    <rtept lat="14.72177000" lon="120.4030500">
+      <ele>871.00000</ele>
+      <time>2009-12-31T23:37:35Z</time>
+    </rtept>
+    <rtept lat="14.72170000" lon="120.4028800">
+      <ele>875.00000</ele>
+      <time>2009-12-31T23:37:42Z</time>
+    </rtept>
+    <rtept lat="14.72155000" lon="120.4025600">
+      <ele>884.00000</ele>
+      <time>2009-12-31T23:37:56Z</time>
+    </rtept>
+    <rtept lat="14.72148000" lon="120.4022400">
+      <ele>890.00000</ele>
+      <time>2009-12-31T23:38:08Z</time>
+    </rtept>
+    <rtept lat="14.72139000" lon="120.4021000">
+      <ele>889.00000</ele>
+      <time>2009-12-31T23:38:15Z</time>
+    </rtept>
+    <rtept lat="14.72119000" lon="120.4019000">
+      <ele>890.00000</ele>
+      <time>2009-12-31T23:38:26Z</time>
+    </rtept>
+    <rtept lat="14.72111000" lon="120.4017800">
+      <ele>892.00000</ele>
+      <time>2009-12-31T23:38:32Z</time>
+    </rtept>
+    <rtept lat="14.72099000" lon="120.4016700">
+      <ele>896.00000</ele>
+      <time>2009-12-31T23:38:38Z</time>
+    </rtept>
+    <rtept lat="14.72091000" lon="120.4016700">
+      <ele>898.00000</ele>
+      <time>2009-12-31T23:38:41Z</time>
+    </rtept>
+    <rtept lat="14.72091000" lon="120.4017300">
+      <ele>896.00000</ele>
+      <time>2009-12-31T23:38:44Z</time>
+    </rtept>
+    <rtept lat="14.72097000" lon="120.4017900">
+      <ele>894.00000</ele>
+      <time>2009-12-31T23:38:47Z</time>
+    </rtept>
+    <rtept lat="14.72096000" lon="120.4019000">
+      <ele>892.00000</ele>
+      <time>2009-12-31T23:38:51Z</time>
+    </rtept>
+    <rtept lat="14.72092000" lon="120.4019900">
+      <ele>891.00000</ele>
+      <time>2009-12-31T23:38:55Z</time>
+    </rtept>
+    <rtept lat="14.72091000" lon="120.4020600">
+      <ele>890.00000</ele>
+      <time>2009-12-31T23:38:58Z</time>
+    </rtept>
+    <rtept lat="14.72087000" lon="120.4020900">
+      <ele>890.00000</ele>
+      <time>2009-12-31T23:39:00Z</time>
+    </rtept>
+    <rtept lat="14.72069000" lon="120.4020100">
+      <ele>892.00000</ele>
+      <time>2009-12-31T23:39:08Z</time>
+    </rtept>
+    <rtept lat="14.72059000" lon="120.4019200">
+      <ele>895.00000</ele>
+      <time>2009-12-31T23:39:13Z</time>
+    </rtept>
+    <rtept lat="14.72030000" lon="120.4015400">
+      <ele>911.00000</ele>
+      <time>2009-12-31T23:39:32Z</time>
+    </rtept>
+    <rtept lat="14.72026000" lon="120.4014500">
+      <ele>915.00000</ele>
+      <time>2009-12-31T23:39:35Z</time>
+    </rtept>
+    <rtept lat="14.72018000" lon="120.4012400">
+      <ele>924.00000</ele>
+      <time>2009-12-31T23:39:44Z</time>
+    </rtept>
+    <rtept lat="14.71994000" lon="120.4010800">
+      <ele>928.00000</ele>
+      <time>2009-12-31T23:39:56Z</time>
+    </rtept>
+    <rtept lat="14.71983000" lon="120.4010100">
+      <ele>929.00000</ele>
+      <time>2009-12-31T23:40:01Z</time>
+    </rtept>
+    <rtept lat="14.71974000" lon="120.4009100">
+      <ele>929.00000</ele>
+      <time>2009-12-31T23:40:06Z</time>
+    </rtept>
+    <rtept lat="14.71963000" lon="120.4007000">
+      <ele>927.00000</ele>
+      <time>2009-12-31T23:40:15Z</time>
+    </rtept>
+    <rtept lat="14.71953000" lon="120.4005600">
+      <ele>925.00000</ele>
+      <time>2009-12-31T23:40:22Z</time>
+    </rtept>
+    <rtept lat="14.71944000" lon="120.4004500">
+      <ele>926.00000</ele>
+      <time>2009-12-31T23:40:28Z</time>
+    </rtept>
+    <rtept lat="14.71923000" lon="120.4003200">
+      <ele>926.00000</ele>
+      <time>2009-12-31T23:40:37Z</time>
+    </rtept>
+    <rtept lat="14.71911000" lon="120.4002300">
+      <ele>924.00000</ele>
+      <time>2009-12-31T23:40:43Z</time>
+    </rtept>
+    <rtept lat="14.71892000" lon="120.4000400">
+      <ele>922.00000</ele>
+      <time>2009-12-31T23:40:54Z</time>
+    </rtept>
+    <rtept lat="14.71880000" lon="120.3998600">
+      <ele>919.00000</ele>
+      <time>2009-12-31T23:41:02Z</time>
+    </rtept>
+    <rtept lat="14.71870000" lon="120.3996700">
+      <ele>915.00000</ele>
+      <time>2009-12-31T23:41:11Z</time>
+    </rtept>
+    <rtept lat="14.71862000" lon="120.3994800">
+      <ele>912.00000</ele>
+      <time>2009-12-31T23:41:19Z</time>
+    </rtept>
+    <rtept lat="14.71849000" lon="120.3994000">
+      <ele>910.00000</ele>
+      <time>2009-12-31T23:41:25Z</time>
+    </rtept>
+    <rtept lat="14.71834000" lon="120.3992700">
+      <ele>909.00000</ele>
+      <time>2009-12-31T23:41:33Z</time>
+    </rtept>
+    <rtept lat="14.71830000" lon="120.3991800">
+      <ele>909.00000</ele>
+      <time>2009-12-31T23:41:37Z</time>
+    </rtept>
+    <rtept lat="14.71817000" lon="120.3990700">
+      <ele>908.00000</ele>
+      <time>2009-12-31T23:41:43Z</time>
+    </rtept>
+    <rtept lat="14.71817000" lon="120.3990300">
+      <ele>908.00000</ele>
+      <time>2009-12-31T23:41:45Z</time>
+    </rtept>
+    <rtept lat="14.71816000" lon="120.3989200">
+      <ele>907.00000</ele>
+      <time>2009-12-31T23:41:49Z</time>
+    </rtept>
+    <rtept lat="14.71805000" lon="120.3988700">
+      <ele>906.00000</ele>
+      <time>2009-12-31T23:41:54Z</time>
+    </rtept>
+    <rtept lat="14.71798000" lon="120.3988300">
+      <ele>906.00000</ele>
+      <time>2009-12-31T23:41:57Z</time>
+    </rtept>
+    <rtept lat="14.71789000" lon="120.3986700">
+      <ele>906.00000</ele>
+      <time>2009-12-31T23:42:04Z</time>
+    </rtept>
+    <rtept lat="14.71781000" lon="120.3985500">
+      <ele>906.00000</ele>
+      <time>2009-12-31T23:42:10Z</time>
+    </rtept>
+    <rtept lat="14.71775000" lon="120.3983900">
+      <ele>906.00000</ele>
+      <time>2009-12-31T23:42:17Z</time>
+    </rtept>
+    <rtept lat="14.71767000" lon="120.3983200">
+      <ele>906.00000</ele>
+      <time>2009-12-31T23:42:21Z</time>
+    </rtept>
+    <rtept lat="14.71760000" lon="120.3982600">
+      <ele>906.00000</ele>
+      <time>2009-12-31T23:42:24Z</time>
+    </rtept>
+    <rtept lat="14.71752000" lon="120.3981900">
+      <ele>905.00000</ele>
+      <time>2009-12-31T23:42:29Z</time>
+    </rtept>
+    <rtept lat="14.71738000" lon="120.3980200">
+      <ele>904.00000</ele>
+      <time>2009-12-31T23:42:37Z</time>
+    </rtept>
+    <rtept lat="14.71733000" lon="120.3978300">
+      <ele>903.00000</ele>
+      <time>2009-12-31T23:42:45Z</time>
+    </rtept>
+    <rtept lat="14.71728000" lon="120.3977600">
+      <ele>902.00000</ele>
+      <time>2009-12-31T23:42:48Z</time>
+    </rtept>
+    <rtept lat="14.71722000" lon="120.3976800">
+      <ele>902.00000</ele>
+      <time>2009-12-31T23:42:52Z</time>
+    </rtept>
+    <rtept lat="14.71717000" lon="120.3976100">
+      <ele>902.00000</ele>
+      <time>2009-12-31T23:42:56Z</time>
+    </rtept>
+    <rtept lat="14.71711000" lon="120.3975300">
+      <ele>903.00000</ele>
+      <time>2009-12-31T23:42:59Z</time>
+    </rtept>
+    <rtept lat="14.71703000" lon="120.3974700">
+      <ele>902.00000</ele>
+      <time>2009-12-31T23:43:03Z</time>
+    </rtept>
+    <rtept lat="14.71695000" lon="120.3973700">
+      <ele>901.00000</ele>
+      <time>2009-12-31T23:43:08Z</time>
+    </rtept>
+    <rtept lat="14.71689000" lon="120.3973300">
+      <ele>900.00000</ele>
+      <time>2009-12-31T23:43:11Z</time>
+    </rtept>
+    <rtept lat="14.71666000" lon="120.3972800">
+      <ele>900.00000</ele>
+      <time>2009-12-31T23:43:21Z</time>
+    </rtept>
+    <rtept lat="14.71660000" lon="120.3972900">
+      <ele>901.00000</ele>
+      <time>2009-12-31T23:43:23Z</time>
+    </rtept>
+    <rtept lat="14.71650000" lon="120.3973700">
+      <ele>905.00000</ele>
+      <time>2009-12-31T23:43:28Z</time>
+    </rtept>
+    <rtept lat="14.71640000" lon="120.3973200">
+      <ele>905.00000</ele>
+      <time>2009-12-31T23:43:33Z</time>
+    </rtept>
+    <rtept lat="14.71629000" lon="120.3972800">
+      <ele>904.00000</ele>
+      <time>2009-12-31T23:43:37Z</time>
+    </rtept>
+    <rtept lat="14.71621000" lon="120.3972900">
+      <ele>906.00000</ele>
+      <time>2009-12-31T23:43:41Z</time>
+    </rtept>
+    <rtept lat="14.71612000" lon="120.3972600">
+      <ele>905.00000</ele>
+      <time>2009-12-31T23:43:44Z</time>
+    </rtept>
+    <rtept lat="14.71607000" lon="120.3972300">
+      <ele>905.00000</ele>
+      <time>2009-12-31T23:43:47Z</time>
+    </rtept>
+    <rtept lat="14.71601000" lon="120.3972100">
+      <ele>905.00000</ele>
+      <time>2009-12-31T23:43:49Z</time>
+    </rtept>
+    <rtept lat="14.71578000" lon="120.3969300">
+      <ele>910.00000</ele>
+      <time>2009-12-31T23:44:03Z</time>
+    </rtept>
+    <rtept lat="14.71542000" lon="120.3968100">
+      <ele>938.00000</ele>
+      <time>2009-12-31T23:44:19Z</time>
+    </rtept>
+    <rtept lat="14.71504000" lon="120.3966300">
+      <ele>972.00000</ele>
+      <time>2009-12-31T23:44:35Z</time>
+    </rtept>
+    <rtept lat="14.71493000" lon="120.3961700">
+      <ele>962.00000</ele>
+      <time>2009-12-31T23:44:54Z</time>
+    </rtept>
+    <rtept lat="14.71491000" lon="120.3949900">
+      <ele>899.00000</ele>
+      <time>2009-12-31T23:45:39Z</time>
+    </rtept>
+    <rtept lat="14.71487000" lon="120.3945300">
+      <ele>869.00000</ele>
+      <time>2009-12-31T23:45:57Z</time>
+    </rtept>
+    <rtept lat="14.71476000" lon="120.3936500">
+      <ele>819.00000</ele>
+      <time>2009-12-31T23:46:32Z</time>
+    </rtept>
+    <rtept lat="14.71442000" lon="120.3927800">
+      <ele>824.00000</ele>
+      <time>2009-12-31T23:47:08Z</time>
+    </rtept>
+    <rtept lat="14.71415000" lon="120.3925800">
+      <ele>859.00000</ele>
+      <time>2009-12-31T23:47:21Z</time>
+    </rtept>
+    <rtept lat="14.71380000" lon="120.3930800">
+      <ele>872.00000</ele>
+      <time>2009-12-31T23:47:45Z</time>
+    </rtept>
+    <rtept lat="14.71322000" lon="120.3934600">
+      <ele>900.00000</ele>
+      <time>2009-12-31T23:48:13Z</time>
+    </rtept>
+    <rtept lat="14.71296000" lon="120.3936500">
+      <ele>905.00000</ele>
+      <time>2009-12-31T23:48:25Z</time>
+    </rtept>
+    <rtept lat="14.71279000" lon="120.3938500">
+      <ele>906.00000</ele>
+      <time>2009-12-31T23:48:36Z</time>
+    </rtept>
+    <rtept lat="14.71268000" lon="120.3941700">
+      <ele>904.00000</ele>
+      <time>2009-12-31T23:48:49Z</time>
+    </rtept>
+    <rtept lat="14.71260000" lon="120.3942900">
+      <ele>902.00000</ele>
+      <time>2009-12-31T23:48:54Z</time>
+    </rtept>
+    <rtept lat="14.71259000" lon="120.3945800">
+      <ele>903.00000</ele>
+      <time>2009-12-31T23:49:06Z</time>
+    </rtept>
+    <rtept lat="14.71263000" lon="120.3947800">
+      <ele>905.00000</ele>
+      <time>2009-12-31T23:49:14Z</time>
+    </rtept>
+    <rtept lat="14.71262000" lon="120.3951600">
+      <ele>915.00000</ele>
+      <time>2009-12-31T23:49:28Z</time>
+    </rtept>
+    <rtept lat="14.71248000" lon="120.3953100">
+      <ele>918.00000</ele>
+      <time>2009-12-31T23:49:36Z</time>
+    </rtept>
+    <rtept lat="14.71231000" lon="120.3955900">
+      <ele>914.00000</ele>
+      <time>2009-12-31T23:49:49Z</time>
+    </rtept>
+    <rtept lat="14.71225000" lon="120.3959200">
+      <ele>922.00000</ele>
+      <time>2009-12-31T23:50:02Z</time>
+    </rtept>
+    <rtept lat="14.71233000" lon="120.3963500">
+      <ele>946.00000</ele>
+      <time>2009-12-31T23:50:19Z</time>
+    </rtept>
+    <rtept lat="14.71241000" lon="120.3967000">
+      <ele>966.00000</ele>
+      <time>2009-12-31T23:50:33Z</time>
+    </rtept>
+    <rtept lat="14.71230000" lon="120.3969500">
+      <ele>974.00000</ele>
+      <time>2009-12-31T23:50:44Z</time>
+    </rtept>
+    <rtept lat="14.71208000" lon="120.3972300">
+      <ele>977.00000</ele>
+      <time>2009-12-31T23:50:58Z</time>
+    </rtept>
+    <rtept lat="14.71216000" lon="120.3977100">
+      <ele>1008.0000</ele>
+      <time>2009-12-31T23:51:16Z</time>
+    </rtept>
+    <rtept lat="14.71212000" lon="120.3981000">
+      <ele>1034.0000</ele>
+      <time>2009-12-31T23:51:32Z</time>
+    </rtept>
+    <rtept lat="14.71189000" lon="120.3982800">
+      <ele>1036.0000</ele>
+      <time>2009-12-31T23:51:43Z</time>
+    </rtept>
+    <rtept lat="14.71159000" lon="120.3986500">
+      <ele>1064.0000</ele>
+      <time>2009-12-31T23:52:02Z</time>
+    </rtept>
+    <rtept lat="14.71152000" lon="120.3988700">
+      <ele>1090.0000</ele>
+      <time>2009-12-31T23:52:11Z</time>
+    </rtept>
+    <rtept lat="14.71152000" lon="120.3992200">
+      <ele>1130.0000</ele>
+      <time>2009-12-31T23:52:24Z</time>
+    </rtept>
+    <rtept lat="14.71161000" lon="120.3993900">
+      <ele>1154.0000</ele>
+      <time>2009-12-31T23:52:32Z</time>
+    </rtept>
+    <rtept lat="14.71167000" lon="120.3995900">
+      <ele>1171.0000</ele>
+      <time>2009-12-31T23:52:40Z</time>
+    </rtept>
+    <rtept lat="14.71171000" lon="120.3997300">
+      <ele>1179.0000</ele>
+      <time>2009-12-31T23:52:46Z</time>
+    </rtept>
+    <rtept lat="14.71158000" lon="120.3997800">
+      <ele>1178.0000</ele>
+      <time>2009-12-31T23:52:51Z</time>
+    </rtept>
+    <rtept lat="14.71159000" lon="120.3999400">
+      <ele>1196.0000</ele>
+      <time>2009-12-31T23:52:57Z</time>
+    </rtept>
+    <rtept lat="14.71162000" lon="120.4001500">
+      <ele>1217.0000</ele>
+      <time>2009-12-31T23:53:06Z</time>
+    </rtept>
+    <rtept lat="14.71169000" lon="120.4002900">
+      <ele>1234.0000</ele>
+      <time>2009-12-31T23:53:12Z</time>
+    </rtept>
+    <rtept lat="14.71182000" lon="120.4004700">
+      <ele>1256.0000</ele>
+      <time>2009-12-31T23:53:20Z</time>
+    </rtept>
+    <rtept lat="14.71194000" lon="120.4007200">
+      <ele>1277.0000</ele>
+      <time>2009-12-31T23:53:31Z</time>
+    </rtept>
+    <rtept lat="14.71187000" lon="120.4010100">
+      <ele>1274.0000</ele>
+      <time>2009-12-31T23:53:43Z</time>
+    </rtept>
+    <rtept lat="14.71178000" lon="120.4011000">
+      <ele>1271.0000</ele>
+      <time>2009-12-31T23:53:48Z</time>
+    </rtept>
+    <rtept lat="14.71165000" lon="120.4010800">
+      <ele>1267.0000</ele>
+      <time>2009-12-31T23:53:53Z</time>
+    </rtept>
+    <rtept lat="14.71157000" lon="120.4012400">
+      <ele>1259.0000</ele>
+      <time>2009-12-31T23:54:00Z</time>
+    </rtept>
+    <rtept lat="14.71165000" lon="120.4013300">
+      <ele>1261.0000</ele>
+      <time>2009-12-31T23:54:05Z</time>
+    </rtept>
+    <rtept lat="14.71160000" lon="120.4015500">
+      <ele>1254.0000</ele>
+      <time>2009-12-31T23:54:14Z</time>
+    </rtept>
+    <rtept lat="14.71140000" lon="120.4017300">
+      <ele>1243.0000</ele>
+      <time>2009-12-31T23:54:24Z</time>
+    </rtept>
+    <rtept lat="14.71138000" lon="120.4018100">
+      <ele>1241.0000</ele>
+      <time>2009-12-31T23:54:27Z</time>
+    </rtept>
+    <rtept lat="14.71120000" lon="120.4019700">
+      <ele>1227.0000</ele>
+      <time>2009-12-31T23:54:37Z</time>
+    </rtept>
+    <rtept lat="14.71104000" lon="120.4020200">
+      <ele>1214.0000</ele>
+      <time>2009-12-31T23:54:44Z</time>
+    </rtept>
+    <rtept lat="14.71089000" lon="120.4021200">
+      <ele>1198.0000</ele>
+      <time>2009-12-31T23:54:51Z</time>
+    </rtept>
+    <rtept lat="14.71071000" lon="120.4021400">
+      <ele>1186.0000</ele>
+      <time>2009-12-31T23:54:58Z</time>
+    </rtept>
+    <rtept lat="14.71068000" lon="120.4022200">
+      <ele>1180.0000</ele>
+      <time>2009-12-31T23:55:01Z</time>
+    </rtept>
+    <rtept lat="14.71058000" lon="120.4021700">
+      <ele>1177.0000</ele>
+      <time>2009-12-31T23:55:06Z</time>
+    </rtept>
+    <rtept lat="14.71045000" lon="120.4021100">
+      <ele>1173.0000</ele>
+      <time>2009-12-31T23:55:11Z</time>
+    </rtept>
+    <rtept lat="14.71033000" lon="120.4021100">
+      <ele>1167.0000</ele>
+      <time>2009-12-31T23:55:16Z</time>
+    </rtept>
+    <rtept lat="14.71015000" lon="120.4022200">
+      <ele>1159.0000</ele>
+      <time>2009-12-31T23:55:25Z</time>
+    </rtept>
+    <rtept lat="14.71001000" lon="120.4023200">
+      <ele>1147.0000</ele>
+      <time>2009-12-31T23:55:31Z</time>
+    </rtept>
+    <rtept lat="14.70988000" lon="120.4024600">
+      <ele>1135.0000</ele>
+      <time>2009-12-31T23:55:39Z</time>
+    </rtept>
+    <rtept lat="14.70977000" lon="120.4025300">
+      <ele>1128.0000</ele>
+      <time>2009-12-31T23:55:44Z</time>
+    </rtept>
+    <rtept lat="14.70961000" lon="120.4024500">
+      <ele>1127.0000</ele>
+      <time>2009-12-31T23:55:51Z</time>
+    </rtept>
+    <rtept lat="14.70947000" lon="120.4022900">
+      <ele>1127.0000</ele>
+      <time>2009-12-31T23:56:00Z</time>
+    </rtept>
+    <rtept lat="14.70925000" lon="120.4019900">
+      <ele>1121.0000</ele>
+      <time>2009-12-31T23:56:14Z</time>
+    </rtept>
+    <rtept lat="14.70906000" lon="120.4017600">
+      <ele>1115.0000</ele>
+      <time>2009-12-31T23:56:26Z</time>
+    </rtept>
+    <rtept lat="14.70891000" lon="120.4015000">
+      <ele>1106.0000</ele>
+      <time>2009-12-31T23:56:38Z</time>
+    </rtept>
+    <rtept lat="14.70873000" lon="120.4013000">
+      <ele>1096.0000</ele>
+      <time>2009-12-31T23:56:48Z</time>
+    </rtept>
+    <rtept lat="14.70855000" lon="120.4012500">
+      <ele>1092.0000</ele>
+      <time>2009-12-31T23:56:56Z</time>
+    </rtept>
+    <rtept lat="14.70831000" lon="120.4012900">
+      <ele>1094.0000</ele>
+      <time>2009-12-31T23:57:05Z</time>
+    </rtept>
+    <rtept lat="14.70812000" lon="120.4014100">
+      <ele>1089.0000</ele>
+      <time>2009-12-31T23:57:14Z</time>
+    </rtept>
+    <rtept lat="14.70798000" lon="120.4015300">
+      <ele>1076.0000</ele>
+      <time>2009-12-31T23:57:22Z</time>
+    </rtept>
+    <rtept lat="14.70779000" lon="120.4017400">
+      <ele>1049.0000</ele>
+      <time>2009-12-31T23:57:33Z</time>
+    </rtept>
+    <rtept lat="14.70751000" lon="120.4019200">
+      <ele>1015.0000</ele>
+      <time>2009-12-31T23:57:46Z</time>
+    </rtept>
+    <rtept lat="14.70734000" lon="120.4019000">
+      <ele>1001.0000</ele>
+      <time>2009-12-31T23:57:53Z</time>
+    </rtept>
+    <rtept lat="14.70717000" lon="120.4019800">
+      <ele>985.00000</ele>
+      <time>2009-12-31T23:58:00Z</time>
+    </rtept>
+    <rtept lat="14.70706000" lon="120.4020600">
+      <ele>977.00000</ele>
+      <time>2009-12-31T23:58:06Z</time>
+    </rtept>
+    <rtept lat="14.70697000" lon="120.4020800">
+      <ele>974.00000</ele>
+      <time>2009-12-31T23:58:09Z</time>
+    </rtept>
+    <rtept lat="14.70690000" lon="120.4018900">
+      <ele>987.00000</ele>
+      <time>2009-12-31T23:58:17Z</time>
+    </rtept>
+    <rtept lat="14.70685000" lon="120.4015800">
+      <ele>1005.0000</ele>
+      <time>2009-12-31T23:58:29Z</time>
+    </rtept>
+    <rtept lat="14.70675000" lon="120.4012400">
+      <ele>1031.0000</ele>
+      <time>2009-12-31T23:58:43Z</time>
+    </rtept>
+    <rtept lat="14.70670000" lon="120.4004800">
+      <ele>1051.0000</ele>
+      <time>2009-12-31T23:59:13Z</time>
+    </rtept>
+    <rtept lat="14.70646000" lon="120.4004600">
+      <ele>1053.0000</ele>
+      <time>2009-12-31T23:59:22Z</time>
+    </rtept>
+    <rtept lat="14.70628000" lon="120.4005400">
+      <ele>1060.0000</ele>
+      <time>2009-12-31T23:59:30Z</time>
+    </rtept>
+    <rtept lat="14.70605000" lon="120.4007200">
+      <ele>1072.0000</ele>
+      <time>2009-12-31T23:59:42Z</time>
+    </rtept>
+    <rtept lat="14.70577000" lon="120.4010400">
+      <ele>1092.0000</ele>
+      <time>2009-12-31T23:59:58Z</time>
+    </rtept>
+    <rtept lat="14.70553000" lon="120.4014800">
+      <ele>1095.0000</ele>
+      <time>2010-01-01T00:00:18Z</time>
+    </rtept>
+    <rtept lat="14.70503000" lon="120.4021200">
+      <ele>1078.0000</ele>
+      <time>2010-01-01T00:00:50Z</time>
+    </rtept>
+    <rtept lat="14.70490000" lon="120.4024200">
+      <ele>1066.0000</ele>
+      <time>2010-01-01T00:01:02Z</time>
+    </rtept>
+    <rtept lat="14.70481000" lon="120.4027900">
+      <ele>1048.0000</ele>
+      <time>2010-01-01T00:01:17Z</time>
+    </rtept>
+    <rtept lat="14.70466000" lon="120.4031200">
+      <ele>1028.0000</ele>
+      <time>2010-01-01T00:01:31Z</time>
+    </rtept>
+    <rtept lat="14.70442000" lon="120.4034200">
+      <ele>1028.0000</ele>
+      <time>2010-01-01T00:01:46Z</time>
+    </rtept>
+    <rtept lat="14.70421000" lon="120.4036600">
+      <ele>1034.0000</ele>
+      <time>2010-01-01T00:01:59Z</time>
+    </rtept>
+    <rtept lat="14.70403000" lon="120.4039800">
+      <ele>1034.0000</ele>
+      <time>2010-01-01T00:02:13Z</time>
+    </rtept>
+    <rtept lat="14.70395000" lon="120.4041700">
+      <ele>1030.0000</ele>
+      <time>2010-01-01T00:02:21Z</time>
+    </rtept>
+    <rtept lat="14.70363000" lon="120.4043200">
+      <ele>1033.0000</ele>
+      <time>2010-01-01T00:02:35Z</time>
+    </rtept>
+    <rtept lat="14.70328000" lon="120.4045800">
+      <ele>1034.0000</ele>
+      <time>2010-01-01T00:02:53Z</time>
+    </rtept>
+    <rtept lat="14.70314000" lon="120.4048000">
+      <ele>1040.0000</ele>
+      <time>2010-01-01T00:03:03Z</time>
+    </rtept>
+    <rtept lat="14.70290000" lon="120.4050600">
+      <ele>1040.0000</ele>
+      <time>2010-01-01T00:03:17Z</time>
+    </rtept>
+    <rtept lat="14.70255000" lon="120.4052700">
+      <ele>1040.0000</ele>
+      <time>2010-01-01T00:03:33Z</time>
+    </rtept>
+    <rtept lat="14.70222000" lon="120.4053200">
+      <ele>1059.0000</ele>
+      <time>2010-01-01T00:03:46Z</time>
+    </rtept>
+    <rtept lat="14.70197000" lon="120.4054200">
+      <ele>1066.0000</ele>
+      <time>2010-01-01T00:03:57Z</time>
+    </rtept>
+    <rtept lat="14.70161000" lon="120.4055100">
+      <ele>1054.0000</ele>
+      <time>2010-01-01T00:04:12Z</time>
+    </rtept>
+    <rtept lat="14.70117000" lon="120.4059000">
+      <ele>1008.0000</ele>
+      <time>2010-01-01T00:04:35Z</time>
+    </rtept>
+    <rtept lat="14.70117000" lon="120.4061200">
+      <ele>993.00000</ele>
+      <time>2010-01-01T00:04:44Z</time>
+    </rtept>
+    <rtept lat="14.70090000" lon="120.4064400">
+      <ele>976.00000</ele>
+      <time>2010-01-01T00:05:00Z</time>
+    </rtept>
+    <rtept lat="14.70075000" lon="120.4067900">
+      <ele>981.00000</ele>
+      <time>2010-01-01T00:05:15Z</time>
+    </rtept>
+    <rtept lat="14.70056000" lon="120.4073900">
+      <ele>994.00000</ele>
+      <time>2010-01-01T00:05:39Z</time>
+    </rtept>
+    <rtept lat="14.70039000" lon="120.4077500">
+      <ele>991.00000</ele>
+      <time>2010-01-01T00:05:55Z</time>
+    </rtept>
+    <rtept lat="14.70021000" lon="120.4081900">
+      <ele>979.00000</ele>
+      <time>2010-01-01T00:06:13Z</time>
+    </rtept>
+    <rtept lat="14.70016000" lon="120.4085400">
+      <ele>966.00000</ele>
+      <time>2010-01-01T00:06:27Z</time>
+    </rtept>
+    <rtept lat="14.70011000" lon="120.4090300">
+      <ele>957.00000</ele>
+      <time>2010-01-01T00:06:46Z</time>
+    </rtept>
+    <rtept lat="14.69988000" lon="120.4096500">
+      <ele>930.00000</ele>
+      <time>2010-01-01T00:07:12Z</time>
+    </rtept>
+    <rtept lat="14.69983000" lon="120.4097800">
+      <ele>924.00000</ele>
+      <time>2010-01-01T00:07:17Z</time>
+    </rtept>
+    <rtept lat="14.69981000" lon="120.4098800">
+      <ele>919.00000</ele>
+      <time>2010-01-01T00:07:21Z</time>
+    </rtept>
+    <rtept lat="14.69974000" lon="120.4100300">
+      <ele>911.00000</ele>
+      <time>2010-01-01T00:07:28Z</time>
+    </rtept>
+    <rtept lat="14.69963000" lon="120.4101800">
+      <ele>901.00000</ele>
+      <time>2010-01-01T00:07:35Z</time>
+    </rtept>
+    <rtept lat="14.69954000" lon="120.4101700">
+      <ele>899.00000</ele>
+      <time>2010-01-01T00:07:38Z</time>
+    </rtept>
+    <rtept lat="14.69935000" lon="120.4098400">
+      <ele>909.00000</ele>
+      <time>2010-01-01T00:07:53Z</time>
+    </rtept>
+    <rtept lat="14.69927000" lon="120.4098400">
+      <ele>908.00000</ele>
+      <time>2010-01-01T00:07:57Z</time>
+    </rtept>
+    <rtept lat="14.69914000" lon="120.4100300">
+      <ele>895.00000</ele>
+      <time>2010-01-01T00:08:06Z</time>
+    </rtept>
+    <rtept lat="14.69903000" lon="120.4102000">
+      <ele>887.00000</ele>
+      <time>2010-01-01T00:08:13Z</time>
+    </rtept>
+    <rtept lat="14.69885000" lon="120.4102500">
+      <ele>882.00000</ele>
+      <time>2010-01-01T00:08:21Z</time>
+    </rtept>
+    <rtept lat="14.69872000" lon="120.4102800">
+      <ele>880.00000</ele>
+      <time>2010-01-01T00:08:26Z</time>
+    </rtept>
+    <rtept lat="14.69858000" lon="120.4102800">
+      <ele>878.00000</ele>
+      <time>2010-01-01T00:08:32Z</time>
+    </rtept>
+    <rtept lat="14.69854000" lon="120.4102700">
+      <ele>878.00000</ele>
+      <time>2010-01-01T00:08:34Z</time>
+    </rtept>
+    <rtept lat="14.69839000" lon="120.4102400">
+      <ele>877.00000</ele>
+      <time>2010-01-01T00:08:40Z</time>
+    </rtept>
+    <rtept lat="14.69827000" lon="120.4101900">
+      <ele>878.00000</ele>
+      <time>2010-01-01T00:08:45Z</time>
+    </rtept>
+    <rtept lat="14.69809000" lon="120.4102500">
+      <ele>872.00000</ele>
+      <time>2010-01-01T00:08:52Z</time>
+    </rtept>
+    <rtept lat="14.69795000" lon="120.4102000">
+      <ele>872.00000</ele>
+      <time>2010-01-01T00:08:58Z</time>
+    </rtept>
+    <rtept lat="14.69775000" lon="120.4102000">
+      <ele>869.00000</ele>
+      <time>2010-01-01T00:09:06Z</time>
+    </rtept>
+    <rtept lat="14.69772000" lon="120.4104600">
+      <ele>860.00000</ele>
+      <time>2010-01-01T00:09:16Z</time>
+    </rtept>
+    <rtept lat="14.69764000" lon="120.4105200">
+      <ele>857.00000</ele>
+      <time>2010-01-01T00:09:20Z</time>
+    </rtept>
+    <rtept lat="14.69759000" lon="120.4105300">
+      <ele>856.00000</ele>
+      <time>2010-01-01T00:09:22Z</time>
+    </rtept>
+    <rtept lat="14.69746000" lon="120.4105400">
+      <ele>854.00000</ele>
+      <time>2010-01-01T00:09:28Z</time>
+    </rtept>
+    <rtept lat="14.69729000" lon="120.4108400">
+      <ele>852.00000</ele>
+      <time>2010-01-01T00:09:41Z</time>
+    </rtept>
+    <rtept lat="14.69727000" lon="120.4110700">
+      <ele>857.00000</ele>
+      <time>2010-01-01T00:09:50Z</time>
+    </rtept>
+    <rtept lat="14.69726000" lon="120.4112400">
+      <ele>860.00000</ele>
+      <time>2010-01-01T00:09:57Z</time>
+    </rtept>
+    <rtept lat="14.69716000" lon="120.4113500">
+      <ele>862.00000</ele>
+      <time>2010-01-01T00:10:03Z</time>
+    </rtept>
+    <rtept lat="14.69707000" lon="120.4115000">
+      <ele>861.00000</ele>
+      <time>2010-01-01T00:10:09Z</time>
+    </rtept>
+    <rtept lat="14.69696000" lon="120.4115600">
+      <ele>860.00000</ele>
+      <time>2010-01-01T00:10:14Z</time>
+    </rtept>
+    <rtept lat="14.69667000" lon="120.4116500">
+      <ele>857.00000</ele>
+      <time>2010-01-01T00:10:26Z</time>
+    </rtept>
+    <rtept lat="14.69641000" lon="120.4117200">
+      <ele>854.00000</ele>
+      <time>2010-01-01T00:10:37Z</time>
+    </rtept>
+    <rtept lat="14.69615000" lon="120.4117500">
+      <ele>849.00000</ele>
+      <time>2010-01-01T00:10:48Z</time>
+    </rtept>
+    <rtept lat="14.69588000" lon="120.4116300">
+      <ele>845.00000</ele>
+      <time>2010-01-01T00:10:59Z</time>
+    </rtept>
+    <rtept lat="14.69566000" lon="120.4115300">
+      <ele>843.00000</ele>
+      <time>2010-01-01T00:11:09Z</time>
+    </rtept>
+    <rtept lat="14.69546000" lon="120.4114500">
+      <ele>842.00000</ele>
+      <time>2010-01-01T00:11:18Z</time>
+    </rtept>
+    <rtept lat="14.69524000" lon="120.4114400">
+      <ele>839.00000</ele>
+      <time>2010-01-01T00:11:26Z</time>
+    </rtept>
+    <rtept lat="14.69503000" lon="120.4114200">
+      <ele>837.00000</ele>
+      <time>2010-01-01T00:11:35Z</time>
+    </rtept>
+    <rtept lat="14.69478000" lon="120.4113700">
+      <ele>834.00000</ele>
+      <time>2010-01-01T00:11:45Z</time>
+    </rtept>
+    <rtept lat="14.69454000" lon="120.4112700">
+      <ele>831.00000</ele>
+      <time>2010-01-01T00:11:55Z</time>
+    </rtept>
+    <rtept lat="14.69439000" lon="120.4112100">
+      <ele>830.00000</ele>
+      <time>2010-01-01T00:12:02Z</time>
+    </rtept>
+    <rtept lat="14.69408000" lon="120.4111600">
+      <ele>831.00000</ele>
+      <time>2010-01-01T00:12:14Z</time>
+    </rtept>
+    <rtept lat="14.69390000" lon="120.4111700">
+      <ele>829.00000</ele>
+      <time>2010-01-01T00:12:22Z</time>
+    </rtept>
+    <rtept lat="14.69375000" lon="120.4112300">
+      <ele>826.00000</ele>
+      <time>2010-01-01T00:12:28Z</time>
+    </rtept>
+    <rtept lat="14.69361000" lon="120.4112000">
+      <ele>824.00000</ele>
+      <time>2010-01-01T00:12:34Z</time>
+    </rtept>
+    <rtept lat="14.69349000" lon="120.4111100">
+      <ele>821.00000</ele>
+      <time>2010-01-01T00:12:40Z</time>
+    </rtept>
+    <rtept lat="14.69340000" lon="120.4110200">
+      <ele>820.00000</ele>
+      <time>2010-01-01T00:12:45Z</time>
+    </rtept>
+    <rtept lat="14.69323000" lon="120.4108300">
+      <ele>820.00000</ele>
+      <time>2010-01-01T00:12:55Z</time>
+    </rtept>
+    <rtept lat="14.69310000" lon="120.4105900">
+      <ele>815.00000</ele>
+      <time>2010-01-01T00:13:05Z</time>
+    </rtept>
+    <rtept lat="14.69294000" lon="120.4104600">
+      <ele>808.00000</ele>
+      <time>2010-01-01T00:13:14Z</time>
+    </rtept>
+    <rtept lat="14.69276000" lon="120.4105000">
+      <ele>803.00000</ele>
+      <time>2010-01-01T00:13:21Z</time>
+    </rtept>
+    <rtept lat="14.69269000" lon="120.4105300">
+      <ele>802.00000</ele>
+      <time>2010-01-01T00:13:24Z</time>
+    </rtept>
+    <rtept lat="14.69254000" lon="120.4103600">
+      <ele>797.00000</ele>
+      <time>2010-01-01T00:13:33Z</time>
+    </rtept>
+    <rtept lat="14.69248000" lon="120.4104200">
+      <ele>797.00000</ele>
+      <time>2010-01-01T00:13:36Z</time>
+    </rtept>
+    <rtept lat="14.69245000" lon="120.4105900">
+      <ele>798.00000</ele>
+      <time>2010-01-01T00:13:43Z</time>
+    </rtept>
+    <rtept lat="14.69238000" lon="120.4107200">
+      <ele>796.00000</ele>
+      <time>2010-01-01T00:13:49Z</time>
+    </rtept>
+    <rtept lat="14.69229000" lon="120.4108700">
+      <ele>791.00000</ele>
+      <time>2010-01-01T00:13:56Z</time>
+    </rtept>
+    <rtept lat="14.69222000" lon="120.4109900">
+      <ele>787.00000</ele>
+      <time>2010-01-01T00:14:01Z</time>
+    </rtept>
+    <rtept lat="14.69210000" lon="120.4110400">
+      <ele>786.00000</ele>
+      <time>2010-01-01T00:14:06Z</time>
+    </rtept>
+    <rtept lat="14.69200000" lon="120.4112000">
+      <ele>783.00000</ele>
+      <time>2010-01-01T00:14:14Z</time>
+    </rtept>
+    <rtept lat="14.69188000" lon="120.4113200">
+      <ele>780.00000</ele>
+      <time>2010-01-01T00:14:20Z</time>
+    </rtept>
+    <rtept lat="14.69174000" lon="120.4114500">
+      <ele>776.00000</ele>
+      <time>2010-01-01T00:14:28Z</time>
+    </rtept>
+    <rtept lat="14.69168000" lon="120.4115300">
+      <ele>773.00000</ele>
+      <time>2010-01-01T00:14:32Z</time>
+    </rtept>
+    <rtept lat="14.69159000" lon="120.4116000">
+      <ele>772.00000</ele>
+      <time>2010-01-01T00:14:36Z</time>
+    </rtept>
+    <rtept lat="14.69146000" lon="120.4116400">
+      <ele>771.00000</ele>
+      <time>2010-01-01T00:14:42Z</time>
+    </rtept>
+    <rtept lat="14.69143000" lon="120.4115600">
+      <ele>772.00000</ele>
+      <time>2010-01-01T00:14:45Z</time>
+    </rtept>
+    <rtept lat="14.69146000" lon="120.4114300">
+      <ele>775.00000</ele>
+      <time>2010-01-01T00:14:50Z</time>
+    </rtept>
+    <rtept lat="14.69138000" lon="120.4113700">
+      <ele>776.00000</ele>
+      <time>2010-01-01T00:14:54Z</time>
+    </rtept>
+    <rtept lat="14.69126000" lon="120.4114400">
+      <ele>773.00000</ele>
+      <time>2010-01-01T00:15:00Z</time>
+    </rtept>
+    <rtept lat="14.69115000" lon="120.4115600">
+      <ele>770.00000</ele>
+      <time>2010-01-01T00:15:06Z</time>
+    </rtept>
+    <rtept lat="14.69103000" lon="120.4117200">
+      <ele>765.00000</ele>
+      <time>2010-01-01T00:15:14Z</time>
+    </rtept>
+    <rtept lat="14.69097000" lon="120.4118400">
+      <ele>762.00000</ele>
+      <time>2010-01-01T00:15:19Z</time>
+    </rtept>
+    <rtept lat="14.69097000" lon="120.4119200">
+      <ele>761.00000</ele>
+      <time>2010-01-01T00:15:22Z</time>
+    </rtept>
+    <rtept lat="14.69093000" lon="120.4120100">
+      <ele>759.00000</ele>
+      <time>2010-01-01T00:15:26Z</time>
+    </rtept>
+    <rtept lat="14.69079000" lon="120.4120900">
+      <ele>757.00000</ele>
+      <time>2010-01-01T00:15:32Z</time>
+    </rtept>
+    <rtept lat="14.69061000" lon="120.4121900">
+      <ele>751.00000</ele>
+      <time>2010-01-01T00:15:41Z</time>
+    </rtept>
+    <rtept lat="14.69042000" lon="120.4122800">
+      <ele>747.00000</ele>
+      <time>2010-01-01T00:15:49Z</time>
+    </rtept>
+    <rtept lat="14.69013000" lon="120.4124700">
+      <ele>743.00000</ele>
+      <time>2010-01-01T00:16:03Z</time>
+    </rtept>
+    <rtept lat="14.68999000" lon="120.4125200">
+      <ele>742.00000</ele>
+      <time>2010-01-01T00:16:09Z</time>
+    </rtept>
+    <rtept lat="14.68982000" lon="120.4126600">
+      <ele>739.00000</ele>
+      <time>2010-01-01T00:16:17Z</time>
+    </rtept>
+    <rtept lat="14.68961000" lon="120.4127100">
+      <ele>735.00000</ele>
+      <time>2010-01-01T00:16:26Z</time>
+    </rtept>
+    <rtept lat="14.68928000" lon="120.4128400">
+      <ele>726.00000</ele>
+      <time>2010-01-01T00:16:40Z</time>
+    </rtept>
+    <rtept lat="14.68917000" lon="120.4129500">
+      <ele>722.00000</ele>
+      <time>2010-01-01T00:16:46Z</time>
+    </rtept>
+    <rtept lat="14.68898000" lon="120.4130800">
+      <ele>716.00000</ele>
+      <time>2010-01-01T00:16:55Z</time>
+    </rtept>
+    <rtept lat="14.68873000" lon="120.4131200">
+      <ele>709.00000</ele>
+      <time>2010-01-01T00:17:05Z</time>
+    </rtept>
+    <rtept lat="14.68846000" lon="120.4132200">
+      <ele>703.00000</ele>
+      <time>2010-01-01T00:17:17Z</time>
+    </rtept>
+    <rtept lat="14.68824000" lon="120.4133100">
+      <ele>699.00000</ele>
+      <time>2010-01-01T00:17:26Z</time>
+    </rtept>
+    <rtept lat="14.68806000" lon="120.4133100">
+      <ele>697.00000</ele>
+      <time>2010-01-01T00:17:34Z</time>
+    </rtept>
+    <rtept lat="14.68785000" lon="120.4134100">
+      <ele>694.00000</ele>
+      <time>2010-01-01T00:17:43Z</time>
+    </rtept>
+    <rtept lat="14.68779000" lon="120.4136100">
+      <ele>693.00000</ele>
+      <time>2010-01-01T00:17:51Z</time>
+    </rtept>
+    <rtept lat="14.68764000" lon="120.4137700">
+      <ele>687.00000</ele>
+      <time>2010-01-01T00:18:00Z</time>
+    </rtept>
+    <rtept lat="14.68741000" lon="120.4138300">
+      <ele>682.00000</ele>
+      <time>2010-01-01T00:18:09Z</time>
+    </rtept>
+    <rtept lat="14.68729000" lon="120.4138300">
+      <ele>680.00000</ele>
+      <time>2010-01-01T00:18:14Z</time>
+    </rtept>
+    <rtept lat="14.68722000" lon="120.4137800">
+      <ele>680.00000</ele>
+      <time>2010-01-01T00:18:17Z</time>
+    </rtept>
+    <rtept lat="14.68707000" lon="120.4136900">
+      <ele>679.00000</ele>
+      <time>2010-01-01T00:18:24Z</time>
+    </rtept>
+    <rtept lat="14.68686000" lon="120.4137700">
+      <ele>674.00000</ele>
+      <time>2010-01-01T00:18:33Z</time>
+    </rtept>
+    <rtept lat="14.68676000" lon="120.4137700">
+      <ele>672.00000</ele>
+      <time>2010-01-01T00:18:37Z</time>
+    </rtept>
+    <rtept lat="14.68663000" lon="120.4137300">
+      <ele>670.00000</ele>
+      <time>2010-01-01T00:18:43Z</time>
+    </rtept>
+    <rtept lat="14.68647000" lon="120.4138400">
+      <ele>664.00000</ele>
+      <time>2010-01-01T00:18:50Z</time>
+    </rtept>
+    <rtept lat="14.68642000" lon="120.4139200">
+      <ele>663.00000</ele>
+      <time>2010-01-01T00:18:54Z</time>
+    </rtept>
+    <rtept lat="14.68632000" lon="120.4141200">
+      <ele>660.00000</ele>
+      <time>2010-01-01T00:19:03Z</time>
+    </rtept>
+    <rtept lat="14.68612000" lon="120.4142400">
+      <ele>654.00000</ele>
+      <time>2010-01-01T00:19:12Z</time>
+    </rtept>
+    <rtept lat="14.68602000" lon="120.4144000">
+      <ele>649.00000</ele>
+      <time>2010-01-01T00:19:19Z</time>
+    </rtept>
+    <rtept lat="14.68592000" lon="120.4145200">
+      <ele>646.00000</ele>
+      <time>2010-01-01T00:19:25Z</time>
+    </rtept>
+    <rtept lat="14.68567000" lon="120.4145800">
+      <ele>647.00000</ele>
+      <time>2010-01-01T00:19:36Z</time>
+    </rtept>
+    <rtept lat="14.68556000" lon="120.4146800">
+      <ele>648.00000</ele>
+      <time>2010-01-01T00:19:42Z</time>
+    </rtept>
+    <rtept lat="14.68537000" lon="120.4147600">
+      <ele>650.00000</ele>
+      <time>2010-01-01T00:19:50Z</time>
+    </rtept>
+    <rtept lat="14.68522000" lon="120.4147600">
+      <ele>650.00000</ele>
+      <time>2010-01-01T00:19:56Z</time>
+    </rtept>
+    <rtept lat="14.68501000" lon="120.4147000">
+      <ele>645.00000</ele>
+      <time>2010-01-01T00:20:05Z</time>
+    </rtept>
+    <rtept lat="14.68484000" lon="120.4146800">
+      <ele>640.00000</ele>
+      <time>2010-01-01T00:20:11Z</time>
+    </rtept>
+    <rtept lat="14.68463000" lon="120.4148100">
+      <ele>636.00000</ele>
+      <time>2010-01-01T00:20:21Z</time>
+    </rtept>
+    <rtept lat="14.68448000" lon="120.4147400">
+      <ele>633.00000</ele>
+      <time>2010-01-01T00:20:28Z</time>
+    </rtept>
+    <rtept lat="14.68439000" lon="120.4145200">
+      <ele>627.00000</ele>
+      <time>2010-01-01T00:20:37Z</time>
+    </rtept>
+    <rtept lat="14.68410000" lon="120.4146300">
+      <ele>624.00000</ele>
+      <time>2010-01-01T00:20:49Z</time>
+    </rtept>
+    <rtept lat="14.68400000" lon="120.4148900">
+      <ele>630.00000</ele>
+      <time>2010-01-01T00:21:00Z</time>
+    </rtept>
+    <rtept lat="14.68383000" lon="120.4149900">
+      <ele>630.00000</ele>
+      <time>2010-01-01T00:21:08Z</time>
+    </rtept>
+    <rtept lat="14.68375000" lon="120.4151900">
+      <ele>629.00000</ele>
+      <time>2010-01-01T00:21:16Z</time>
+    </rtept>
+    <rtept lat="14.68361000" lon="120.4153100">
+      <ele>627.00000</ele>
+      <time>2010-01-01T00:21:24Z</time>
+    </rtept>
+    <rtept lat="14.68338000" lon="120.4153000">
+      <ele>620.00000</ele>
+      <time>2010-01-01T00:21:33Z</time>
+    </rtept>
+    <rtept lat="14.68323000" lon="120.4151900">
+      <ele>618.00000</ele>
+      <time>2010-01-01T00:21:40Z</time>
+    </rtept>
+    <rtept lat="14.68307000" lon="120.4150900">
+      <ele>619.00000</ele>
+      <time>2010-01-01T00:21:48Z</time>
+    </rtept>
+    <rtept lat="14.68293000" lon="120.4150000">
+      <ele>624.00000</ele>
+      <time>2010-01-01T00:21:54Z</time>
+    </rtept>
+    <rtept lat="14.68276000" lon="120.4148700">
+      <ele>630.00000</ele>
+      <time>2010-01-01T00:22:03Z</time>
+    </rtept>
+    <rtept lat="14.68265000" lon="120.4147300">
+      <ele>633.00000</ele>
+      <time>2010-01-01T00:22:10Z</time>
+    </rtept>
+    <rtept lat="14.68254000" lon="120.4146000">
+      <ele>634.00000</ele>
+      <time>2010-01-01T00:22:17Z</time>
+    </rtept>
+    <rtept lat="14.68240000" lon="120.4144000">
+      <ele>634.00000</ele>
+      <time>2010-01-01T00:22:26Z</time>
+    </rtept>
+    <rtept lat="14.68225000" lon="120.4141300">
+      <ele>630.00000</ele>
+      <time>2010-01-01T00:22:38Z</time>
+    </rtept>
+    <rtept lat="14.68202000" lon="120.4141000">
+      <ele>628.00000</ele>
+      <time>2010-01-01T00:22:47Z</time>
+    </rtept>
+    <rtept lat="14.68184000" lon="120.4141200">
+      <ele>628.00000</ele>
+      <time>2010-01-01T00:22:55Z</time>
+    </rtept>
+    <rtept lat="14.68154000" lon="120.4144300">
+      <ele>628.00000</ele>
+      <time>2010-01-01T00:23:12Z</time>
+    </rtept>
+    <rtept lat="14.68144000" lon="120.4144300">
+      <ele>625.00000</ele>
+      <time>2010-01-01T00:23:16Z</time>
+    </rtept>
+    <rtept lat="14.68126000" lon="120.4144800">
+      <ele>619.00000</ele>
+      <time>2010-01-01T00:23:23Z</time>
+    </rtept>
+    <rtept lat="14.68117000" lon="120.4146300">
+      <ele>614.00000</ele>
+      <time>2010-01-01T00:23:30Z</time>
+    </rtept>
+    <rtept lat="14.68105000" lon="120.4147300">
+      <ele>611.00000</ele>
+      <time>2010-01-01T00:23:36Z</time>
+    </rtept>
+    <rtept lat="14.68081000" lon="120.4148100">
+      <ele>611.00000</ele>
+      <time>2010-01-01T00:23:46Z</time>
+    </rtept>
+    <rtept lat="14.68049000" lon="120.4152400">
+      <ele>608.00000</ele>
+      <time>2010-01-01T00:24:07Z</time>
+    </rtept>
+    <rtept lat="14.68019000" lon="120.4154700">
+      <ele>600.00000</ele>
+      <time>2010-01-01T00:24:22Z</time>
+    </rtept>
+    <rtept lat="14.67993000" lon="120.4157900">
+      <ele>590.00000</ele>
+      <time>2010-01-01T00:24:38Z</time>
+    </rtept>
+    <rtept lat="14.67965000" lon="120.4160000">
+      <ele>586.00000</ele>
+      <time>2010-01-01T00:24:52Z</time>
+    </rtept>
+    <rtept lat="14.67941000" lon="120.4161800">
+      <ele>579.00000</ele>
+      <time>2010-01-01T00:25:04Z</time>
+    </rtept>
+    <rtept lat="14.67920000" lon="120.4161200">
+      <ele>576.00000</ele>
+      <time>2010-01-01T00:25:13Z</time>
+    </rtept>
+    <rtept lat="14.67897000" lon="120.4161400">
+      <ele>574.00000</ele>
+      <time>2010-01-01T00:25:22Z</time>
+    </rtept>
+    <rtept lat="14.67879000" lon="120.4162700">
+      <ele>571.00000</ele>
+      <time>2010-01-01T00:25:31Z</time>
+    </rtept>
+    <rtept lat="14.67863000" lon="120.4163300">
+      <ele>569.00000</ele>
+      <time>2010-01-01T00:25:38Z</time>
+    </rtept>
+    <rtept lat="14.67879000" lon="120.4162700">
+      <ele>571.00000</ele>
+      <time>2010-01-01T00:25:44Z</time>
+    </rtept>
+    <rtept lat="14.67897000" lon="120.4161400">
+      <ele>574.00000</ele>
+      <time>2010-01-01T00:25:53Z</time>
+    </rtept>
+    <rtept lat="14.67920000" lon="120.4161200">
+      <ele>576.00000</ele>
+      <time>2010-01-01T00:26:02Z</time>
+    </rtept>
+    <rtept lat="14.67941000" lon="120.4161800">
+      <ele>579.00000</ele>
+      <time>2010-01-01T00:26:11Z</time>
+    </rtept>
+    <rtept lat="14.67965000" lon="120.4160000">
+      <ele>586.00000</ele>
+      <time>2010-01-01T00:26:23Z</time>
+    </rtept>
+    <rtept lat="14.67993000" lon="120.4157900">
+      <ele>590.00000</ele>
+      <time>2010-01-01T00:26:37Z</time>
+    </rtept>
+    <rtept lat="14.68019000" lon="120.4154700">
+      <ele>600.00000</ele>
+      <time>2010-01-01T00:26:53Z</time>
+    </rtept>
+    <rtept lat="14.68049000" lon="120.4152400">
+      <ele>608.00000</ele>
+      <time>2010-01-01T00:27:08Z</time>
+    </rtept>
+    <rtept lat="14.68081000" lon="120.4148100">
+      <ele>611.00000</ele>
+      <time>2010-01-01T00:27:29Z</time>
+    </rtept>
+    <rtept lat="14.68105000" lon="120.4147300">
+      <ele>611.00000</ele>
+      <time>2010-01-01T00:27:39Z</time>
+    </rtept>
+    <rtept lat="14.68117000" lon="120.4146300">
+      <ele>614.00000</ele>
+      <time>2010-01-01T00:27:45Z</time>
+    </rtept>
+    <rtept lat="14.68126000" lon="120.4144800">
+      <ele>619.00000</ele>
+      <time>2010-01-01T00:27:52Z</time>
+    </rtept>
+    <rtept lat="14.68144000" lon="120.4144300">
+      <ele>625.00000</ele>
+      <time>2010-01-01T00:28:00Z</time>
+    </rtept>
+    <rtept lat="14.68154000" lon="120.4144300">
+      <ele>628.00000</ele>
+      <time>2010-01-01T00:28:04Z</time>
+    </rtept>
+    <rtept lat="14.68184000" lon="120.4141200">
+      <ele>628.00000</ele>
+      <time>2010-01-01T00:28:21Z</time>
+    </rtept>
+    <rtept lat="14.68202000" lon="120.4141000">
+      <ele>628.00000</ele>
+      <time>2010-01-01T00:28:28Z</time>
+    </rtept>
+    <rtept lat="14.68225000" lon="120.4141300">
+      <ele>630.00000</ele>
+      <time>2010-01-01T00:28:37Z</time>
+    </rtept>
+    <rtept lat="14.68240000" lon="120.4144000">
+      <ele>634.00000</ele>
+      <time>2010-01-01T00:28:49Z</time>
+    </rtept>
+    <rtept lat="14.68254000" lon="120.4146000">
+      <ele>634.00000</ele>
+      <time>2010-01-01T00:28:59Z</time>
+    </rtept>
+    <rtept lat="14.68265000" lon="120.4147300">
+      <ele>633.00000</ele>
+      <time>2010-01-01T00:29:05Z</time>
+    </rtept>
+    <rtept lat="14.68276000" lon="120.4148700">
+      <ele>630.00000</ele>
+      <time>2010-01-01T00:29:12Z</time>
+    </rtept>
+    <rtept lat="14.68293000" lon="120.4150000">
+      <ele>624.00000</ele>
+      <time>2010-01-01T00:29:21Z</time>
+    </rtept>
+    <rtept lat="14.68307000" lon="120.4150900">
+      <ele>619.00000</ele>
+      <time>2010-01-01T00:29:27Z</time>
+    </rtept>
+    <rtept lat="14.68323000" lon="120.4151900">
+      <ele>618.00000</ele>
+      <time>2010-01-01T00:29:35Z</time>
+    </rtept>
+    <rtept lat="14.68338000" lon="120.4153000">
+      <ele>620.00000</ele>
+      <time>2010-01-01T00:29:42Z</time>
+    </rtept>
+    <rtept lat="14.68361000" lon="120.4153100">
+      <ele>627.00000</ele>
+      <time>2010-01-01T00:29:52Z</time>
+    </rtept>
+    <rtept lat="14.68375000" lon="120.4151900">
+      <ele>629.00000</ele>
+      <time>2010-01-01T00:29:59Z</time>
+    </rtept>
+    <rtept lat="14.68383000" lon="120.4149900">
+      <ele>630.00000</ele>
+      <time>2010-01-01T00:30:07Z</time>
+    </rtept>
+    <rtept lat="14.68400000" lon="120.4148900">
+      <ele>630.00000</ele>
+      <time>2010-01-01T00:30:15Z</time>
+    </rtept>
+    <rtept lat="14.68410000" lon="120.4146300">
+      <ele>624.00000</ele>
+      <time>2010-01-01T00:30:26Z</time>
+    </rtept>
+    <rtept lat="14.68439000" lon="120.4145200">
+      <ele>627.00000</ele>
+      <time>2010-01-01T00:30:38Z</time>
+    </rtept>
+    <rtept lat="14.68448000" lon="120.4147400">
+      <ele>633.00000</ele>
+      <time>2010-01-01T00:30:47Z</time>
+    </rtept>
+    <rtept lat="14.68463000" lon="120.4148100">
+      <ele>636.00000</ele>
+      <time>2010-01-01T00:30:54Z</time>
+    </rtept>
+    <rtept lat="14.68484000" lon="120.4146800">
+      <ele>640.00000</ele>
+      <time>2010-01-01T00:31:04Z</time>
+    </rtept>
+    <rtept lat="14.68501000" lon="120.4147000">
+      <ele>645.00000</ele>
+      <time>2010-01-01T00:31:11Z</time>
+    </rtept>
+    <rtept lat="14.68522000" lon="120.4147600">
+      <ele>650.00000</ele>
+      <time>2010-01-01T00:31:19Z</time>
+    </rtept>
+    <rtept lat="14.68537000" lon="120.4147600">
+      <ele>650.00000</ele>
+      <time>2010-01-01T00:31:25Z</time>
+    </rtept>
+    <rtept lat="14.68556000" lon="120.4146800">
+      <ele>648.00000</ele>
+      <time>2010-01-01T00:31:34Z</time>
+    </rtept>
+    <rtept lat="14.68567000" lon="120.4145800">
+      <ele>647.00000</ele>
+      <time>2010-01-01T00:31:40Z</time>
+    </rtept>
+    <rtept lat="14.68592000" lon="120.4145200">
+      <ele>646.00000</ele>
+      <time>2010-01-01T00:31:50Z</time>
+    </rtept>
+    <rtept lat="14.68602000" lon="120.4144000">
+      <ele>649.00000</ele>
+      <time>2010-01-01T00:31:56Z</time>
+    </rtept>
+    <rtept lat="14.68612000" lon="120.4142400">
+      <ele>654.00000</ele>
+      <time>2010-01-01T00:32:03Z</time>
+    </rtept>
+    <rtept lat="14.68632000" lon="120.4141200">
+      <ele>660.00000</ele>
+      <time>2010-01-01T00:32:13Z</time>
+    </rtept>
+    <rtept lat="14.68642000" lon="120.4139200">
+      <ele>663.00000</ele>
+      <time>2010-01-01T00:32:21Z</time>
+    </rtept>
+    <rtept lat="14.68647000" lon="120.4138400">
+      <ele>664.00000</ele>
+      <time>2010-01-01T00:32:25Z</time>
+    </rtept>
+    <rtept lat="14.68663000" lon="120.4137300">
+      <ele>670.00000</ele>
+      <time>2010-01-01T00:32:33Z</time>
+    </rtept>
+    <rtept lat="14.68676000" lon="120.4137700">
+      <ele>672.00000</ele>
+      <time>2010-01-01T00:32:38Z</time>
+    </rtept>
+    <rtept lat="14.68686000" lon="120.4137700">
+      <ele>674.00000</ele>
+      <time>2010-01-01T00:32:42Z</time>
+    </rtept>
+    <rtept lat="14.68707000" lon="120.4136900">
+      <ele>679.00000</ele>
+      <time>2010-01-01T00:32:51Z</time>
+    </rtept>
+    <rtept lat="14.68722000" lon="120.4137800">
+      <ele>680.00000</ele>
+      <time>2010-01-01T00:32:58Z</time>
+    </rtept>
+    <rtept lat="14.68729000" lon="120.4138300">
+      <ele>680.00000</ele>
+      <time>2010-01-01T00:33:01Z</time>
+    </rtept>
+    <rtept lat="14.68741000" lon="120.4138300">
+      <ele>682.00000</ele>
+      <time>2010-01-01T00:33:06Z</time>
+    </rtept>
+    <rtept lat="14.68764000" lon="120.4137700">
+      <ele>687.00000</ele>
+      <time>2010-01-01T00:33:16Z</time>
+    </rtept>
+    <rtept lat="14.68779000" lon="120.4136100">
+      <ele>693.00000</ele>
+      <time>2010-01-01T00:33:24Z</time>
+    </rtept>
+    <rtept lat="14.68785000" lon="120.4134100">
+      <ele>694.00000</ele>
+      <time>2010-01-01T00:33:32Z</time>
+    </rtept>
+    <rtept lat="14.68806000" lon="120.4133100">
+      <ele>697.00000</ele>
+      <time>2010-01-01T00:33:42Z</time>
+    </rtept>
+    <rtept lat="14.68824000" lon="120.4133100">
+      <ele>699.00000</ele>
+      <time>2010-01-01T00:33:49Z</time>
+    </rtept>
+    <rtept lat="14.68846000" lon="120.4132200">
+      <ele>703.00000</ele>
+      <time>2010-01-01T00:33:58Z</time>
+    </rtept>
+    <rtept lat="14.68873000" lon="120.4131200">
+      <ele>709.00000</ele>
+      <time>2010-01-01T00:34:10Z</time>
+    </rtept>
+    <rtept lat="14.68898000" lon="120.4130800">
+      <ele>716.00000</ele>
+      <time>2010-01-01T00:34:20Z</time>
+    </rtept>
+    <rtept lat="14.68917000" lon="120.4129500">
+      <ele>722.00000</ele>
+      <time>2010-01-01T00:34:29Z</time>
+    </rtept>
+    <rtept lat="14.68928000" lon="120.4128400">
+      <ele>726.00000</ele>
+      <time>2010-01-01T00:34:35Z</time>
+    </rtept>
+    <rtept lat="14.68961000" lon="120.4127100">
+      <ele>735.00000</ele>
+      <time>2010-01-01T00:34:49Z</time>
+    </rtept>
+    <rtept lat="14.68982000" lon="120.4126600">
+      <ele>739.00000</ele>
+      <time>2010-01-01T00:34:58Z</time>
+    </rtept>
+    <rtept lat="14.68999000" lon="120.4125200">
+      <ele>742.00000</ele>
+      <time>2010-01-01T00:35:07Z</time>
+    </rtept>
+    <rtept lat="14.69013000" lon="120.4124700">
+      <ele>743.00000</ele>
+      <time>2010-01-01T00:35:13Z</time>
+    </rtept>
+    <rtept lat="14.69042000" lon="120.4122800">
+      <ele>747.00000</ele>
+      <time>2010-01-01T00:35:26Z</time>
+    </rtept>
+    <rtept lat="14.69061000" lon="120.4121900">
+      <ele>751.00000</ele>
+      <time>2010-01-01T00:35:35Z</time>
+    </rtept>
+    <rtept lat="14.69079000" lon="120.4120900">
+      <ele>757.00000</ele>
+      <time>2010-01-01T00:35:43Z</time>
+    </rtept>
+    <rtept lat="14.69093000" lon="120.4120100">
+      <ele>759.00000</ele>
+      <time>2010-01-01T00:35:49Z</time>
+    </rtept>
+    <rtept lat="14.69097000" lon="120.4119200">
+      <ele>761.00000</ele>
+      <time>2010-01-01T00:35:53Z</time>
+    </rtept>
+    <rtept lat="14.69097000" lon="120.4118400">
+      <ele>762.00000</ele>
+      <time>2010-01-01T00:35:56Z</time>
+    </rtept>
+    <rtept lat="14.69103000" lon="120.4117200">
+      <ele>765.00000</ele>
+      <time>2010-01-01T00:36:01Z</time>
+    </rtept>
+    <rtept lat="14.69115000" lon="120.4115600">
+      <ele>770.00000</ele>
+      <time>2010-01-01T00:36:09Z</time>
+    </rtept>
+    <rtept lat="14.69126000" lon="120.4114400">
+      <ele>773.00000</ele>
+      <time>2010-01-01T00:36:16Z</time>
+    </rtept>
+    <rtept lat="14.69138000" lon="120.4113700">
+      <ele>776.00000</ele>
+      <time>2010-01-01T00:36:21Z</time>
+    </rtept>
+    <rtept lat="14.69146000" lon="120.4114300">
+      <ele>775.00000</ele>
+      <time>2010-01-01T00:36:25Z</time>
+    </rtept>
+    <rtept lat="14.69143000" lon="120.4115600">
+      <ele>772.00000</ele>
+      <time>2010-01-01T00:36:30Z</time>
+    </rtept>
+    <rtept lat="14.69146000" lon="120.4116400">
+      <ele>771.00000</ele>
+      <time>2010-01-01T00:36:34Z</time>
+    </rtept>
+    <rtept lat="14.69159000" lon="120.4116000">
+      <ele>772.00000</ele>
+      <time>2010-01-01T00:36:39Z</time>
+    </rtept>
+    <rtept lat="14.69168000" lon="120.4115300">
+      <ele>773.00000</ele>
+      <time>2010-01-01T00:36:44Z</time>
+    </rtept>
+    <rtept lat="14.69174000" lon="120.4114500">
+      <ele>776.00000</ele>
+      <time>2010-01-01T00:36:48Z</time>
+    </rtept>
+    <rtept lat="14.69188000" lon="120.4113200">
+      <ele>780.00000</ele>
+      <time>2010-01-01T00:36:55Z</time>
+    </rtept>
+    <rtept lat="14.69200000" lon="120.4112000">
+      <ele>783.00000</ele>
+      <time>2010-01-01T00:37:02Z</time>
+    </rtept>
+    <rtept lat="14.69210000" lon="120.4110400">
+      <ele>786.00000</ele>
+      <time>2010-01-01T00:37:09Z</time>
+    </rtept>
+    <rtept lat="14.69222000" lon="120.4109900">
+      <ele>787.00000</ele>
+      <time>2010-01-01T00:37:14Z</time>
+    </rtept>
+    <rtept lat="14.69229000" lon="120.4108700">
+      <ele>791.00000</ele>
+      <time>2010-01-01T00:37:20Z</time>
+    </rtept>
+    <rtept lat="14.69238000" lon="120.4107200">
+      <ele>796.00000</ele>
+      <time>2010-01-01T00:37:27Z</time>
+    </rtept>
+    <rtept lat="14.69245000" lon="120.4105900">
+      <ele>798.00000</ele>
+      <time>2010-01-01T00:37:32Z</time>
+    </rtept>
+    <rtept lat="14.69248000" lon="120.4104200">
+      <ele>797.00000</ele>
+      <time>2010-01-01T00:37:39Z</time>
+    </rtept>
+    <rtept lat="14.69254000" lon="120.4103600">
+      <ele>797.00000</ele>
+      <time>2010-01-01T00:37:42Z</time>
+    </rtept>
+    <rtept lat="14.69269000" lon="120.4105300">
+      <ele>802.00000</ele>
+      <time>2010-01-01T00:37:51Z</time>
+    </rtept>
+    <rtept lat="14.69276000" lon="120.4105000">
+      <ele>803.00000</ele>
+      <time>2010-01-01T00:37:54Z</time>
+    </rtept>
+    <rtept lat="14.69294000" lon="120.4104600">
+      <ele>808.00000</ele>
+      <time>2010-01-01T00:38:02Z</time>
+    </rtept>
+    <rtept lat="14.69310000" lon="120.4105900">
+      <ele>815.00000</ele>
+      <time>2010-01-01T00:38:10Z</time>
+    </rtept>
+    <rtept lat="14.69323000" lon="120.4108300">
+      <ele>820.00000</ele>
+      <time>2010-01-01T00:38:20Z</time>
+    </rtept>
+    <rtept lat="14.69340000" lon="120.4110200">
+      <ele>820.00000</ele>
+      <time>2010-01-01T00:38:31Z</time>
+    </rtept>
+    <rtept lat="14.69349000" lon="120.4111100">
+      <ele>821.00000</ele>
+      <time>2010-01-01T00:38:36Z</time>
+    </rtept>
+    <rtept lat="14.69361000" lon="120.4112000">
+      <ele>824.00000</ele>
+      <time>2010-01-01T00:38:41Z</time>
+    </rtept>
+    <rtept lat="14.69375000" lon="120.4112300">
+      <ele>826.00000</ele>
+      <time>2010-01-01T00:38:47Z</time>
+    </rtept>
+    <rtept lat="14.69390000" lon="120.4111700">
+      <ele>829.00000</ele>
+      <time>2010-01-01T00:38:54Z</time>
+    </rtept>
+    <rtept lat="14.69408000" lon="120.4111600">
+      <ele>831.00000</ele>
+      <time>2010-01-01T00:39:01Z</time>
+    </rtept>
+    <rtept lat="14.69439000" lon="120.4112100">
+      <ele>830.00000</ele>
+      <time>2010-01-01T00:39:13Z</time>
+    </rtept>
+    <rtept lat="14.69454000" lon="120.4112700">
+      <ele>831.00000</ele>
+      <time>2010-01-01T00:39:20Z</time>
+    </rtept>
+    <rtept lat="14.69478000" lon="120.4113700">
+      <ele>834.00000</ele>
+      <time>2010-01-01T00:39:30Z</time>
+    </rtept>
+    <rtept lat="14.69503000" lon="120.4114200">
+      <ele>837.00000</ele>
+      <time>2010-01-01T00:39:40Z</time>
+    </rtept>
+    <rtept lat="14.69524000" lon="120.4114400">
+      <ele>839.00000</ele>
+      <time>2010-01-01T00:39:49Z</time>
+    </rtept>
+    <rtept lat="14.69546000" lon="120.4114500">
+      <ele>842.00000</ele>
+      <time>2010-01-01T00:39:58Z</time>
+    </rtept>
+    <rtept lat="14.69566000" lon="120.4115300">
+      <ele>843.00000</ele>
+      <time>2010-01-01T00:40:06Z</time>
+    </rtept>
+    <rtept lat="14.69588000" lon="120.4116300">
+      <ele>845.00000</ele>
+      <time>2010-01-01T00:40:16Z</time>
+    </rtept>
+    <rtept lat="14.69615000" lon="120.4117500">
+      <ele>849.00000</ele>
+      <time>2010-01-01T00:40:28Z</time>
+    </rtept>
+    <rtept lat="14.69641000" lon="120.4117200">
+      <ele>854.00000</ele>
+      <time>2010-01-01T00:40:38Z</time>
+    </rtept>
+    <rtept lat="14.69667000" lon="120.4116500">
+      <ele>857.00000</ele>
+      <time>2010-01-01T00:40:49Z</time>
+    </rtept>
+    <rtept lat="14.69696000" lon="120.4115600">
+      <ele>860.00000</ele>
+      <time>2010-01-01T00:41:01Z</time>
+    </rtept>
+    <rtept lat="14.69707000" lon="120.4115000">
+      <ele>861.00000</ele>
+      <time>2010-01-01T00:41:06Z</time>
+    </rtept>
+    <rtept lat="14.69716000" lon="120.4113500">
+      <ele>862.00000</ele>
+      <time>2010-01-01T00:41:13Z</time>
+    </rtept>
+    <rtept lat="14.69726000" lon="120.4112400">
+      <ele>860.00000</ele>
+      <time>2010-01-01T00:41:19Z</time>
+    </rtept>
+    <rtept lat="14.69727000" lon="120.4110700">
+      <ele>857.00000</ele>
+      <time>2010-01-01T00:41:25Z</time>
+    </rtept>
+    <rtept lat="14.69729000" lon="120.4108400">
+      <ele>852.00000</ele>
+      <time>2010-01-01T00:41:34Z</time>
+    </rtept>
+    <rtept lat="14.69746000" lon="120.4105400">
+      <ele>854.00000</ele>
+      <time>2010-01-01T00:41:48Z</time>
+    </rtept>
+    <rtept lat="14.69759000" lon="120.4105300">
+      <ele>856.00000</ele>
+      <time>2010-01-01T00:41:53Z</time>
+    </rtept>
+    <rtept lat="14.69764000" lon="120.4105200">
+      <ele>857.00000</ele>
+      <time>2010-01-01T00:41:55Z</time>
+    </rtept>
+    <rtept lat="14.69772000" lon="120.4104600">
+      <ele>860.00000</ele>
+      <time>2010-01-01T00:41:59Z</time>
+    </rtept>
+    <rtept lat="14.69775000" lon="120.4102000">
+      <ele>869.00000</ele>
+      <time>2010-01-01T00:42:09Z</time>
+    </rtept>
+    <rtept lat="14.69795000" lon="120.4102000">
+      <ele>872.00000</ele>
+      <time>2010-01-01T00:42:17Z</time>
+    </rtept>
+    <rtept lat="14.69809000" lon="120.4102500">
+      <ele>872.00000</ele>
+      <time>2010-01-01T00:42:23Z</time>
+    </rtept>
+    <rtept lat="14.69827000" lon="120.4101900">
+      <ele>878.00000</ele>
+      <time>2010-01-01T00:42:30Z</time>
+    </rtept>
+    <rtept lat="14.69839000" lon="120.4102400">
+      <ele>877.00000</ele>
+      <time>2010-01-01T00:42:36Z</time>
+    </rtept>
+    <rtept lat="14.69854000" lon="120.4102700">
+      <ele>878.00000</ele>
+      <time>2010-01-01T00:42:42Z</time>
+    </rtept>
+    <rtept lat="14.69858000" lon="120.4102800">
+      <ele>878.00000</ele>
+      <time>2010-01-01T00:42:43Z</time>
+    </rtept>
+    <rtept lat="14.69872000" lon="120.4102800">
+      <ele>880.00000</ele>
+      <time>2010-01-01T00:42:49Z</time>
+    </rtept>
+    <rtept lat="14.69885000" lon="120.4102500">
+      <ele>882.00000</ele>
+      <time>2010-01-01T00:42:54Z</time>
+    </rtept>
+    <rtept lat="14.69903000" lon="120.4102000">
+      <ele>887.00000</ele>
+      <time>2010-01-01T00:43:02Z</time>
+    </rtept>
+    <rtept lat="14.69914000" lon="120.4100300">
+      <ele>895.00000</ele>
+      <time>2010-01-01T00:43:10Z</time>
+    </rtept>
+    <rtept lat="14.69927000" lon="120.4098400">
+      <ele>908.00000</ele>
+      <time>2010-01-01T00:43:19Z</time>
+    </rtept>
+    <rtept lat="14.69935000" lon="120.4098400">
+      <ele>909.00000</ele>
+      <time>2010-01-01T00:43:22Z</time>
+    </rtept>
+    <rtept lat="14.69954000" lon="120.4101700">
+      <ele>899.00000</ele>
+      <time>2010-01-01T00:43:37Z</time>
+    </rtept>
+    <rtept lat="14.69963000" lon="120.4101800">
+      <ele>901.00000</ele>
+      <time>2010-01-01T00:43:40Z</time>
+    </rtept>
+    <rtept lat="14.69974000" lon="120.4100300">
+      <ele>911.00000</ele>
+      <time>2010-01-01T00:43:48Z</time>
+    </rtept>
+    <rtept lat="14.69981000" lon="120.4098800">
+      <ele>919.00000</ele>
+      <time>2010-01-01T00:43:54Z</time>
+    </rtept>
+    <rtept lat="14.69983000" lon="120.4097800">
+      <ele>924.00000</ele>
+      <time>2010-01-01T00:43:58Z</time>
+    </rtept>
+    <rtept lat="14.69988000" lon="120.4096500">
+      <ele>930.00000</ele>
+      <time>2010-01-01T00:44:04Z</time>
+    </rtept>
+    <rtept lat="14.70011000" lon="120.4090300">
+      <ele>957.00000</ele>
+      <time>2010-01-01T00:44:29Z</time>
+    </rtept>
+    <rtept lat="14.70016000" lon="120.4085400">
+      <ele>966.00000</ele>
+      <time>2010-01-01T00:44:48Z</time>
+    </rtept>
+    <rtept lat="14.70021000" lon="120.4081900">
+      <ele>979.00000</ele>
+      <time>2010-01-01T00:45:02Z</time>
+    </rtept>
+    <rtept lat="14.70039000" lon="120.4077500">
+      <ele>991.00000</ele>
+      <time>2010-01-01T00:45:21Z</time>
+    </rtept>
+    <rtept lat="14.70056000" lon="120.4073900">
+      <ele>994.00000</ele>
+      <time>2010-01-01T00:45:36Z</time>
+    </rtept>
+    <rtept lat="14.70075000" lon="120.4067900">
+      <ele>981.00000</ele>
+      <time>2010-01-01T00:46:00Z</time>
+    </rtept>
+    <rtept lat="14.70090000" lon="120.4064400">
+      <ele>976.00000</ele>
+      <time>2010-01-01T00:46:15Z</time>
+    </rtept>
+    <rtept lat="14.70117000" lon="120.4061200">
+      <ele>993.00000</ele>
+      <time>2010-01-01T00:46:32Z</time>
+    </rtept>
+    <rtept lat="14.70117000" lon="120.4059000">
+      <ele>1008.0000</ele>
+      <time>2010-01-01T00:46:40Z</time>
+    </rtept>
+    <rtept lat="14.70161000" lon="120.4055100">
+      <ele>1054.0000</ele>
+      <time>2010-01-01T00:47:03Z</time>
+    </rtept>
+    <rtept lat="14.70197000" lon="120.4054200">
+      <ele>1066.0000</ele>
+      <time>2010-01-01T00:47:18Z</time>
+    </rtept>
+    <rtept lat="14.70222000" lon="120.4053200">
+      <ele>1059.0000</ele>
+      <time>2010-01-01T00:47:29Z</time>
+    </rtept>
+    <rtept lat="14.70255000" lon="120.4052700">
+      <ele>1040.0000</ele>
+      <time>2010-01-01T00:47:42Z</time>
+    </rtept>
+    <rtept lat="14.70290000" lon="120.4050600">
+      <ele>1040.0000</ele>
+      <time>2010-01-01T00:47:59Z</time>
+    </rtept>
+    <rtept lat="14.70314000" lon="120.4048000">
+      <ele>1040.0000</ele>
+      <time>2010-01-01T00:48:12Z</time>
+    </rtept>
+    <rtept lat="14.70328000" lon="120.4045800">
+      <ele>1034.0000</ele>
+      <time>2010-01-01T00:48:23Z</time>
+    </rtept>
+    <rtept lat="14.70363000" lon="120.4043200">
+      <ele>1033.0000</ele>
+      <time>2010-01-01T00:48:40Z</time>
+    </rtept>
+    <rtept lat="14.70395000" lon="120.4041700">
+      <ele>1030.0000</ele>
+      <time>2010-01-01T00:48:54Z</time>
+    </rtept>
+    <rtept lat="14.70403000" lon="120.4039800">
+      <ele>1034.0000</ele>
+      <time>2010-01-01T00:49:02Z</time>
+    </rtept>
+    <rtept lat="14.70421000" lon="120.4036600">
+      <ele>1034.0000</ele>
+      <time>2010-01-01T00:49:16Z</time>
+    </rtept>
+    <rtept lat="14.70442000" lon="120.4034200">
+      <ele>1028.0000</ele>
+      <time>2010-01-01T00:49:29Z</time>
+    </rtept>
+    <rtept lat="14.70466000" lon="120.4031200">
+      <ele>1028.0000</ele>
+      <time>2010-01-01T00:49:44Z</time>
+    </rtept>
+    <rtept lat="14.70481000" lon="120.4027900">
+      <ele>1048.0000</ele>
+      <time>2010-01-01T00:49:58Z</time>
+    </rtept>
+    <rtept lat="14.70490000" lon="120.4024200">
+      <ele>1066.0000</ele>
+      <time>2010-01-01T00:50:13Z</time>
+    </rtept>
+    <rtept lat="14.70503000" lon="120.4021200">
+      <ele>1078.0000</ele>
+      <time>2010-01-01T00:50:26Z</time>
+    </rtept>
+    <rtept lat="14.70553000" lon="120.4014800">
+      <ele>1095.0000</ele>
+      <time>2010-01-01T00:50:57Z</time>
+    </rtept>
+    <rtept lat="14.70577000" lon="120.4010400">
+      <ele>1092.0000</ele>
+      <time>2010-01-01T00:51:17Z</time>
+    </rtept>
+    <rtept lat="14.70605000" lon="120.4007200">
+      <ele>1072.0000</ele>
+      <time>2010-01-01T00:51:34Z</time>
+    </rtept>
+    <rtept lat="14.70628000" lon="120.4005400">
+      <ele>1060.0000</ele>
+      <time>2010-01-01T00:51:45Z</time>
+    </rtept>
+    <rtept lat="14.70646000" lon="120.4004600">
+      <ele>1053.0000</ele>
+      <time>2010-01-01T00:51:53Z</time>
+    </rtept>
+    <rtept lat="14.70670000" lon="120.4004800">
+      <ele>1051.0000</ele>
+      <time>2010-01-01T00:52:03Z</time>
+    </rtept>
+    <rtept lat="14.70675000" lon="120.4012400">
+      <ele>1031.0000</ele>
+      <time>2010-01-01T00:52:32Z</time>
+    </rtept>
+    <rtept lat="14.70685000" lon="120.4015800">
+      <ele>1005.0000</ele>
+      <time>2010-01-01T00:52:46Z</time>
+    </rtept>
+    <rtept lat="14.70690000" lon="120.4018900">
+      <ele>987.00000</ele>
+      <time>2010-01-01T00:52:58Z</time>
+    </rtept>
+    <rtept lat="14.70697000" lon="120.4020800">
+      <ele>974.00000</ele>
+      <time>2010-01-01T00:53:06Z</time>
+    </rtept>
+    <rtept lat="14.70706000" lon="120.4020600">
+      <ele>977.00000</ele>
+      <time>2010-01-01T00:53:10Z</time>
+    </rtept>
+    <rtept lat="14.70717000" lon="120.4019800">
+      <ele>985.00000</ele>
+      <time>2010-01-01T00:53:15Z</time>
+    </rtept>
+    <rtept lat="14.70734000" lon="120.4019000">
+      <ele>1001.0000</ele>
+      <time>2010-01-01T00:53:23Z</time>
+    </rtept>
+    <rtept lat="14.70751000" lon="120.4019200">
+      <ele>1015.0000</ele>
+      <time>2010-01-01T00:53:29Z</time>
+    </rtept>
+    <rtept lat="14.70779000" lon="120.4017400">
+      <ele>1049.0000</ele>
+      <time>2010-01-01T00:53:43Z</time>
+    </rtept>
+    <rtept lat="14.70798000" lon="120.4015300">
+      <ele>1076.0000</ele>
+      <time>2010-01-01T00:53:54Z</time>
+    </rtept>
+    <rtept lat="14.70812000" lon="120.4014100">
+      <ele>1089.0000</ele>
+      <time>2010-01-01T00:54:01Z</time>
+    </rtept>
+    <rtept lat="14.70831000" lon="120.4012900">
+      <ele>1094.0000</ele>
+      <time>2010-01-01T00:54:10Z</time>
+    </rtept>
+    <rtept lat="14.70855000" lon="120.4012500">
+      <ele>1092.0000</ele>
+      <time>2010-01-01T00:54:20Z</time>
+    </rtept>
+    <rtept lat="14.70873000" lon="120.4013000">
+      <ele>1096.0000</ele>
+      <time>2010-01-01T00:54:27Z</time>
+    </rtept>
+    <rtept lat="14.70891000" lon="120.4015000">
+      <ele>1106.0000</ele>
+      <time>2010-01-01T00:54:38Z</time>
+    </rtept>
+    <rtept lat="14.70906000" lon="120.4017600">
+      <ele>1115.0000</ele>
+      <time>2010-01-01T00:54:49Z</time>
+    </rtept>
+    <rtept lat="14.70925000" lon="120.4019900">
+      <ele>1121.0000</ele>
+      <time>2010-01-01T00:55:01Z</time>
+    </rtept>
+    <rtept lat="14.70947000" lon="120.4022900">
+      <ele>1127.0000</ele>
+      <time>2010-01-01T00:55:16Z</time>
+    </rtept>
+    <rtept lat="14.70961000" lon="120.4024500">
+      <ele>1127.0000</ele>
+      <time>2010-01-01T00:55:24Z</time>
+    </rtept>
+    <rtept lat="14.70977000" lon="120.4025300">
+      <ele>1128.0000</ele>
+      <time>2010-01-01T00:55:31Z</time>
+    </rtept>
+    <rtept lat="14.70988000" lon="120.4024600">
+      <ele>1135.0000</ele>
+      <time>2010-01-01T00:55:36Z</time>
+    </rtept>
+    <rtept lat="14.71001000" lon="120.4023200">
+      <ele>1147.0000</ele>
+      <time>2010-01-01T00:55:44Z</time>
+    </rtept>
+    <rtept lat="14.71015000" lon="120.4022200">
+      <ele>1159.0000</ele>
+      <time>2010-01-01T00:55:51Z</time>
+    </rtept>
+    <rtept lat="14.71033000" lon="120.4021100">
+      <ele>1167.0000</ele>
+      <time>2010-01-01T00:55:59Z</time>
+    </rtept>
+    <rtept lat="14.71045000" lon="120.4021100">
+      <ele>1173.0000</ele>
+      <time>2010-01-01T00:56:04Z</time>
+    </rtept>
+    <rtept lat="14.71058000" lon="120.4021700">
+      <ele>1177.0000</ele>
+      <time>2010-01-01T00:56:10Z</time>
+    </rtept>
+    <rtept lat="14.71068000" lon="120.4022200">
+      <ele>1180.0000</ele>
+      <time>2010-01-01T00:56:14Z</time>
+    </rtept>
+    <rtept lat="14.71071000" lon="120.4021400">
+      <ele>1186.0000</ele>
+      <time>2010-01-01T00:56:17Z</time>
+    </rtept>
+    <rtept lat="14.71089000" lon="120.4021200">
+      <ele>1198.0000</ele>
+      <time>2010-01-01T00:56:25Z</time>
+    </rtept>
+    <rtept lat="14.71104000" lon="120.4020200">
+      <ele>1214.0000</ele>
+      <time>2010-01-01T00:56:32Z</time>
+    </rtept>
+    <rtept lat="14.71120000" lon="120.4019700">
+      <ele>1227.0000</ele>
+      <time>2010-01-01T00:56:38Z</time>
+    </rtept>
+    <rtept lat="14.71138000" lon="120.4018100">
+      <ele>1241.0000</ele>
+      <time>2010-01-01T00:56:48Z</time>
+    </rtept>
+    <rtept lat="14.71140000" lon="120.4017300">
+      <ele>1243.0000</ele>
+      <time>2010-01-01T00:56:51Z</time>
+    </rtept>
+    <rtept lat="14.71160000" lon="120.4015500">
+      <ele>1254.0000</ele>
+      <time>2010-01-01T00:57:02Z</time>
+    </rtept>
+    <rtept lat="14.71165000" lon="120.4013300">
+      <ele>1261.0000</ele>
+      <time>2010-01-01T00:57:10Z</time>
+    </rtept>
+    <rtept lat="14.71157000" lon="120.4012400">
+      <ele>1259.0000</ele>
+      <time>2010-01-01T00:57:15Z</time>
+    </rtept>
+    <rtept lat="14.71165000" lon="120.4010800">
+      <ele>1267.0000</ele>
+      <time>2010-01-01T00:57:22Z</time>
+    </rtept>
+    <rtept lat="14.71178000" lon="120.4011000">
+      <ele>1271.0000</ele>
+      <time>2010-01-01T00:57:27Z</time>
+    </rtept>
+    <rtept lat="14.71187000" lon="120.4010100">
+      <ele>1274.0000</ele>
+      <time>2010-01-01T00:57:32Z</time>
+    </rtept>
+    <rtept lat="14.71194000" lon="120.4007200">
+      <ele>1277.0000</ele>
+      <time>2010-01-01T00:57:44Z</time>
+    </rtept>
+    <rtept lat="14.71182000" lon="120.4004700">
+      <ele>1256.0000</ele>
+      <time>2010-01-01T00:57:55Z</time>
+    </rtept>
+    <rtept lat="14.71169000" lon="120.4002900">
+      <ele>1234.0000</ele>
+      <time>2010-01-01T00:58:04Z</time>
+    </rtept>
+    <rtept lat="14.71162000" lon="120.4001500">
+      <ele>1217.0000</ele>
+      <time>2010-01-01T00:58:10Z</time>
+    </rtept>
+    <rtept lat="14.71159000" lon="120.3999400">
+      <ele>1196.0000</ele>
+      <time>2010-01-01T00:58:18Z</time>
+    </rtept>
+    <rtept lat="14.71158000" lon="120.3997800">
+      <ele>1178.0000</ele>
+      <time>2010-01-01T00:58:24Z</time>
+    </rtept>
+    <rtept lat="14.71171000" lon="120.3997300">
+      <ele>1179.0000</ele>
+      <time>2010-01-01T00:58:30Z</time>
+    </rtept>
+    <rtept lat="14.71167000" lon="120.3995900">
+      <ele>1171.0000</ele>
+      <time>2010-01-01T00:58:35Z</time>
+    </rtept>
+    <rtept lat="14.71161000" lon="120.3993900">
+      <ele>1154.0000</ele>
+      <time>2010-01-01T00:58:43Z</time>
+    </rtept>
+    <rtept lat="14.71152000" lon="120.3992200">
+      <ele>1130.0000</ele>
+      <time>2010-01-01T00:58:51Z</time>
+    </rtept>
+    <rtept lat="14.71152000" lon="120.3988700">
+      <ele>1090.0000</ele>
+      <time>2010-01-01T00:59:04Z</time>
+    </rtept>
+    <rtept lat="14.71159000" lon="120.3986500">
+      <ele>1064.0000</ele>
+      <time>2010-01-01T00:59:13Z</time>
+    </rtept>
+    <rtept lat="14.71189000" lon="120.3982800">
+      <ele>1036.0000</ele>
+      <time>2010-01-01T00:59:32Z</time>
+    </rtept>
+    <rtept lat="14.71212000" lon="120.3981000">
+      <ele>1034.0000</ele>
+      <time>2010-01-01T00:59:44Z</time>
+    </rtept>
+    <rtept lat="14.71216000" lon="120.3977100">
+      <ele>1008.0000</ele>
+      <time>2010-01-01T00:59:59Z</time>
+    </rtept>
+    <rtept lat="14.71208000" lon="120.3972300">
+      <ele>977.00000</ele>
+      <time>2010-01-01T01:00:18Z</time>
+    </rtept>
+    <rtept lat="14.71230000" lon="120.3969500">
+      <ele>974.00000</ele>
+      <time>2010-01-01T01:00:32Z</time>
+    </rtept>
+    <rtept lat="14.71241000" lon="120.3967000">
+      <ele>966.00000</ele>
+      <time>2010-01-01T01:00:42Z</time>
+    </rtept>
+    <rtept lat="14.71233000" lon="120.3963500">
+      <ele>946.00000</ele>
+      <time>2010-01-01T01:00:56Z</time>
+    </rtept>
+    <rtept lat="14.71225000" lon="120.3959200">
+      <ele>922.00000</ele>
+      <time>2010-01-01T01:01:13Z</time>
+    </rtept>
+    <rtept lat="14.71231000" lon="120.3955900">
+      <ele>914.00000</ele>
+      <time>2010-01-01T01:01:26Z</time>
+    </rtept>
+    <rtept lat="14.71248000" lon="120.3953100">
+      <ele>918.00000</ele>
+      <time>2010-01-01T01:01:39Z</time>
+    </rtept>
+    <rtept lat="14.71262000" lon="120.3951600">
+      <ele>915.00000</ele>
+      <time>2010-01-01T01:01:47Z</time>
+    </rtept>
+    <rtept lat="14.71263000" lon="120.3947800">
+      <ele>905.00000</ele>
+      <time>2010-01-01T01:02:02Z</time>
+    </rtept>
+    <rtept lat="14.71259000" lon="120.3945800">
+      <ele>903.00000</ele>
+      <time>2010-01-01T01:02:10Z</time>
+    </rtept>
+    <rtept lat="14.71260000" lon="120.3942900">
+      <ele>902.00000</ele>
+      <time>2010-01-01T01:02:21Z</time>
+    </rtept>
+    <rtept lat="14.71268000" lon="120.3941700">
+      <ele>904.00000</ele>
+      <time>2010-01-01T01:02:27Z</time>
+    </rtept>
+    <rtept lat="14.71279000" lon="120.3938500">
+      <ele>906.00000</ele>
+      <time>2010-01-01T01:02:40Z</time>
+    </rtept>
+    <rtept lat="14.71296000" lon="120.3936500">
+      <ele>905.00000</ele>
+      <time>2010-01-01T01:02:50Z</time>
+    </rtept>
+    <rtept lat="14.71322000" lon="120.3934600">
+      <ele>900.00000</ele>
+      <time>2010-01-01T01:03:03Z</time>
+    </rtept>
+    <rtept lat="14.71380000" lon="120.3930800">
+      <ele>872.00000</ele>
+      <time>2010-01-01T01:03:30Z</time>
+    </rtept>
+    <rtept lat="14.71415000" lon="120.3925800">
+      <ele>859.00000</ele>
+      <time>2010-01-01T01:03:54Z</time>
+    </rtept>
+    <rtept lat="14.71442000" lon="120.3927800">
+      <ele>824.00000</ele>
+      <time>2010-01-01T01:04:07Z</time>
+    </rtept>
+    <rtept lat="14.71476000" lon="120.3936500">
+      <ele>819.00000</ele>
+      <time>2010-01-01T01:04:44Z</time>
+    </rtept>
+    <rtept lat="14.71487000" lon="120.3945300">
+      <ele>869.00000</ele>
+      <time>2010-01-01T01:05:18Z</time>
+    </rtept>
+    <rtept lat="14.71491000" lon="120.3949900">
+      <ele>899.00000</ele>
+      <time>2010-01-01T01:05:36Z</time>
+    </rtept>
+    <rtept lat="14.71493000" lon="120.3961700">
+      <ele>962.00000</ele>
+      <time>2010-01-01T01:06:22Z</time>
+    </rtept>
+    <rtept lat="14.71504000" lon="120.3966300">
+      <ele>972.00000</ele>
+      <time>2010-01-01T01:06:40Z</time>
+    </rtept>
+    <rtept lat="14.71542000" lon="120.3968100">
+      <ele>938.00000</ele>
+      <time>2010-01-01T01:06:57Z</time>
+    </rtept>
+    <rtept lat="14.71578000" lon="120.3969300">
+      <ele>910.00000</ele>
+      <time>2010-01-01T01:07:12Z</time>
+    </rtept>
+    <rtept lat="14.71601000" lon="120.3972100">
+      <ele>905.00000</ele>
+      <time>2010-01-01T01:07:26Z</time>
+    </rtept>
+    <rtept lat="14.71607000" lon="120.3972300">
+      <ele>905.00000</ele>
+      <time>2010-01-01T01:07:29Z</time>
+    </rtept>
+    <rtept lat="14.71612000" lon="120.3972600">
+      <ele>905.00000</ele>
+      <time>2010-01-01T01:07:31Z</time>
+    </rtept>
+    <rtept lat="14.71621000" lon="120.3972900">
+      <ele>906.00000</ele>
+      <time>2010-01-01T01:07:35Z</time>
+    </rtept>
+    <rtept lat="14.71629000" lon="120.3972800">
+      <ele>904.00000</ele>
+      <time>2010-01-01T01:07:38Z</time>
+    </rtept>
+    <rtept lat="14.71640000" lon="120.3973200">
+      <ele>905.00000</ele>
+      <time>2010-01-01T01:07:43Z</time>
+    </rtept>
+    <rtept lat="14.71650000" lon="120.3973700">
+      <ele>905.00000</ele>
+      <time>2010-01-01T01:07:47Z</time>
+    </rtept>
+    <rtept lat="14.71660000" lon="120.3972900">
+      <ele>901.00000</ele>
+      <time>2010-01-01T01:07:52Z</time>
+    </rtept>
+    <rtept lat="14.71666000" lon="120.3972800">
+      <ele>900.00000</ele>
+      <time>2010-01-01T01:07:55Z</time>
+    </rtept>
+    <rtept lat="14.71689000" lon="120.3973300">
+      <ele>900.00000</ele>
+      <time>2010-01-01T01:08:04Z</time>
+    </rtept>
+    <rtept lat="14.71695000" lon="120.3973700">
+      <ele>901.00000</ele>
+      <time>2010-01-01T01:08:07Z</time>
+    </rtept>
+    <rtept lat="14.71703000" lon="120.3974700">
+      <ele>902.00000</ele>
+      <time>2010-01-01T01:08:12Z</time>
+    </rtept>
+    <rtept lat="14.71711000" lon="120.3975300">
+      <ele>903.00000</ele>
+      <time>2010-01-01T01:08:16Z</time>
+    </rtept>
+    <rtept lat="14.71717000" lon="120.3976100">
+      <ele>902.00000</ele>
+      <time>2010-01-01T01:08:20Z</time>
+    </rtept>
+    <rtept lat="14.71722000" lon="120.3976800">
+      <ele>902.00000</ele>
+      <time>2010-01-01T01:08:23Z</time>
+    </rtept>
+    <rtept lat="14.71728000" lon="120.3977600">
+      <ele>902.00000</ele>
+      <time>2010-01-01T01:08:27Z</time>
+    </rtept>
+    <rtept lat="14.71733000" lon="120.3978300">
+      <ele>903.00000</ele>
+      <time>2010-01-01T01:08:30Z</time>
+    </rtept>
+    <rtept lat="14.71738000" lon="120.3980200">
+      <ele>904.00000</ele>
+      <time>2010-01-01T01:08:38Z</time>
+    </rtept>
+    <rtept lat="14.71752000" lon="120.3981900">
+      <ele>905.00000</ele>
+      <time>2010-01-01T01:08:47Z</time>
+    </rtept>
+    <rtept lat="14.71760000" lon="120.3982600">
+      <ele>906.00000</ele>
+      <time>2010-01-01T01:08:51Z</time>
+    </rtept>
+    <rtept lat="14.71767000" lon="120.3983200">
+      <ele>906.00000</ele>
+      <time>2010-01-01T01:08:55Z</time>
+    </rtept>
+    <rtept lat="14.71775000" lon="120.3983900">
+      <ele>906.00000</ele>
+      <time>2010-01-01T01:08:59Z</time>
+    </rtept>
+    <rtept lat="14.71781000" lon="120.3985500">
+      <ele>906.00000</ele>
+      <time>2010-01-01T01:09:05Z</time>
+    </rtept>
+    <rtept lat="14.71789000" lon="120.3986700">
+      <ele>906.00000</ele>
+      <time>2010-01-01T01:09:11Z</time>
+    </rtept>
+    <rtept lat="14.71798000" lon="120.3988300">
+      <ele>906.00000</ele>
+      <time>2010-01-01T01:09:18Z</time>
+    </rtept>
+    <rtept lat="14.71805000" lon="120.3988700">
+      <ele>906.00000</ele>
+      <time>2010-01-01T01:09:21Z</time>
+    </rtept>
+    <rtept lat="14.71816000" lon="120.3989200">
+      <ele>907.00000</ele>
+      <time>2010-01-01T01:09:26Z</time>
+    </rtept>
+    <rtept lat="14.71817000" lon="120.3990300">
+      <ele>908.00000</ele>
+      <time>2010-01-01T01:09:30Z</time>
+    </rtept>
+    <rtept lat="14.71817000" lon="120.3990700">
+      <ele>908.00000</ele>
+      <time>2010-01-01T01:09:32Z</time>
+    </rtept>
+    <rtept lat="14.71830000" lon="120.3991800">
+      <ele>909.00000</ele>
+      <time>2010-01-01T01:09:39Z</time>
+    </rtept>
+    <rtept lat="14.71834000" lon="120.3992700">
+      <ele>909.00000</ele>
+      <time>2010-01-01T01:09:43Z</time>
+    </rtept>
+    <rtept lat="14.71849000" lon="120.3994000">
+      <ele>910.00000</ele>
+      <time>2010-01-01T01:09:50Z</time>
+    </rtept>
+    <rtept lat="14.71862000" lon="120.3994800">
+      <ele>912.00000</ele>
+      <time>2010-01-01T01:09:56Z</time>
+    </rtept>
+    <rtept lat="14.71870000" lon="120.3996700">
+      <ele>915.00000</ele>
+      <time>2010-01-01T01:10:04Z</time>
+    </rtept>
+    <rtept lat="14.71880000" lon="120.3998600">
+      <ele>919.00000</ele>
+      <time>2010-01-01T01:10:13Z</time>
+    </rtept>
+    <rtept lat="14.71892000" lon="120.4000400">
+      <ele>922.00000</ele>
+      <time>2010-01-01T01:10:21Z</time>
+    </rtept>
+    <rtept lat="14.71911000" lon="120.4002300">
+      <ele>924.00000</ele>
+      <time>2010-01-01T01:10:32Z</time>
+    </rtept>
+    <rtept lat="14.71923000" lon="120.4003200">
+      <ele>926.00000</ele>
+      <time>2010-01-01T01:10:38Z</time>
+    </rtept>
+    <rtept lat="14.71944000" lon="120.4004500">
+      <ele>926.00000</ele>
+      <time>2010-01-01T01:10:48Z</time>
+    </rtept>
+    <rtept lat="14.71953000" lon="120.4005600">
+      <ele>925.00000</ele>
+      <time>2010-01-01T01:10:53Z</time>
+    </rtept>
+    <rtept lat="14.71963000" lon="120.4007000">
+      <ele>927.00000</ele>
+      <time>2010-01-01T01:11:00Z</time>
+    </rtept>
+    <rtept lat="14.71974000" lon="120.4009100">
+      <ele>929.00000</ele>
+      <time>2010-01-01T01:11:09Z</time>
+    </rtept>
+    <rtept lat="14.71983000" lon="120.4010100">
+      <ele>929.00000</ele>
+      <time>2010-01-01T01:11:14Z</time>
+    </rtept>
+    <rtept lat="14.71994000" lon="120.4010800">
+      <ele>928.00000</ele>
+      <time>2010-01-01T01:11:20Z</time>
+    </rtept>
+    <rtept lat="14.72018000" lon="120.4012400">
+      <ele>924.00000</ele>
+      <time>2010-01-01T01:11:31Z</time>
+    </rtept>
+    <rtept lat="14.72026000" lon="120.4014500">
+      <ele>915.00000</ele>
+      <time>2010-01-01T01:11:40Z</time>
+    </rtept>
+    <rtept lat="14.72030000" lon="120.4015400">
+      <ele>911.00000</ele>
+      <time>2010-01-01T01:11:44Z</time>
+    </rtept>
+    <rtept lat="14.72059000" lon="120.4019200">
+      <ele>895.00000</ele>
+      <time>2010-01-01T01:12:02Z</time>
+    </rtept>
+    <rtept lat="14.72069000" lon="120.4020100">
+      <ele>892.00000</ele>
+      <time>2010-01-01T01:12:08Z</time>
+    </rtept>
+    <rtept lat="14.72087000" lon="120.4020900">
+      <ele>890.00000</ele>
+      <time>2010-01-01T01:12:16Z</time>
+    </rtept>
+    <rtept lat="14.72091000" lon="120.4020600">
+      <ele>890.00000</ele>
+      <time>2010-01-01T01:12:18Z</time>
+    </rtept>
+    <rtept lat="14.72092000" lon="120.4019900">
+      <ele>891.00000</ele>
+      <time>2010-01-01T01:12:20Z</time>
+    </rtept>
+    <rtept lat="14.72096000" lon="120.4019000">
+      <ele>892.00000</ele>
+      <time>2010-01-01T01:12:24Z</time>
+    </rtept>
+    <rtept lat="14.72097000" lon="120.4017900">
+      <ele>894.00000</ele>
+      <time>2010-01-01T01:12:28Z</time>
+    </rtept>
+    <rtept lat="14.72091000" lon="120.4017300">
+      <ele>896.00000</ele>
+      <time>2010-01-01T01:12:32Z</time>
+    </rtept>
+    <rtept lat="14.72091000" lon="120.4016700">
+      <ele>898.00000</ele>
+      <time>2010-01-01T01:12:34Z</time>
+    </rtept>
+    <rtept lat="14.72099000" lon="120.4016700">
+      <ele>896.00000</ele>
+      <time>2010-01-01T01:12:37Z</time>
+    </rtept>
+    <rtept lat="14.72111000" lon="120.4017800">
+      <ele>892.00000</ele>
+      <time>2010-01-01T01:12:44Z</time>
+    </rtept>
+    <rtept lat="14.72119000" lon="120.4019000">
+      <ele>890.00000</ele>
+      <time>2010-01-01T01:12:49Z</time>
+    </rtept>
+    <rtept lat="14.72139000" lon="120.4021000">
+      <ele>889.00000</ele>
+      <time>2010-01-01T01:13:00Z</time>
+    </rtept>
+    <rtept lat="14.72148000" lon="120.4022400">
+      <ele>890.00000</ele>
+      <time>2010-01-01T01:13:07Z</time>
+    </rtept>
+    <rtept lat="14.72155000" lon="120.4025600">
+      <ele>884.00000</ele>
+      <time>2010-01-01T01:13:20Z</time>
+    </rtept>
+    <rtept lat="14.72170000" lon="120.4028800">
+      <ele>875.00000</ele>
+      <time>2010-01-01T01:13:33Z</time>
+    </rtept>
+    <rtept lat="14.72177000" lon="120.4030500">
+      <ele>871.00000</ele>
+      <time>2010-01-01T01:13:41Z</time>
+    </rtept>
+    <rtept lat="14.72192000" lon="120.4031800">
+      <ele>865.00000</ele>
+      <time>2010-01-01T01:13:48Z</time>
+    </rtept>
+    <rtept lat="14.72199000" lon="120.4034500">
+      <ele>848.00000</ele>
+      <time>2010-01-01T01:13:59Z</time>
+    </rtept>
+    <rtept lat="14.72207000" lon="120.4036200">
+      <ele>839.00000</ele>
+      <time>2010-01-01T01:14:07Z</time>
+    </rtept>
+    <rtept lat="14.72213000" lon="120.4037400">
+      <ele>835.00000</ele>
+      <time>2010-01-01T01:14:12Z</time>
+    </rtept>
+    <rtept lat="14.72231000" lon="120.4038300">
+      <ele>834.00000</ele>
+      <time>2010-01-01T01:14:20Z</time>
+    </rtept>
+    <rtept lat="14.72244000" lon="120.4038900">
+      <ele>835.00000</ele>
+      <time>2010-01-01T01:14:25Z</time>
+    </rtept>
+    <rtept lat="14.72254000" lon="120.4038600">
+      <ele>839.00000</ele>
+      <time>2010-01-01T01:14:30Z</time>
+    </rtept>
+    <rtept lat="14.72275000" lon="120.4038100">
+      <ele>849.00000</ele>
+      <time>2010-01-01T01:14:38Z</time>
+    </rtept>
+    <rtept lat="14.72287000" lon="120.4037700">
+      <ele>854.00000</ele>
+      <time>2010-01-01T01:14:43Z</time>
+    </rtept>
+    <rtept lat="14.72300000" lon="120.4037300">
+      <ele>858.00000</ele>
+      <time>2010-01-01T01:14:49Z</time>
+    </rtept>
+    <rtept lat="14.72307000" lon="120.4036800">
+      <ele>861.00000</ele>
+      <time>2010-01-01T01:14:52Z</time>
+    </rtept>
+    <rtept lat="14.72307000" lon="120.4035800">
+      <ele>863.00000</ele>
+      <time>2010-01-01T01:14:56Z</time>
+    </rtept>
+    <rtept lat="14.72308000" lon="120.4034500">
+      <ele>864.00000</ele>
+      <time>2010-01-01T01:15:01Z</time>
+    </rtept>
+    <rtept lat="14.72305000" lon="120.4031900">
+      <ele>867.00000</ele>
+      <time>2010-01-01T01:15:11Z</time>
+    </rtept>
+    <rtept lat="14.72298000" lon="120.4030900">
+      <ele>868.00000</ele>
+      <time>2010-01-01T01:15:16Z</time>
+    </rtept>
+    <rtept lat="14.72287000" lon="120.4030100">
+      <ele>869.00000</ele>
+      <time>2010-01-01T01:15:21Z</time>
+    </rtept>
+    <rtept lat="14.72272000" lon="120.4028100">
+      <ele>872.00000</ele>
+      <time>2010-01-01T01:15:31Z</time>
+    </rtept>
+    <rtept lat="14.72263000" lon="120.4027400">
+      <ele>875.00000</ele>
+      <time>2010-01-01T01:15:36Z</time>
+    </rtept>
+    <rtept lat="14.72260000" lon="120.4025700">
+      <ele>878.00000</ele>
+      <time>2010-01-01T01:15:42Z</time>
+    </rtept>
+    <rtept lat="14.72264000" lon="120.4023800">
+      <ele>878.00000</ele>
+      <time>2010-01-01T01:15:50Z</time>
+    </rtept>
+    <rtept lat="14.72263000" lon="120.4022300">
+      <ele>880.00000</ele>
+      <time>2010-01-01T01:15:56Z</time>
+    </rtept>
+    <rtept lat="14.72263000" lon="120.4021800">
+      <ele>880.00000</ele>
+      <time>2010-01-01T01:15:58Z</time>
+    </rtept>
+    <rtept lat="14.72265000" lon="120.4021000">
+      <ele>878.00000</ele>
+      <time>2010-01-01T01:16:01Z</time>
+    </rtept>
+    <rtept lat="14.72274000" lon="120.4019900">
+      <ele>874.00000</ele>
+      <time>2010-01-01T01:16:06Z</time>
+    </rtept>
+    <rtept lat="14.72275000" lon="120.4019400">
+      <ele>873.00000</ele>
+      <time>2010-01-01T01:16:08Z</time>
+    </rtept>
+    <rtept lat="14.72280000" lon="120.4018800">
+      <ele>872.00000</ele>
+      <time>2010-01-01T01:16:11Z</time>
+    </rtept>
+    <rtept lat="14.72291000" lon="120.4019100">
+      <ele>869.00000</ele>
+      <time>2010-01-01T01:16:16Z</time>
+    </rtept>
+    <rtept lat="14.72300000" lon="120.4018800">
+      <ele>867.00000</ele>
+      <time>2010-01-01T01:16:20Z</time>
+    </rtept>
+    <rtept lat="14.72310000" lon="120.4018400">
+      <ele>866.00000</ele>
+      <time>2010-01-01T01:16:24Z</time>
+    </rtept>
+    <rtept lat="14.72320000" lon="120.4018700">
+      <ele>864.00000</ele>
+      <time>2010-01-01T01:16:28Z</time>
+    </rtept>
+    <rtept lat="14.72334000" lon="120.4018600">
+      <ele>862.00000</ele>
+      <time>2010-01-01T01:16:34Z</time>
+    </rtept>
+    <rtept lat="14.72342000" lon="120.4018700">
+      <ele>861.00000</ele>
+      <time>2010-01-01T01:16:37Z</time>
+    </rtept>
+    <rtept lat="14.72349000" lon="120.4019000">
+      <ele>859.00000</ele>
+      <time>2010-01-01T01:16:40Z</time>
+    </rtept>
+    <rtept lat="14.72355000" lon="120.4019000">
+      <ele>859.00000</ele>
+      <time>2010-01-01T01:16:43Z</time>
+    </rtept>
+    <rtept lat="14.72364000" lon="120.4019000">
+      <ele>857.00000</ele>
+      <time>2010-01-01T01:16:46Z</time>
+    </rtept>
+    <rtept lat="14.72373000" lon="120.4019300">
+      <ele>855.00000</ele>
+      <time>2010-01-01T01:16:50Z</time>
+    </rtept>
+    <rtept lat="14.72389000" lon="120.4019200">
+      <ele>852.00000</ele>
+      <time>2010-01-01T01:16:56Z</time>
+    </rtept>
+    <rtept lat="14.72395000" lon="120.4019000">
+      <ele>851.00000</ele>
+      <time>2010-01-01T01:16:59Z</time>
+    </rtept>
+    <rtept lat="14.72402000" lon="120.4018900">
+      <ele>849.00000</ele>
+      <time>2010-01-01T01:17:02Z</time>
+    </rtept>
+    <rtept lat="14.72408000" lon="120.4018600">
+      <ele>848.00000</ele>
+      <time>2010-01-01T01:17:04Z</time>
+    </rtept>
+    <rtept lat="14.72424000" lon="120.4017800">
+      <ele>846.00000</ele>
+      <time>2010-01-01T01:17:11Z</time>
+    </rtept>
+    <rtept lat="14.72428000" lon="120.4016600">
+      <ele>846.00000</ele>
+      <time>2010-01-01T01:17:16Z</time>
+    </rtept>
+    <rtept lat="14.72436000" lon="120.4014400">
+      <ele>844.00000</ele>
+      <time>2010-01-01T01:17:25Z</time>
+    </rtept>
+    <rtept lat="14.72447000" lon="120.4013200">
+      <ele>842.00000</ele>
+      <time>2010-01-01T01:17:32Z</time>
+    </rtept>
+    <rtept lat="14.72462000" lon="120.4012500">
+      <ele>841.00000</ele>
+      <time>2010-01-01T01:17:38Z</time>
+    </rtept>
+    <rtept lat="14.72478000" lon="120.4011800">
+      <ele>842.00000</ele>
+      <time>2010-01-01T01:17:45Z</time>
+    </rtept>
+    <rtept lat="14.72493000" lon="120.4010900">
+      <ele>843.00000</ele>
+      <time>2010-01-01T01:17:52Z</time>
+    </rtept>
+    <rtept lat="14.72506000" lon="120.4010600">
+      <ele>842.00000</ele>
+      <time>2010-01-01T01:17:58Z</time>
+    </rtept>
+    <rtept lat="14.72521000" lon="120.4010200">
+      <ele>838.00000</ele>
+      <time>2010-01-01T01:18:04Z</time>
+    </rtept>
+    <rtept lat="14.72536000" lon="120.4009700">
+      <ele>835.00000</ele>
+      <time>2010-01-01T01:18:10Z</time>
+    </rtept>
+    <rtept lat="14.72557000" lon="120.4008900">
+      <ele>831.00000</ele>
+      <time>2010-01-01T01:18:19Z</time>
+    </rtept>
+    <rtept lat="14.72576000" lon="120.4008400">
+      <ele>824.00000</ele>
+      <time>2010-01-01T01:18:27Z</time>
+    </rtept>
+    <rtept lat="14.72594000" lon="120.4008100">
+      <ele>818.00000</ele>
+      <time>2010-01-01T01:18:34Z</time>
+    </rtept>
+    <rtept lat="14.72600000" lon="120.4007600">
+      <ele>816.00000</ele>
+      <time>2010-01-01T01:18:37Z</time>
+    </rtept>
+    <rtept lat="14.72608000" lon="120.4007100">
+      <ele>814.00000</ele>
+      <time>2010-01-01T01:18:41Z</time>
+    </rtept>
+    <rtept lat="14.72620000" lon="120.4006900">
+      <ele>810.00000</ele>
+      <time>2010-01-01T01:18:46Z</time>
+    </rtept>
+    <rtept lat="14.72637000" lon="120.4006400">
+      <ele>806.00000</ele>
+      <time>2010-01-01T01:18:53Z</time>
+    </rtept>
+    <rtept lat="14.72664000" lon="120.4006200">
+      <ele>799.00000</ele>
+      <time>2010-01-01T01:19:04Z</time>
+    </rtept>
+    <rtept lat="14.72690000" lon="120.4003900">
+      <ele>798.00000</ele>
+      <time>2010-01-01T01:19:18Z</time>
+    </rtept>
+    <rtept lat="14.72729000" lon="120.3999200">
+      <ele>783.00000</ele>
+      <time>2010-01-01T01:19:42Z</time>
+    </rtept>
+    <rtept lat="14.72772000" lon="120.3995000">
+      <ele>775.00000</ele>
+      <time>2010-01-01T01:20:05Z</time>
+    </rtept>
+    <rtept lat="14.72799000" lon="120.3992500">
+      <ele>773.00000</ele>
+      <time>2010-01-01T01:20:20Z</time>
+    </rtept>
+    <rtept lat="14.72875000" lon="120.3986700">
+      <ele>769.00000</ele>
+      <time>2010-01-01T01:20:58Z</time>
+    </rtept>
+    <rtept lat="14.72899000" lon="120.3985600">
+      <ele>765.00000</ele>
+      <time>2010-01-01T01:21:08Z</time>
+    </rtept>
+    <rtept lat="14.72932000" lon="120.3984700">
+      <ele>757.00000</ele>
+      <time>2010-01-01T01:21:22Z</time>
+    </rtept>
+    <rtept lat="14.72962000" lon="120.3984800">
+      <ele>751.00000</ele>
+      <time>2010-01-01T01:21:34Z</time>
+    </rtept>
+    <rtept lat="14.72965000" lon="120.3986700">
+      <ele>748.00000</ele>
+      <time>2010-01-01T01:21:41Z</time>
+    </rtept>
+    <rtept lat="14.72959000" lon="120.3989800">
+      <ele>746.00000</ele>
+      <time>2010-01-01T01:21:53Z</time>
+    </rtept>
+    <rtept lat="14.72958000" lon="120.3992200">
+      <ele>740.00000</ele>
+      <time>2010-01-01T01:22:03Z</time>
+    </rtept>
+    <rtept lat="14.72968000" lon="120.3994300">
+      <ele>730.00000</ele>
+      <time>2010-01-01T01:22:12Z</time>
+    </rtept>
+    <rtept lat="14.72980000" lon="120.3995400">
+      <ele>726.00000</ele>
+      <time>2010-01-01T01:22:18Z</time>
+    </rtept>
+    <rtept lat="14.72984000" lon="120.3995800">
+      <ele>726.00000</ele>
+      <time>2010-01-01T01:22:20Z</time>
+    </rtept>
+    <rtept lat="14.72992000" lon="120.3996000">
+      <ele>724.00000</ele>
+      <time>2010-01-01T01:22:24Z</time>
+    </rtept>
+    <rtept lat="14.73003000" lon="120.3995900">
+      <ele>721.00000</ele>
+      <time>2010-01-01T01:22:28Z</time>
+    </rtept>
+    <rtept lat="14.73019000" lon="120.3995300">
+      <ele>718.00000</ele>
+      <time>2010-01-01T01:22:35Z</time>
+    </rtept>
+    <rtept lat="14.73034000" lon="120.3994700">
+      <ele>716.00000</ele>
+      <time>2010-01-01T01:22:41Z</time>
+    </rtept>
+    <rtept lat="14.73041000" lon="120.3994100">
+      <ele>716.00000</ele>
+      <time>2010-01-01T01:22:45Z</time>
+    </rtept>
+    <rtept lat="14.73051000" lon="120.3993800">
+      <ele>716.00000</ele>
+      <time>2010-01-01T01:22:49Z</time>
+    </rtept>
+    <rtept lat="14.73058000" lon="120.3994000">
+      <ele>716.00000</ele>
+      <time>2010-01-01T01:22:52Z</time>
+    </rtept>
+    <rtept lat="14.73067000" lon="120.3994800">
+      <ele>718.00000</ele>
+      <time>2010-01-01T01:22:57Z</time>
+    </rtept>
+    <rtept lat="14.73097000" lon="120.3994900">
+      <ele>721.00000</ele>
+      <time>2010-01-01T01:23:09Z</time>
+    </rtept>
+    <rtept lat="14.73115000" lon="120.3994400">
+      <ele>721.00000</ele>
+      <time>2010-01-01T01:23:16Z</time>
+    </rtept>
+    <rtept lat="14.73126000" lon="120.3995800">
+      <ele>730.00000</ele>
+      <time>2010-01-01T01:23:23Z</time>
+    </rtept>
+    <rtept lat="14.73139000" lon="120.3996400">
+      <ele>737.00000</ele>
+      <time>2010-01-01T01:23:29Z</time>
+    </rtept>
+    <rtept lat="14.73153000" lon="120.3996800">
+      <ele>741.00000</ele>
+      <time>2010-01-01T01:23:35Z</time>
+    </rtept>
+    <rtept lat="14.73160000" lon="120.3996700">
+      <ele>741.00000</ele>
+      <time>2010-01-01T01:23:38Z</time>
+    </rtept>
+    <rtept lat="14.73164000" lon="120.3995300">
+      <ele>734.00000</ele>
+      <time>2010-01-01T01:23:43Z</time>
+    </rtept>
+    <rtept lat="14.73178000" lon="120.3993800">
+      <ele>728.00000</ele>
+      <time>2010-01-01T01:23:51Z</time>
+    </rtept>
+    <rtept lat="14.73197000" lon="120.3993200">
+      <ele>726.00000</ele>
+      <time>2010-01-01T01:23:59Z</time>
+    </rtept>
+    <rtept lat="14.73228000" lon="120.3994400">
+      <ele>733.00000</ele>
+      <time>2010-01-01T01:24:13Z</time>
+    </rtept>
+    <rtept lat="14.73248000" lon="120.3999000">
+      <ele>760.00000</ele>
+      <time>2010-01-01T01:24:32Z</time>
+    </rtept>
+    <rtept lat="14.73266000" lon="120.4002200">
+      <ele>773.00000</ele>
+      <time>2010-01-01T01:24:47Z</time>
+    </rtept>
+    <rtept lat="14.73268000" lon="120.4006900">
+      <ele>794.00000</ele>
+      <time>2010-01-01T01:25:05Z</time>
+    </rtept>
+    <rtept lat="14.73262000" lon="120.4008700">
+      <ele>806.00000</ele>
+      <time>2010-01-01T01:25:12Z</time>
+    </rtept>
+    <rtept lat="14.73225000" lon="120.4015400">
+      <ele>850.00000</ele>
+      <time>2010-01-01T01:25:42Z</time>
+    </rtept>
+    <rtept lat="14.73207000" lon="120.4016100">
+      <ele>854.00000</ele>
+      <time>2010-01-01T01:25:50Z</time>
+    </rtept>
+    <rtept lat="14.73157000" lon="120.4018400">
+      <ele>834.00000</ele>
+      <time>2010-01-01T01:26:12Z</time>
+    </rtept>
+    <rtept lat="14.73167000" lon="120.4022400">
+      <ele>837.00000</ele>
+      <time>2010-01-01T01:26:28Z</time>
+    </rtept>
+    <rtept lat="14.73196000" lon="120.4027000">
+      <ele>847.00000</ele>
+      <time>2010-01-01T01:26:49Z</time>
+    </rtept>
+    <rtept lat="14.73227000" lon="120.4029300">
+      <ele>844.00000</ele>
+      <time>2010-01-01T01:27:04Z</time>
+    </rtept>
+    <rtept lat="14.73302000" lon="120.4030600">
+      <ele>868.00000</ele>
+      <time>2010-01-01T01:27:35Z</time>
+    </rtept>
+    <rtept lat="14.73340000" lon="120.4030400">
+      <ele>864.00000</ele>
+      <time>2010-01-01T01:27:50Z</time>
+    </rtept>
+    <rtept lat="14.73384000" lon="120.4028200">
+      <ele>845.00000</ele>
+      <time>2010-01-01T01:28:09Z</time>
+    </rtept>
+    <rtept lat="14.73403000" lon="120.4026500">
+      <ele>855.00000</ele>
+      <time>2010-01-01T01:28:19Z</time>
+    </rtept>
+    <rtept lat="14.73414000" lon="120.4024900">
+      <ele>860.00000</ele>
+      <time>2010-01-01T01:28:27Z</time>
+    </rtept>
+    <rtept lat="14.73423000" lon="120.4023300">
+      <ele>855.00000</ele>
+      <time>2010-01-01T01:28:34Z</time>
+    </rtept>
+    <rtept lat="14.73427000" lon="120.4021600">
+      <ele>848.00000</ele>
+      <time>2010-01-01T01:28:41Z</time>
+    </rtept>
+    <rtept lat="14.73427000" lon="120.4020400">
+      <ele>842.00000</ele>
+      <time>2010-01-01T01:28:46Z</time>
+    </rtept>
+    <rtept lat="14.73419000" lon="120.4018700">
+      <ele>834.00000</ele>
+      <time>2010-01-01T01:28:53Z</time>
+    </rtept>
+    <rtept lat="14.73409000" lon="120.4017000">
+      <ele>825.00000</ele>
+      <time>2010-01-01T01:29:01Z</time>
+    </rtept>
+    <rtept lat="14.73407000" lon="120.4014900">
+      <ele>813.00000</ele>
+      <time>2010-01-01T01:29:09Z</time>
+    </rtept>
+    <rtept lat="14.73405000" lon="120.4013600">
+      <ele>806.00000</ele>
+      <time>2010-01-01T01:29:14Z</time>
+    </rtept>
+    <rtept lat="14.73396000" lon="120.4010100">
+      <ele>786.00000</ele>
+      <time>2010-01-01T01:29:28Z</time>
+    </rtept>
+    <rtept lat="14.73380000" lon="120.4007100">
+      <ele>769.00000</ele>
+      <time>2010-01-01T01:29:41Z</time>
+    </rtept>
+    <rtept lat="14.73379000" lon="120.4006900">
+      <ele>768.00000</ele>
+      <time>2010-01-01T01:29:42Z</time>
+    </rtept>
+    <rtept lat="14.73374000" lon="120.4006500">
+      <ele>765.00000</ele>
+      <time>2010-01-01T01:29:45Z</time>
+    </rtept>
+    <rtept lat="14.73371000" lon="120.4005900">
+      <ele>762.00000</ele>
+      <time>2010-01-01T01:29:47Z</time>
+    </rtept>
+    <rtept lat="14.73373000" lon="120.4005000">
+      <ele>761.00000</ele>
+      <time>2010-01-01T01:29:51Z</time>
+    </rtept>
+    <rtept lat="14.73369000" lon="120.4004300">
+      <ele>758.00000</ele>
+      <time>2010-01-01T01:29:54Z</time>
+    </rtept>
+    <rtept lat="14.73367000" lon="120.4003500">
+      <ele>757.00000</ele>
+      <time>2010-01-01T01:29:57Z</time>
+    </rtept>
+    <rtept lat="14.73368000" lon="120.4002500">
+      <ele>756.00000</ele>
+      <time>2010-01-01T01:30:01Z</time>
+    </rtept>
+    <rtept lat="14.73362000" lon="120.4001500">
+      <ele>754.00000</ele>
+      <time>2010-01-01T01:30:06Z</time>
+    </rtept>
+    <rtept lat="14.73355000" lon="120.4000400">
+      <ele>751.00000</ele>
+      <time>2010-01-01T01:30:11Z</time>
+    </rtept>
+    <rtept lat="14.73352000" lon="120.3999600">
+      <ele>749.00000</ele>
+      <time>2010-01-01T01:30:14Z</time>
+    </rtept>
+    <rtept lat="14.73355000" lon="120.3998500">
+      <ele>749.00000</ele>
+      <time>2010-01-01T01:30:18Z</time>
+    </rtept>
+    <rtept lat="14.73352000" lon="120.3997000">
+      <ele>746.00000</ele>
+      <time>2010-01-01T01:30:24Z</time>
+    </rtept>
+    <rtept lat="14.73347000" lon="120.3995600">
+      <ele>740.00000</ele>
+      <time>2010-01-01T01:30:30Z</time>
+    </rtept>
+    <rtept lat="14.73346000" lon="120.3994900">
+      <ele>738.00000</ele>
+      <time>2010-01-01T01:30:33Z</time>
+    </rtept>
+    <rtept lat="14.73350000" lon="120.3993700">
+      <ele>737.00000</ele>
+      <time>2010-01-01T01:30:38Z</time>
+    </rtept>
+    <rtept lat="14.73361000" lon="120.3993000">
+      <ele>739.00000</ele>
+      <time>2010-01-01T01:30:43Z</time>
+    </rtept>
+    <rtept lat="14.73396000" lon="120.3993200">
+      <ele>757.00000</ele>
+      <time>2010-01-01T01:30:57Z</time>
+    </rtept>
+    <rtept lat="14.73405000" lon="120.3993100">
+      <ele>762.00000</ele>
+      <time>2010-01-01T01:31:01Z</time>
+    </rtept>
+    <rtept lat="14.73414000" lon="120.3991300">
+      <ele>763.00000</ele>
+      <time>2010-01-01T01:31:08Z</time>
+    </rtept>
+    <rtept lat="14.73413000" lon="120.3989800">
+      <ele>756.00000</ele>
+      <time>2010-01-01T01:31:14Z</time>
+    </rtept>
+    <rtept lat="14.73405000" lon="120.3988400">
+      <ele>747.00000</ele>
+      <time>2010-01-01T01:31:21Z</time>
+    </rtept>
+    <rtept lat="14.73401000" lon="120.3986500">
+      <ele>739.00000</ele>
+      <time>2010-01-01T01:31:28Z</time>
+    </rtept>
+    <rtept lat="14.73401000" lon="120.3985800">
+      <ele>738.00000</ele>
+      <time>2010-01-01T01:31:31Z</time>
+    </rtept>
+    <rtept lat="14.73407000" lon="120.3985100">
+      <ele>739.00000</ele>
+      <time>2010-01-01T01:31:34Z</time>
+    </rtept>
+    <rtept lat="14.73421000" lon="120.3984800">
+      <ele>744.00000</ele>
+      <time>2010-01-01T01:31:40Z</time>
+    </rtept>
+    <rtept lat="14.73440000" lon="120.3984700">
+      <ele>754.00000</ele>
+      <time>2010-01-01T01:31:48Z</time>
+    </rtept>
+    <rtept lat="14.73451000" lon="120.3984400">
+      <ele>761.00000</ele>
+      <time>2010-01-01T01:31:52Z</time>
+    </rtept>
+    <rtept lat="14.73458000" lon="120.3983400">
+      <ele>764.00000</ele>
+      <time>2010-01-01T01:31:57Z</time>
+    </rtept>
+    <rtept lat="14.73463000" lon="120.3982000">
+      <ele>763.00000</ele>
+      <time>2010-01-01T01:32:03Z</time>
+    </rtept>
+    <rtept lat="14.73466000" lon="120.3981100">
+      <ele>762.00000</ele>
+      <time>2010-01-01T01:32:07Z</time>
+    </rtept>
+    <rtept lat="14.73471000" lon="120.3980200">
+      <ele>761.00000</ele>
+      <time>2010-01-01T01:32:11Z</time>
+    </rtept>
+    <rtept lat="14.73475000" lon="120.3979300">
+      <ele>760.00000</ele>
+      <time>2010-01-01T01:32:14Z</time>
+    </rtept>
+    <rtept lat="14.73481000" lon="120.3978300">
+      <ele>759.00000</ele>
+      <time>2010-01-01T01:32:19Z</time>
+    </rtept>
+    <rtept lat="14.73491000" lon="120.3977200">
+      <ele>761.00000</ele>
+      <time>2010-01-01T01:32:25Z</time>
+    </rtept>
+    <rtept lat="14.73499000" lon="120.3976300">
+      <ele>763.00000</ele>
+      <time>2010-01-01T01:32:30Z</time>
+    </rtept>
+    <rtept lat="14.73502000" lon="120.3975600">
+      <ele>761.00000</ele>
+      <time>2010-01-01T01:32:32Z</time>
+    </rtept>
+    <rtept lat="14.73521000" lon="120.3975600">
+      <ele>765.00000</ele>
+      <time>2010-01-01T01:32:40Z</time>
+    </rtept>
+    <rtept lat="14.73535000" lon="120.3975700">
+      <ele>766.00000</ele>
+      <time>2010-01-01T01:32:46Z</time>
+    </rtept>
+    <rtept lat="14.73548000" lon="120.3976900">
+      <ele>771.00000</ele>
+      <time>2010-01-01T01:32:53Z</time>
+    </rtept>
+    <rtept lat="14.73563000" lon="120.3978000">
+      <ele>771.00000</ele>
+      <time>2010-01-01T01:33:00Z</time>
+    </rtept>
+    <rtept lat="14.73573000" lon="120.3979400">
+      <ele>773.00000</ele>
+      <time>2010-01-01T01:33:07Z</time>
+    </rtept>
+    <rtept lat="14.73564000" lon="120.3982200">
+      <ele>788.00000</ele>
+      <time>2010-01-01T01:33:18Z</time>
+    </rtept>
+    <rtept lat="14.73565000" lon="120.3983500">
+      <ele>791.00000</ele>
+      <time>2010-01-01T01:33:23Z</time>
+    </rtept>
+    <rtept lat="14.73569000" lon="120.3985000">
+      <ele>793.00000</ele>
+      <time>2010-01-01T01:33:29Z</time>
+    </rtept>
+    <rtept lat="14.73565000" lon="120.3986900">
+      <ele>799.00000</ele>
+      <time>2010-01-01T01:33:37Z</time>
+    </rtept>
+    <rtept lat="14.73568000" lon="120.3989300">
+      <ele>801.00000</ele>
+      <time>2010-01-01T01:33:46Z</time>
+    </rtept>
+    <rtept lat="14.73563000" lon="120.3995700">
+      <ele>820.00000</ele>
+      <time>2010-01-01T01:34:11Z</time>
+    </rtept>
+    <rtept lat="14.73571000" lon="120.3997900">
+      <ele>823.00000</ele>
+      <time>2010-01-01T01:34:20Z</time>
+    </rtept>
+    <rtept lat="14.73591000" lon="120.3998800">
+      <ele>815.00000</ele>
+      <time>2010-01-01T01:34:29Z</time>
+    </rtept>
+    <rtept lat="14.73604000" lon="120.3999000">
+      <ele>812.00000</ele>
+      <time>2010-01-01T01:34:34Z</time>
+    </rtept>
+    <rtept lat="14.73625000" lon="120.3998800">
+      <ele>813.00000</ele>
+      <time>2010-01-01T01:34:43Z</time>
+    </rtept>
+    <rtept lat="14.73656000" lon="120.3998700">
+      <ele>815.00000</ele>
+      <time>2010-01-01T01:34:55Z</time>
+    </rtept>
+    <rtept lat="14.73675000" lon="120.3999100">
+      <ele>820.00000</ele>
+      <time>2010-01-01T01:35:03Z</time>
+    </rtept>
+    <rtept lat="14.73698000" lon="120.3998800">
+      <ele>824.00000</ele>
+      <time>2010-01-01T01:35:12Z</time>
+    </rtept>
+    <rtept lat="14.73728000" lon="120.3997000">
+      <ele>823.00000</ele>
+      <time>2010-01-01T01:35:26Z</time>
+    </rtept>
+    <rtept lat="14.73738000" lon="120.3993800">
+      <ele>812.00000</ele>
+      <time>2010-01-01T01:35:39Z</time>
+    </rtept>
+    <rtept lat="14.73752000" lon="120.3991700">
+      <ele>812.00000</ele>
+      <time>2010-01-01T01:35:49Z</time>
+    </rtept>
+    <rtept lat="14.73773000" lon="120.3990400">
+      <ele>817.00000</ele>
+      <time>2010-01-01T01:35:59Z</time>
+    </rtept>
+    <rtept lat="14.73790000" lon="120.3989000">
+      <ele>823.00000</ele>
+      <time>2010-01-01T01:36:07Z</time>
+    </rtept>
+    <rtept lat="14.73797000" lon="120.3987700">
+      <ele>824.00000</ele>
+      <time>2010-01-01T01:36:13Z</time>
+    </rtept>
+    <rtept lat="14.73811000" lon="120.3986100">
+      <ele>826.00000</ele>
+      <time>2010-01-01T01:36:21Z</time>
+    </rtept>
+    <rtept lat="14.73832000" lon="120.3984400">
+      <ele>827.00000</ele>
+      <time>2010-01-01T01:36:32Z</time>
+    </rtept>
+    <rtept lat="14.73840000" lon="120.3982000">
+      <ele>817.00000</ele>
+      <time>2010-01-01T01:36:42Z</time>
+    </rtept>
+    <rtept lat="14.73848000" lon="120.3980200">
+      <ele>811.00000</ele>
+      <time>2010-01-01T01:36:50Z</time>
+    </rtept>
+    <rtept lat="14.73860000" lon="120.3980500">
+      <ele>820.00000</ele>
+      <time>2010-01-01T01:36:55Z</time>
+    </rtept>
+    <rtept lat="14.73870000" lon="120.3979900">
+      <ele>823.00000</ele>
+      <time>2010-01-01T01:36:59Z</time>
+    </rtept>
+    <rtept lat="14.73893000" lon="120.3979900">
+      <ele>835.00000</ele>
+      <time>2010-01-01T01:37:08Z</time>
+    </rtept>
+    <rtept lat="14.73908000" lon="120.3979500">
+      <ele>832.00000</ele>
+      <time>2010-01-01T01:37:15Z</time>
+    </rtept>
+    <rtept lat="14.73937000" lon="120.3980600">
+      <ele>829.00000</ele>
+      <time>2010-01-01T01:37:27Z</time>
+    </rtept>
+    <rtept lat="14.73944000" lon="120.3981700">
+      <ele>827.00000</ele>
+      <time>2010-01-01T01:37:32Z</time>
+    </rtept>
+    <rtept lat="14.73950000" lon="120.3983200">
+      <ele>825.00000</ele>
+      <time>2010-01-01T01:37:38Z</time>
+    </rtept>
+    <rtept lat="14.73955000" lon="120.3985000">
+      <ele>825.00000</ele>
+      <time>2010-01-01T01:37:46Z</time>
+    </rtept>
+    <rtept lat="14.73960000" lon="120.3986200">
+      <ele>824.00000</ele>
+      <time>2010-01-01T01:37:51Z</time>
+    </rtept>
+    <rtept lat="14.73963000" lon="120.3987100">
+      <ele>824.00000</ele>
+      <time>2010-01-01T01:37:54Z</time>
+    </rtept>
+    <rtept lat="14.73969000" lon="120.3988100">
+      <ele>822.00000</ele>
+      <time>2010-01-01T01:37:59Z</time>
+    </rtept>
+    <rtept lat="14.73976000" lon="120.3989200">
+      <ele>821.00000</ele>
+      <time>2010-01-01T01:38:04Z</time>
+    </rtept>
+    <rtept lat="14.73989000" lon="120.3990500">
+      <ele>819.00000</ele>
+      <time>2010-01-01T01:38:11Z</time>
+    </rtept>
+    <rtept lat="14.74003000" lon="120.3991800">
+      <ele>817.00000</ele>
+      <time>2010-01-01T01:38:19Z</time>
+    </rtept>
+    <rtept lat="14.74013000" lon="120.3992800">
+      <ele>811.00000</ele>
+      <time>2010-01-01T01:38:24Z</time>
+    </rtept>
+    <rtept lat="14.74020000" lon="120.3993900">
+      <ele>807.00000</ele>
+      <time>2010-01-01T01:38:29Z</time>
+    </rtept>
+    <rtept lat="14.74024000" lon="120.3994700">
+      <ele>805.00000</ele>
+      <time>2010-01-01T01:38:33Z</time>
+    </rtept>
+    <rtept lat="14.74027000" lon="120.3995500">
+      <ele>805.00000</ele>
+      <time>2010-01-01T01:38:36Z</time>
+    </rtept>
+    <rtept lat="14.74028000" lon="120.3996100">
+      <ele>805.00000</ele>
+      <time>2010-01-01T01:38:39Z</time>
+    </rtept>
+    <rtept lat="14.74028000" lon="120.3996900">
+      <ele>807.00000</ele>
+      <time>2010-01-01T01:38:42Z</time>
+    </rtept>
+    <rtept lat="14.74026000" lon="120.3997700">
+      <ele>808.00000</ele>
+      <time>2010-01-01T01:38:45Z</time>
+    </rtept>
+    <rtept lat="14.74024000" lon="120.3998600">
+      <ele>808.00000</ele>
+      <time>2010-01-01T01:38:48Z</time>
+    </rtept>
+    <rtept lat="14.74022000" lon="120.3999400">
+      <ele>808.00000</ele>
+      <time>2010-01-01T01:38:52Z</time>
+    </rtept>
+    <rtept lat="14.74021000" lon="120.4000000">
+      <ele>808.00000</ele>
+      <time>2010-01-01T01:38:54Z</time>
+    </rtept>
+    <rtept lat="14.74021000" lon="120.4000700">
+      <ele>807.00000</ele>
+      <time>2010-01-01T01:38:57Z</time>
+    </rtept>
+    <rtept lat="14.74021000" lon="120.4001100">
+      <ele>807.00000</ele>
+      <time>2010-01-01T01:38:58Z</time>
+    </rtept>
+    <rtept lat="14.74022000" lon="120.4001500">
+      <ele>806.00000</ele>
+      <time>2010-01-01T01:39:00Z</time>
+    </rtept>
+    <rtept lat="14.74025000" lon="120.4002100">
+      <ele>805.00000</ele>
+      <time>2010-01-01T01:39:02Z</time>
+    </rtept>
+    <rtept lat="14.74031000" lon="120.4002500">
+      <ele>802.00000</ele>
+      <time>2010-01-01T01:39:05Z</time>
+    </rtept>
+    <rtept lat="14.74038000" lon="120.4002900">
+      <ele>799.00000</ele>
+      <time>2010-01-01T01:39:09Z</time>
+    </rtept>
+    <rtept lat="14.74047000" lon="120.4003200">
+      <ele>796.00000</ele>
+      <time>2010-01-01T01:39:12Z</time>
+    </rtept>
+    <rtept lat="14.74053000" lon="120.4003500">
+      <ele>794.00000</ele>
+      <time>2010-01-01T01:39:15Z</time>
+    </rtept>
+    <rtept lat="14.74057000" lon="120.4003900">
+      <ele>793.00000</ele>
+      <time>2010-01-01T01:39:17Z</time>
+    </rtept>
+    <rtept lat="14.74059000" lon="120.4004200">
+      <ele>793.00000</ele>
+      <time>2010-01-01T01:39:19Z</time>
+    </rtept>
+    <rtept lat="14.74061000" lon="120.4004600">
+      <ele>793.00000</ele>
+      <time>2010-01-01T01:39:20Z</time>
+    </rtept>
+    <rtept lat="14.74062000" lon="120.4005300">
+      <ele>794.00000</ele>
+      <time>2010-01-01T01:39:23Z</time>
+    </rtept>
+    <rtept lat="14.74061000" lon="120.4006000">
+      <ele>794.00000</ele>
+      <time>2010-01-01T01:39:26Z</time>
+    </rtept>
+    <rtept lat="14.74059000" lon="120.4006600">
+      <ele>794.00000</ele>
+      <time>2010-01-01T01:39:28Z</time>
+    </rtept>
+    <rtept lat="14.74055000" lon="120.4007300">
+      <ele>794.00000</ele>
+      <time>2010-01-01T01:39:31Z</time>
+    </rtept>
+    <rtept lat="14.74052000" lon="120.4007700">
+      <ele>795.00000</ele>
+      <time>2010-01-01T01:39:33Z</time>
+    </rtept>
+    <rtept lat="14.74048000" lon="120.4008500">
+      <ele>796.00000</ele>
+      <time>2010-01-01T01:39:37Z</time>
+    </rtept>
+    <rtept lat="14.74046000" lon="120.4009300">
+      <ele>795.00000</ele>
+      <time>2010-01-01T01:39:40Z</time>
+    </rtept>
+    <rtept lat="14.74045000" lon="120.4010000">
+      <ele>794.00000</ele>
+      <time>2010-01-01T01:39:43Z</time>
+    </rtept>
+    <rtept lat="14.74045000" lon="120.4011400">
+      <ele>792.00000</ele>
+      <time>2010-01-01T01:39:48Z</time>
+    </rtept>
+    <rtept lat="14.74046000" lon="120.4012800">
+      <ele>791.00000</ele>
+      <time>2010-01-01T01:39:54Z</time>
+    </rtept>
+    <rtept lat="14.74047000" lon="120.4013400">
+      <ele>790.00000</ele>
+      <time>2010-01-01T01:39:56Z</time>
+    </rtept>
+    <rtept lat="14.74050000" lon="120.4013900">
+      <ele>789.00000</ele>
+      <time>2010-01-01T01:39:58Z</time>
+    </rtept>
+    <rtept lat="14.74052000" lon="120.4014300">
+      <ele>789.00000</ele>
+      <time>2010-01-01T01:40:00Z</time>
+    </rtept>
+    <rtept lat="14.74058000" lon="120.4014800">
+      <ele>788.00000</ele>
+      <time>2010-01-01T01:40:03Z</time>
+    </rtept>
+    <rtept lat="14.74065000" lon="120.4015200">
+      <ele>786.00000</ele>
+      <time>2010-01-01T01:40:06Z</time>
+    </rtept>
+    <rtept lat="14.74077000" lon="120.4015800">
+      <ele>783.00000</ele>
+      <time>2010-01-01T01:40:12Z</time>
+    </rtept>
+    <rtept lat="14.74098000" lon="120.4016800">
+      <ele>778.00000</ele>
+      <time>2010-01-01T01:40:21Z</time>
+    </rtept>
+    <rtept lat="14.74116000" lon="120.4017800">
+      <ele>774.00000</ele>
+      <time>2010-01-01T01:40:29Z</time>
+    </rtept>
+    <rtept lat="14.74128000" lon="120.4018800">
+      <ele>772.00000</ele>
+      <time>2010-01-01T01:40:35Z</time>
+    </rtept>
+    <rtept lat="14.74133000" lon="120.4019600">
+      <ele>771.00000</ele>
+      <time>2010-01-01T01:40:39Z</time>
+    </rtept>
+    <rtept lat="14.74139000" lon="120.4020600">
+      <ele>769.00000</ele>
+      <time>2010-01-01T01:40:44Z</time>
+    </rtept>
+    <rtept lat="14.74141000" lon="120.4021200">
+      <ele>768.00000</ele>
+      <time>2010-01-01T01:40:46Z</time>
+    </rtept>
+    <rtept lat="14.74141000" lon="120.4021800">
+      <ele>767.00000</ele>
+      <time>2010-01-01T01:40:48Z</time>
+    </rtept>
+    <rtept lat="14.74139000" lon="120.4022300">
+      <ele>767.00000</ele>
+      <time>2010-01-01T01:40:50Z</time>
+    </rtept>
+    <rtept lat="14.74129000" lon="120.4023800">
+      <ele>767.00000</ele>
+      <time>2010-01-01T01:40:57Z</time>
+    </rtept>
+    <rtept lat="14.74120000" lon="120.4024900">
+      <ele>769.00000</ele>
+      <time>2010-01-01T01:41:03Z</time>
+    </rtept>
+    <rtept lat="14.74116000" lon="120.4026000">
+      <ele>772.00000</ele>
+      <time>2010-01-01T01:41:08Z</time>
+    </rtept>
+    <rtept lat="14.74114000" lon="120.4027200">
+      <ele>774.00000</ele>
+      <time>2010-01-01T01:41:12Z</time>
+    </rtept>
+    <rtept lat="14.74114000" lon="120.4028600">
+      <ele>775.00000</ele>
+      <time>2010-01-01T01:41:18Z</time>
+    </rtept>
+    <rtept lat="14.74118000" lon="120.4030600">
+      <ele>774.00000</ele>
+      <time>2010-01-01T01:41:26Z</time>
+    </rtept>
+    <rtept lat="14.74124000" lon="120.4031900">
+      <ele>768.00000</ele>
+      <time>2010-01-01T01:41:31Z</time>
+    </rtept>
+    <rtept lat="14.74134000" lon="120.4033700">
+      <ele>759.00000</ele>
+      <time>2010-01-01T01:41:39Z</time>
+    </rtept>
+    <rtept lat="14.74143000" lon="120.4035000">
+      <ele>754.00000</ele>
+      <time>2010-01-01T01:41:45Z</time>
+    </rtept>
+    <rtept lat="14.74150000" lon="120.4035900">
+      <ele>751.00000</ele>
+      <time>2010-01-01T01:41:50Z</time>
+    </rtept>
+    <rtept lat="14.74156000" lon="120.4036500">
+      <ele>748.00000</ele>
+      <time>2010-01-01T01:41:53Z</time>
+    </rtept>
+    <rtept lat="14.74163000" lon="120.4037000">
+      <ele>745.00000</ele>
+      <time>2010-01-01T01:41:57Z</time>
+    </rtept>
+    <rtept lat="14.74170000" lon="120.4037700">
+      <ele>743.00000</ele>
+      <time>2010-01-01T01:42:01Z</time>
+    </rtept>
+    <rtept lat="14.74174000" lon="120.4038400">
+      <ele>743.00000</ele>
+      <time>2010-01-01T01:42:04Z</time>
+    </rtept>
+    <rtept lat="14.74175000" lon="120.4038900">
+      <ele>744.00000</ele>
+      <time>2010-01-01T01:42:06Z</time>
+    </rtept>
+    <rtept lat="14.74175000" lon="120.4039700">
+      <ele>744.00000</ele>
+      <time>2010-01-01T01:42:09Z</time>
+    </rtept>
+    <rtept lat="14.74173000" lon="120.4040500">
+      <ele>745.00000</ele>
+      <time>2010-01-01T01:42:12Z</time>
+    </rtept>
+    <rtept lat="14.74170000" lon="120.4041100">
+      <ele>747.00000</ele>
+      <time>2010-01-01T01:42:15Z</time>
+    </rtept>
+    <rtept lat="14.74165000" lon="120.4041800">
+      <ele>749.00000</ele>
+      <time>2010-01-01T01:42:18Z</time>
+    </rtept>
+    <rtept lat="14.74160000" lon="120.4042600">
+      <ele>751.00000</ele>
+      <time>2010-01-01T01:42:22Z</time>
+    </rtept>
+    <rtept lat="14.74158000" lon="120.4043000">
+      <ele>751.00000</ele>
+      <time>2010-01-01T01:42:23Z</time>
+    </rtept>
+    <rtept lat="14.74156000" lon="120.4043500">
+      <ele>752.00000</ele>
+      <time>2010-01-01T01:42:25Z</time>
+    </rtept>
+    <rtept lat="14.74156000" lon="120.4044100">
+      <ele>751.00000</ele>
+      <time>2010-01-01T01:42:28Z</time>
+    </rtept>
+    <rtept lat="14.74157000" lon="120.4044400">
+      <ele>749.00000</ele>
+      <time>2010-01-01T01:42:29Z</time>
+    </rtept>
+    <rtept lat="14.74159000" lon="120.4044800">
+      <ele>748.00000</ele>
+      <time>2010-01-01T01:42:31Z</time>
+    </rtept>
+    <rtept lat="14.74163000" lon="120.4045200">
+      <ele>746.00000</ele>
+      <time>2010-01-01T01:42:33Z</time>
+    </rtept>
+    <rtept lat="14.74170000" lon="120.4045700">
+      <ele>743.00000</ele>
+      <time>2010-01-01T01:42:36Z</time>
+    </rtept>
+    <rtept lat="14.74181000" lon="120.4046500">
+      <ele>739.00000</ele>
+      <time>2010-01-01T01:42:42Z</time>
+    </rtept>
+    <rtept lat="14.74191000" lon="120.4047300">
+      <ele>735.00000</ele>
+      <time>2010-01-01T01:42:47Z</time>
+    </rtept>
+    <rtept lat="14.74198000" lon="120.4047800">
+      <ele>734.00000</ele>
+      <time>2010-01-01T01:42:50Z</time>
+    </rtept>
+    <rtept lat="14.74203000" lon="120.4048200">
+      <ele>733.00000</ele>
+      <time>2010-01-01T01:42:53Z</time>
+    </rtept>
+    <rtept lat="14.74206000" lon="120.4048700">
+      <ele>733.00000</ele>
+      <time>2010-01-01T01:42:55Z</time>
+    </rtept>
+    <rtept lat="14.74208000" lon="120.4049200">
+      <ele>733.00000</ele>
+      <time>2010-01-01T01:42:57Z</time>
+    </rtept>
+    <rtept lat="14.74209000" lon="120.4049800">
+      <ele>734.00000</ele>
+      <time>2010-01-01T01:42:59Z</time>
+    </rtept>
+    <rtept lat="14.74209000" lon="120.4050200">
+      <ele>734.00000</ele>
+      <time>2010-01-01T01:43:01Z</time>
+    </rtept>
+    <rtept lat="14.74207000" lon="120.4051100">
+      <ele>736.00000</ele>
+      <time>2010-01-01T01:43:05Z</time>
+    </rtept>
+    <rtept lat="14.74203000" lon="120.4052800">
+      <ele>741.00000</ele>
+      <time>2010-01-01T01:43:11Z</time>
+    </rtept>
+    <rtept lat="14.74197000" lon="120.4055100">
+      <ele>744.00000</ele>
+      <time>2010-01-01T01:43:21Z</time>
+    </rtept>
+    <rtept lat="14.74194000" lon="120.4056300">
+      <ele>743.00000</ele>
+      <time>2010-01-01T01:43:25Z</time>
+    </rtept>
+    <rtept lat="14.74193000" lon="120.4057100">
+      <ele>740.00000</ele>
+      <time>2010-01-01T01:43:29Z</time>
+    </rtept>
+    <rtept lat="14.74194000" lon="120.4057800">
+      <ele>737.00000</ele>
+      <time>2010-01-01T01:43:31Z</time>
+    </rtept>
+    <rtept lat="14.74196000" lon="120.4058400">
+      <ele>734.00000</ele>
+      <time>2010-01-01T01:43:34Z</time>
+    </rtept>
+    <rtept lat="14.74199000" lon="120.4058800">
+      <ele>732.00000</ele>
+      <time>2010-01-01T01:43:36Z</time>
+    </rtept>
+    <rtept lat="14.74203000" lon="120.4059200">
+      <ele>730.00000</ele>
+      <time>2010-01-01T01:43:38Z</time>
+    </rtept>
+    <rtept lat="14.74211000" lon="120.4059800">
+      <ele>727.00000</ele>
+      <time>2010-01-01T01:43:42Z</time>
+    </rtept>
+    <rtept lat="14.74226000" lon="120.4060900">
+      <ele>720.00000</ele>
+      <time>2010-01-01T01:43:49Z</time>
+    </rtept>
+    <rtept lat="14.74244000" lon="120.4062300">
+      <ele>714.00000</ele>
+      <time>2010-01-01T01:43:58Z</time>
+    </rtept>
+    <rtept lat="14.74251000" lon="120.4062800">
+      <ele>711.00000</ele>
+      <time>2010-01-01T01:44:02Z</time>
+    </rtept>
+    <rtept lat="14.74257000" lon="120.4063200">
+      <ele>710.00000</ele>
+      <time>2010-01-01T01:44:05Z</time>
+    </rtept>
+    <rtept lat="14.74263000" lon="120.4063500">
+      <ele>709.00000</ele>
+      <time>2010-01-01T01:44:07Z</time>
+    </rtept>
+    <rtept lat="14.74269000" lon="120.4063900">
+      <ele>708.00000</ele>
+      <time>2010-01-01T01:44:10Z</time>
+    </rtept>
+    <rtept lat="14.74274000" lon="120.4064600">
+      <ele>708.00000</ele>
+      <time>2010-01-01T01:44:13Z</time>
+    </rtept>
+    <rtept lat="14.74279000" lon="120.4065400">
+      <ele>708.00000</ele>
+      <time>2010-01-01T01:44:17Z</time>
+    </rtept>
+    <rtept lat="14.74286000" lon="120.4066700">
+      <ele>708.00000</ele>
+      <time>2010-01-01T01:44:23Z</time>
+    </rtept>
+    <rtept lat="14.74298000" lon="120.4068600">
+      <ele>706.00000</ele>
+      <time>2010-01-01T01:44:32Z</time>
+    </rtept>
+    <rtept lat="14.74311000" lon="120.4070400">
+      <ele>704.00000</ele>
+      <time>2010-01-01T01:44:40Z</time>
+    </rtept>
+    <rtept lat="14.74321000" lon="120.4072200">
+      <ele>704.00000</ele>
+      <time>2010-01-01T01:44:48Z</time>
+    </rtept>
+    <rtept lat="14.74329000" lon="120.4073800">
+      <ele>700.00000</ele>
+      <time>2010-01-01T01:44:55Z</time>
+    </rtept>
+    <rtept lat="14.74335000" lon="120.4075400">
+      <ele>698.00000</ele>
+      <time>2010-01-01T01:45:02Z</time>
+    </rtept>
+    <rtept lat="14.74342000" lon="120.4077000">
+      <ele>694.00000</ele>
+      <time>2010-01-01T01:45:09Z</time>
+    </rtept>
+    <rtept lat="14.74348000" lon="120.4078200">
+      <ele>691.00000</ele>
+      <time>2010-01-01T01:45:14Z</time>
+    </rtept>
+    <rtept lat="14.74358000" lon="120.4079600">
+      <ele>686.00000</ele>
+      <time>2010-01-01T01:45:21Z</time>
+    </rtept>
+    <rtept lat="14.74375000" lon="120.4081500">
+      <ele>681.00000</ele>
+      <time>2010-01-01T01:45:31Z</time>
+    </rtept>
+    <rtept lat="14.74384000" lon="120.4082500">
+      <ele>679.00000</ele>
+      <time>2010-01-01T01:45:36Z</time>
+    </rtept>
+    <rtept lat="14.74397000" lon="120.4083700">
+      <ele>675.00000</ele>
+      <time>2010-01-01T01:45:43Z</time>
+    </rtept>
+    <rtept lat="14.74408000" lon="120.4084800">
+      <ele>670.00000</ele>
+      <time>2010-01-01T01:45:49Z</time>
+    </rtept>
+    <rtept lat="14.74413000" lon="120.4085400">
+      <ele>669.00000</ele>
+      <time>2010-01-01T01:45:52Z</time>
+    </rtept>
+    <rtept lat="14.74416000" lon="120.4086100">
+      <ele>669.00000</ele>
+      <time>2010-01-01T01:45:55Z</time>
+    </rtept>
+    <rtept lat="14.74418000" lon="120.4086600">
+      <ele>668.00000</ele>
+      <time>2010-01-01T01:45:57Z</time>
+    </rtept>
+    <rtept lat="14.74418000" lon="120.4087100">
+      <ele>668.00000</ele>
+      <time>2010-01-01T01:45:59Z</time>
+    </rtept>
+    <rtept lat="14.74418000" lon="120.4087400">
+      <ele>668.00000</ele>
+      <time>2010-01-01T01:46:00Z</time>
+    </rtept>
+    <rtept lat="14.74416000" lon="120.4087700">
+      <ele>668.00000</ele>
+      <time>2010-01-01T01:46:02Z</time>
+    </rtept>
+    <rtept lat="14.74414000" lon="120.4087900">
+      <ele>669.00000</ele>
+      <time>2010-01-01T01:46:03Z</time>
+    </rtept>
+    <rtept lat="14.74411000" lon="120.4088000">
+      <ele>670.00000</ele>
+      <time>2010-01-01T01:46:04Z</time>
+    </rtept>
+    <rtept lat="14.74407000" lon="120.4088100">
+      <ele>671.00000</ele>
+      <time>2010-01-01T01:46:06Z</time>
+    </rtept>
+    <rtept lat="14.74398000" lon="120.4088200">
+      <ele>673.00000</ele>
+      <time>2010-01-01T01:46:09Z</time>
+    </rtept>
+    <rtept lat="14.74391000" lon="120.4088200">
+      <ele>675.00000</ele>
+      <time>2010-01-01T01:46:12Z</time>
+    </rtept>
+    <rtept lat="14.74381000" lon="120.4088400">
+      <ele>678.00000</ele>
+      <time>2010-01-01T01:46:16Z</time>
+    </rtept>
+    <rtept lat="14.74373000" lon="120.4088600">
+      <ele>680.00000</ele>
+      <time>2010-01-01T01:46:20Z</time>
+    </rtept>
+    <rtept lat="14.74361000" lon="120.4089000">
+      <ele>683.00000</ele>
+      <time>2010-01-01T01:46:25Z</time>
+    </rtept>
+    <rtept lat="14.74352000" lon="120.4089500">
+      <ele>682.00000</ele>
+      <time>2010-01-01T01:46:29Z</time>
+    </rtept>
+    <rtept lat="14.74346000" lon="120.4090200">
+      <ele>680.00000</ele>
+      <time>2010-01-01T01:46:32Z</time>
+    </rtept>
+    <rtept lat="14.74339000" lon="120.4091400">
+      <ele>675.00000</ele>
+      <time>2010-01-01T01:46:38Z</time>
+    </rtept>
+    <rtept lat="14.74332000" lon="120.4092700">
+      <ele>670.00000</ele>
+      <time>2010-01-01T01:46:44Z</time>
+    </rtept>
+    <rtept lat="14.74327000" lon="120.4093500">
+      <ele>667.00000</ele>
+      <time>2010-01-01T01:46:47Z</time>
+    </rtept>
+    <rtept lat="14.74321000" lon="120.4094400">
+      <ele>663.00000</ele>
+      <time>2010-01-01T01:46:51Z</time>
+    </rtept>
+    <rtept lat="14.74313000" lon="120.4095100">
+      <ele>662.00000</ele>
+      <time>2010-01-01T01:46:56Z</time>
+    </rtept>
+    <rtept lat="14.74301000" lon="120.4096500">
+      <ele>657.00000</ele>
+      <time>2010-01-01T01:47:03Z</time>
+    </rtept>
+    <rtept lat="14.74289000" lon="120.4098100">
+      <ele>654.00000</ele>
+      <time>2010-01-01T01:47:11Z</time>
+    </rtept>
+    <rtept lat="14.74262000" lon="120.4102500">
+      <ele>650.00000</ele>
+      <time>2010-01-01T01:47:31Z</time>
+    </rtept>
+    <rtept lat="14.74248000" lon="120.4104700">
+      <ele>645.00000</ele>
+      <time>2010-01-01T01:47:41Z</time>
+    </rtept>
+    <rtept lat="14.74239000" lon="120.4106300">
+      <ele>642.00000</ele>
+      <time>2010-01-01T01:47:48Z</time>
+    </rtept>
+    <rtept lat="14.74226000" lon="120.4108600">
+      <ele>642.00000</ele>
+      <time>2010-01-01T01:47:59Z</time>
+    </rtept>
+    <rtept lat="14.74211000" lon="120.4110600">
+      <ele>638.00000</ele>
+      <time>2010-01-01T01:48:08Z</time>
+    </rtept>
+    <rtept lat="14.74203000" lon="120.4112400">
+      <ele>633.00000</ele>
+      <time>2010-01-01T01:48:16Z</time>
+    </rtept>
+    <rtept lat="14.74198000" lon="120.4113700">
+      <ele>628.00000</ele>
+      <time>2010-01-01T01:48:21Z</time>
+    </rtept>
+    <rtept lat="14.74195000" lon="120.4115300">
+      <ele>625.00000</ele>
+      <time>2010-01-01T01:48:28Z</time>
+    </rtept>
+    <rtept lat="14.74194000" lon="120.4117600">
+      <ele>624.00000</ele>
+      <time>2010-01-01T01:48:37Z</time>
+    </rtept>
+    <rtept lat="14.74195000" lon="120.4120000">
+      <ele>623.00000</ele>
+      <time>2010-01-01T01:48:46Z</time>
+    </rtept>
+    <rtept lat="14.74196000" lon="120.4121100">
+      <ele>622.00000</ele>
+      <time>2010-01-01T01:48:50Z</time>
+    </rtept>
+    <rtept lat="14.74197000" lon="120.4122600">
+      <ele>619.00000</ele>
+      <time>2010-01-01T01:48:56Z</time>
+    </rtept>
+    <rtept lat="14.74195000" lon="120.4124000">
+      <ele>620.00000</ele>
+      <time>2010-01-01T01:49:02Z</time>
+    </rtept>
+    <rtept lat="14.74193000" lon="120.4125000">
+      <ele>620.00000</ele>
+      <time>2010-01-01T01:49:06Z</time>
+    </rtept>
+    <rtept lat="14.74188000" lon="120.4126200">
+      <ele>619.00000</ele>
+      <time>2010-01-01T01:49:11Z</time>
+    </rtept>
+    <rtept lat="14.74182000" lon="120.4128400">
+      <ele>615.00000</ele>
+      <time>2010-01-01T01:49:19Z</time>
+    </rtept>
+    <rtept lat="14.74179000" lon="120.4130200">
+      <ele>612.00000</ele>
+      <time>2010-01-01T01:49:27Z</time>
+    </rtept>
+    <rtept lat="14.74178000" lon="120.4131700">
+      <ele>610.00000</ele>
+      <time>2010-01-01T01:49:32Z</time>
+    </rtept>
+    <rtept lat="14.74179000" lon="120.4133400">
+      <ele>608.00000</ele>
+      <time>2010-01-01T01:49:39Z</time>
+    </rtept>
+    <rtept lat="14.74181000" lon="120.4135400">
+      <ele>604.00000</ele>
+      <time>2010-01-01T01:49:47Z</time>
+    </rtept>
+    <rtept lat="14.74187000" lon="120.4137700">
+      <ele>598.00000</ele>
+      <time>2010-01-01T01:49:56Z</time>
+    </rtept>
+    <rtept lat="14.74192000" lon="120.4139500">
+      <ele>594.00000</ele>
+      <time>2010-01-01T01:50:03Z</time>
+    </rtept>
+    <rtept lat="14.74193000" lon="120.4140800">
+      <ele>597.00000</ele>
+      <time>2010-01-01T01:50:08Z</time>
+    </rtept>
+    <rtept lat="14.74194000" lon="120.4142100">
+      <ele>599.00000</ele>
+      <time>2010-01-01T01:50:13Z</time>
+    </rtept>
+    <rtept lat="14.74194000" lon="120.4144000">
+      <ele>597.00000</ele>
+      <time>2010-01-01T01:50:21Z</time>
+    </rtept>
+    <rtept lat="14.74193000" lon="120.4146800">
+      <ele>591.00000</ele>
+      <time>2010-01-01T01:50:31Z</time>
+    </rtept>
+    <rtept lat="14.74194000" lon="120.4148800">
+      <ele>584.00000</ele>
+      <time>2010-01-01T01:50:39Z</time>
+    </rtept>
+    <rtept lat="14.74196000" lon="120.4150400">
+      <ele>579.00000</ele>
+      <time>2010-01-01T01:50:45Z</time>
+    </rtept>
+    <rtept lat="14.74199000" lon="120.4151900">
+      <ele>578.00000</ele>
+      <time>2010-01-01T01:50:51Z</time>
+    </rtept>
+    <rtept lat="14.74202000" lon="120.4153100">
+      <ele>577.00000</ele>
+      <time>2010-01-01T01:50:56Z</time>
+    </rtept>
+    <rtept lat="14.74205000" lon="120.4154000">
+      <ele>576.00000</ele>
+      <time>2010-01-01T01:51:00Z</time>
+    </rtept>
+    <rtept lat="14.74213000" lon="120.4156000">
+      <ele>574.00000</ele>
+      <time>2010-01-01T01:51:08Z</time>
+    </rtept>
+    <rtept lat="14.74214000" lon="120.4156100">
+      <ele>574.00000</ele>
+      <time>2010-01-01T01:51:09Z</time>
+    </rtept>
+    <rtept lat="14.74198000" lon="120.4156800">
+      <ele>575.00000</ele>
+      <time>2010-01-01T01:51:16Z</time>
+    </rtept>
+  </rte>
+</gpx>
+

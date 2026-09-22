@@ -17,6 +17,7 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField("String", "EASY_SEND_SMS_API_KEY", "\"eoatavgcxi5xeiacx5w4wdyvydrbddfn\"")
     }
 
     buildTypes {
@@ -43,6 +44,7 @@ android {
         viewBinding = true
         compose = true
         resValues = true
+        buildConfig = true
     }
 }
 

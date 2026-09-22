@@ -62,14 +62,12 @@ class LoginActivity : AppCompatActivity() {
                     val user = auth.currentUser
                     
                     user?.reload()?.addOnCompleteListener { reloadTask ->
-                        if (user != null) {
-                            if (!user.isEmailVerified) {
-                                setLoading(false)
-                                showVerificationDialog(user)
-                                auth.signOut()
-                            } else {
-                                checkUserRoleAndNavigate(user.uid)
-                            }
+                        if (!user.isEmailVerified) {
+                            setLoading(false)
+                            showVerificationDialog(user)
+                            auth.signOut()
+                        } else {
+                            checkUserRoleAndNavigate(user.uid)
                         }
                     }
                 } else {

@@ -29,7 +29,7 @@ abstract class TrailDatabase : RoomDatabase() {
                     TrailDatabase::class.java,
                     "trail_database"
                 )
-                .fallbackToDestructiveMigration()
+                .fallbackToDestructiveMigration(true)
                 .build()
                 INSTANCE = instance
                 instance

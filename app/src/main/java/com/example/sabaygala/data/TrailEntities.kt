@@ -15,20 +15,30 @@ data class TrailEntity(
     val distanceKm: Double = 0.0,
     val estimatedTime: String = "",
     val difficulty: String = "",
-    val difficultyScale: Int = 1, // REQUIREMENT: 1/9 to 9/9 scale
+    val difficultyScale: Int = 1,
     val description: String = "",
     val imageUrl: String? = null,
     @JvmField
     val isSynced: Boolean = false,
     @JvmField
-    val isValidated: Boolean = false,
+    var isValidated: Boolean = false,
     val creatorId: String? = null,
     @JvmField
     val isDownloaded: Boolean = false,
-    val color: String = "#4CAF50", // Hex color for the trail
-    val responderPhone: String = "09707643545", // Dynamic LGU Responder Number
+    val color: String = "#4CAF50",
+    val responderPhone: String = "09707643545",
     
-    // NEW: Professional Tracking Stats
+    // Admin Review Metadata
+    val routeSource: String = "",
+    val sourceSubmissionId: String = "",
+    val routeUpdatedAt: Long = 0L,
+    
+    // Safety Status (Route-wide)
+    var safetyStatus: String = "SAFE", // SAFE, WARNING, HAZARD
+    var safetyReason: String = "",
+    var safetyExpiresAt: Long = 0L,
+
+    // Professional Tracking Stats
     val elevationGain: Int = 0,
     val elevationLoss: Int = 0,
     val minAltitude: Int = 0,
@@ -36,13 +46,12 @@ data class TrailEntity(
     val avgSpeed: Double = 0.0,
     val durationSeconds: Long = 0,
     
-    // NEW: Metadata for Validation
-    val surfaceType: String = "Mixed", // Dirt, Rocky, Paved, Mixed
-    val hazards: String = "", // Comma-separated list
+    val surfaceType: String = "Mixed",
+    val hazards: String = "",
     val waterAccess: Boolean = false,
-    val shadeCoverage: String = "Medium", // High, Medium, Low
+    val shadeCoverage: String = "Medium",
     val bestSeason: String = "Year-round",
-    val status: String = "active" // active, pending, rejected
+    val status: String = "active"
 )
 
 @Entity(tableName = "trail_nodes")
@@ -55,8 +64,15 @@ data class TrailNodeEntity(
     val elevation: Int = 0, 
     val isCheckpoint: Boolean = false,
     val description: String = "",
-    val nodeType: String = "waypoint", // waypoint, sharp_turn, elevation_change, manual, start, end
-    val timestamp: Long = 0L
+    val nodeType: String = "waypoint",
+    val timestamp: Long = 0L,
+    
+    // Path Order
+    val sequenceIndex: Int = 0,
+    
+    // Dynamic Safety for Checkpoints
+    var hazardStatus: String = "SAFE", // SAFE, WARNING, HAZARD
+    var hazardDescription: String = ""
 ) {
     fun toLatLng() = LatLng(latitude, longitude)
 }
@@ -91,7 +107,7 @@ data class GearShopEntity(
     val description: String,
     val latitude: Double,
     val longitude: Double,
-    val gearList: String, // Comma separated list for Room simplicity
+    val gearList: String,
     val imageUrl: String? = null
 )
 

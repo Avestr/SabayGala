@@ -2,18 +2,15 @@ package com.example.sabaygala.workers
 
 import android.content.Context
 import android.util.Log
-import com.example.sabaygala.R
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
+import com.example.sabaygala.services.EasySendSmsGateway
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.FirebaseDatabase
 import com.google.firebase.database.ServerValue
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
-import okhttp3.FormBody
-import okhttp3.OkHttpClient
-import okhttp3.Request
 
 class EmergencyWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
 
@@ -45,8 +42,8 @@ class EmergencyWorker(context: Context, params: WorkerParameters) : CoroutineWor
             // Push to Firebase first
             firebaseDb.child("sos_alerts").child(userId).setValue(alertData).await()
             
-            // 2. Send via Semaphore SMS API (Philippines Local Gateway)
-            sendSosViaSemaphore(userName, type, mapsLink)
+            // 2. Send via Easy Send SMS API
+            sendSosViaEasySendSms(userName, type, mapsLink)
             
             Result.success()
         } catch (e: Exception) {
@@ -55,32 +52,10 @@ class EmergencyWorker(context: Context, params: WorkerParameters) : CoroutineWor
         }
     }
 
-    private fun sendSosViaSemaphore(userName: String, type: String, mapsLink: String) {
-        val apiKey = applicationContext.getString(R.string.semaphore_api_key)
+    private fun sendSosViaEasySendSms(userName: String, type: String, mapsLink: String) {
         val toNumber = "09707643545" // Your Responder/Admin number
-        
         val message = "🚨 SABAYGALA SOS!\nHiker: $userName\nIssue: $type\nLocation: $mapsLink"
         
-        val client = OkHttpClient()
-        val formBody = FormBody.Builder()
-            .add("apikey", apiKey)
-            .add("number", toNumber)
-            .add("message", message)
-            .add("sendername", "SABAYGALA") // Requirement: Professional Sender Name
-            .build()
-            
-        val request = Request.Builder()
-            .url("https://api.semaphore.co/api/v4/messages")
-            .post(formBody)
-            .build()
-            
-        client.newCall(request).execute().use { response ->
-            if (!response.isSuccessful) {
-                Log.e("Semaphore", "Failed to send SMS: ${response.code}")
-                throw Exception("Semaphore API error")
-            } else {
-                Log.d("Semaphore", "Emergency SMS sent successfully to $toNumber")
-            }
-        }
+        EasySendSmsGateway.sendSms(toNumber, message)
     }
 }

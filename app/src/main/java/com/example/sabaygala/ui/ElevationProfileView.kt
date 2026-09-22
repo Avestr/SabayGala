@@ -52,6 +52,10 @@ class ElevationProfileView @JvmOverloads constructor(
         invalidate()
     }
 
+    override fun performClick(): Boolean {
+        return super.performClick()
+    }
+
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
         if (elevations.size < 2) return

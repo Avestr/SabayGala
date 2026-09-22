@@ -26,13 +26,14 @@ import com.example.sabaygala.models.TrailNode
 import com.example.sabaygala.models.TrailEdge
 import kotlin.math.abs
 import com.example.sabaygala.services.SmsQueueManager
+import com.example.sabaygala.workers.InactivityCheckWorker
 import com.google.android.gms.location.*
 import com.google.android.gms.maps.model.LatLng
 import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.database.FirebaseDatabase
-import com.google.firebase.database.ServerValue
+import com.google.firebase.database.*
 import com.google.maps.android.SphericalUtil
 import kotlinx.coroutines.*
+import kotlinx.coroutines.tasks.await
 import java.text.SimpleDateFormat
 import java.util.*
 import java.util.concurrent.TimeUnit
@@ -70,11 +71,12 @@ class TrackingService : Service() {
     // Abnormal Pacing Detection Constants
     private val paceCheckIntervalMillis = 10 * 60 * 1000 // Check every 10 mins
     private var lastPaceCheckTime = System.currentTimeMillis()
-    private val minimumSafeSpeedMps = 0.3 // Approx 1km/h - anything lower is "abnormal" for an active hike
+    private val minimumSafeSpeedMps = 0.3
 
     private var activeTrailId: String? = null
     private var activeTrailName: String? = null
-    private var responderPhone: String = "09707643545" // Default
+    private var safetyStatusListener: ValueEventListener? = null
+    private var responderPhone: String = "09707643545"
     private var startTime: Long = 0
     private var totalDistance: Double = 0.0
 
@@ -142,22 +144,30 @@ class TrackingService : Service() {
                     Log.d("TrackingService", "Loaded dynamic responder for $activeTrailName: $responderPhone")
                 }
 
-                val nodes = db.getAllNodes().map { TrailNode(it.id, it.name, it.latitude, it.longitude, it.isCheckpoint, it.description) }
-                val edges = db.getAllEdges().map { 
-                    TrailEdge(
-                        it.startNodeId, 
-                        it.endNodeId, 
-                        it.distanceMeters, 
-                        it.difficultyMultiplier,
-                        it.hazardMultiplier
-                    ) 
+                // Requirement: Admin Route Contract
+                // Fetch the approved route from Firebase if possible, otherwise use local nodes
+                val remoteRouteSnap = database.child("trails").child(trailId).child("route").get().await()
+                
+                if (remoteRouteSnap.exists()) {
+                    val points = mutableListOf<LatLng>()
+                    remoteRouteSnap.children.forEach { pSnap ->
+                        val lat = pSnap.child("latitude").value as? Double ?: 0.0
+                        val lon = pSnap.child("longitude").value as? Double ?: 0.0
+                        points.add(LatLng(lat, lon))
+                    }
+                    pathLatLngs = points
+                    Log.d("TrackingService", "Loaded approved path from Firebase: ${points.size} points")
+                } else {
+                    val nodes = db.getAllNodes().filter { it.trailId == trailId }
+                        .map { TrailNode(it.id, it.name, it.latitude, it.longitude, it.isCheckpoint, it.description) }
+                    
+                    if (nodes.isNotEmpty()) {
+                        pathLatLngs = nodes.map { it.toLatLng() }
+                        Log.d("TrackingService", "Falling back to local nodes for path: ${nodes.size} nodes")
+                    }
                 }
                 
-                if (nodes.isNotEmpty() && edges.isNotEmpty()) {
-                    val algorithm = DijkstraAlgorithm(nodes, edges)
-                    currentPath = algorithm.findPath(nodes.first().id, nodes.last().id)
-                    pathLatLngs = currentPath.map { LatLng(it.latitude, it.longitude) }
-                    
+                if (pathLatLngs.isNotEmpty()) {
                     // Pre-calculate cumulative lengths for O(1) distance calculation
                     var accumulated = 0.0
                     val lengths = mutableListOf(0.0)
@@ -166,14 +176,56 @@ class TrackingService : Service() {
                         lengths.add(accumulated)
                     }
                     cumulativePathLengths = lengths
-                    
                     totalDistance = accumulated
-                    setupGeofences(nodes.filter { it.isCheckpoint })
+                    
+                    // Setup geofences for nodes
+                    val nodes = db.getAllNodes().filter { it.trailId == trailId && it.isCheckpoint }
+                    setupGeofences(nodes.map { TrailNode(it.id, it.name, it.latitude, it.longitude, it.isCheckpoint, it.description) })
                 }
             } catch (e: Exception) {
                 Log.e("TrackingService", "Error loading trail data: ${e.message}")
             }
         }
+    }
+
+    /**
+     * Requirement: Real-Time Route Hazard Alerting
+     * Monitors route-wide status changes during an active hike.
+     */
+    private fun startSafetyMonitoring(trailId: String) {
+        safetyStatusListener?.let { 
+            database.child("trail_route_status").child(trailId).removeEventListener(it)
+        }
+        
+        safetyStatusListener = object : ValueEventListener {
+            override fun onDataChange(snapshot: DataSnapshot) {
+                val status = snapshot.child("status").value?.toString() ?: "SAFE"
+                val reason = snapshot.child("reason").value?.toString() ?: ""
+                
+                if (status == "HAZARD") {
+                    sendSafetyAlert("URGENT: Route Closed! $reason")
+                    logActivity("hike_hazard_alert", mapOf("trailId" to trailId, "status" to "HAZARD", "reason" to reason))
+                } else if (status == "WARNING") {
+                    sendSafetyAlert("Safety Warning: $reason")
+                    logActivity("hike_hazard_alert", mapOf("trailId" to trailId, "status" to "WARNING", "reason" to reason))
+                }
+            }
+            override fun onCancelled(error: DatabaseError) {}
+        }
+        
+        database.child("trail_route_status").child(trailId).addValueEventListener(safetyStatusListener!!)
+    }
+
+    private fun logActivity(eventType: String, details: Map<String, Any>) {
+        val userId = auth.currentUser?.uid ?: return
+        val eventId = "event_${System.currentTimeMillis()}"
+        val event = mutableMapOf<String, Any>(
+            "userId" to userId,
+            "eventType" to eventType,
+            "timestamp" to ServerValue.TIMESTAMP
+        )
+        event.putAll(details)
+        database.child("user_activity").child(eventId).setValue(event)
     }
 
     private fun scheduleSmsWorker() {
@@ -248,13 +300,14 @@ class TrackingService : Service() {
             }
             
             val userId = auth.currentUser?.uid
-            if (userId != null && lastMovementTime != 0L) {
-                val currentTime = System.currentTimeMillis()
-                if (currentTime - lastMovementTime > inactivityThresholdMillis) {
-                   // If recovering from inactivity, reset status to ACTIVE
-                   database.child("hikers").child(userId).child("status").setValue("ACTIVE")
-                   database.child("active_hikes").child(userId).child("status").setValue("ACTIVE")
-                }
+            if (userId != null) {
+                val resets = mapOf(
+                    "isResting" to false,
+                    "lastRestingPromptTime" to 0L,
+                    "status" to "ACTIVE"
+                )
+                database.child("hikers").child(userId).updateChildren(resets)
+                database.child("active_hikes").child(userId).updateChildren(resets)
             }
             
             lastLocation = currentLocation
@@ -324,6 +377,9 @@ class TrackingService : Service() {
             resetRecordingStats()
         }
 
+        // Start the background Inactivity Check Worker
+        InactivityCheckWorker.scheduleNextCheck(this)
+
         createNotificationChannel()
         val statusMsg = if (isRecordingMode) "Recording new trail..." else "SabayGala Safety Monitor is active"
         val notification = createNotification(statusMsg + (if (activeTrailName != null) " on $activeTrailName" else ""))
@@ -346,6 +402,10 @@ class TrackingService : Service() {
         }
 
         loadActiveTrail(activeTrailId)
+        activeTrailId?.let { 
+            startSafetyMonitoring(it)
+            logActivity("hike_started", mapOf("trailId" to it, "trailName" to (activeTrailName ?: "")))
+        }
         
         val interval = if (isRecordingMode) 5000L else activeUpdateIntervalMillis
         startLocationUpdates(interval)
@@ -514,7 +574,8 @@ class TrackingService : Service() {
             "status" to "ACTIVE",
             "profileImageUrl" to (user.photoUrl?.toString() ?: ""),
             "timestamp" to ServerValue.TIMESTAMP,
-            "role" to "active_user"
+            "role" to "active_user",
+            "responderPhone" to responderPhone
         )
         
         activeTrailId?.let { hikerData["trailId"] = it }
@@ -588,13 +649,16 @@ class TrackingService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onDestroy() {
-        val userId = auth.currentUser?.uid
-        if (userId != null) {
-            database.child("active_hikes").child(userId).removeValue()
-            database.child("hikers").child(userId).child("status").get().addOnSuccessListener { 
-                if (it.value != "SOS") {
-                    database.child("hikers").child(userId).child("status").setValue("COMPLETED")
-                }
+        val userId = auth.currentUser?.uid ?: return
+        
+        activeTrailId?.let {
+            logActivity("hike_completed", mapOf("trailId" to it, "distance" to totalDistance))
+        }
+
+        database.child("active_hikes").child(userId).removeValue()
+        database.child("hikers").child(userId).child("status").get().addOnSuccessListener { 
+            if (it.value != "SOS") {
+                database.child("hikers").child(userId).child("status").setValue("COMPLETED")
             }
         }
 
