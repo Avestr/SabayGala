@@ -8,6 +8,7 @@ import androidx.work.WorkManager
 import com.example.sabaygala.data.TrailDataSeeder
 import com.example.sabaygala.workers.HazardCleanupWorker
 import com.google.firebase.FirebaseApp
+import com.google.firebase.database.FirebaseDatabase
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -27,7 +28,13 @@ class SabayGalaApplication : Application() {
             // Initialize Firebase explicitly to ensure all components are ready
             Log.d("SabayGala", "Application: Initializing Firebase")
             FirebaseApp.initializeApp(this)
-            Log.d("SabayGala", "Application: Firebase initialized")
+            
+            // NEW: Enable Firebase Offline Persistence
+            // This allows the app to load data from local cache instantly while syncing
+            val db = FirebaseDatabase.getInstance("https://sabaygala-default-rtdb.asia-southeast1.firebasedatabase.app/")
+            db.setPersistenceEnabled(true)
+            
+            Log.d("SabayGala", "Application: Firebase initialized with persistence")
             
             // Seed database if empty (Requirement: Pre-loaded Bataan trails)
             Log.d("SabayGala", "Application: Starting TrailDataSeeder")

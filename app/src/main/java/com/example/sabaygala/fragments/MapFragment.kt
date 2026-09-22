@@ -1,8 +1,10 @@
 package com.example.sabaygala.fragments
 
 import android.Manifest
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -15,15 +17,15 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Looper
 import android.os.SystemClock
+import android.widget.Button
+import com.example.sabaygala.algorithms.TrailMathUtils
 import android.provider.Settings
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
-import android.widget.ImageView
-import android.widget.TextView
-import android.widget.Toast
+import android.widget.*
 import androidx.appcompat.app.AlertDialog
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
@@ -52,6 +54,7 @@ import com.example.sabaygala.services.SmsQueueManager
 import com.example.sabaygala.services.TrackingService
 import com.example.sabaygala.models.TrailNode
 import com.example.sabaygala.models.TrailEdge
+import com.example.sabaygala.models.HikePost
 import com.example.sabaygala.algorithms.DijkstraAlgorithm
 import com.example.sabaygala.data.GearShopEntity
 import com.google.android.material.chip.Chip
@@ -68,6 +71,7 @@ import com.bumptech.glide.request.target.CustomTarget
 import com.bumptech.glide.request.transition.Transition
 import com.example.sabaygala.data.TrailEntity
 import com.example.sabaygala.data.TrailDatabase
+import com.example.sabaygala.workers.AdminTrailValidationWorker
 import com.google.maps.android.SphericalUtil
 import com.example.sabaygala.workers.EmergencyWorker
 import kotlinx.coroutines.flow.first
@@ -108,6 +112,24 @@ class MapFragment : Fragment(), OnMapReadyCallback {
     private var lastKnownLocation: Location? = null
     private var adminAlertListener: ValueEventListener? = null
     private var buddyTrackingListener: ValueEventListener? = null
+    private var accuracyCircle: Circle? = null
+    
+    private val trackingReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            if (intent?.action == TrackingService.ACTION_TRACKING_UPDATE) {
+                val lat = intent.getDoubleExtra("lat", 0.0)
+                val lon = intent.getDoubleExtra("lon", 0.0)
+                val accuracy = intent.getFloatExtra("accuracy", 0f)
+                val speed = intent.getFloatExtra("speed", 0f)
+                val dist = intent.getDoubleExtra("dist", 0.0)
+                val gain = intent.getIntExtra("gain", 0)
+                val isRec = intent.getBooleanExtra("isRecording", false)
+                val waypointsCount = intent.getIntExtra("waypointsCount", 0)
+
+                updateLiveUI(lat, lon, accuracy, speed, dist, gain, isRec, waypointsCount)
+            }
+        }
+    }
     
     private var pendingTrailId: String? = null
 
@@ -133,6 +155,14 @@ class MapFragment : Fragment(), OnMapReadyCallback {
         initLocationTracking()
         setupAdminAlertListener()
         clearStaleBuddiesFromDb()
+        
+        // REQUIREMENT J: Register Receiver for Background Updates
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            requireContext().registerReceiver(trackingReceiver, IntentFilter(TrackingService.ACTION_TRACKING_UPDATE), Context.RECEIVER_NOT_EXPORTED)
+        } else {
+            @Suppress("UnspecifiedRegisterReceiverFlag")
+            requireContext().registerReceiver(trackingReceiver, IntentFilter(TrackingService.ACTION_TRACKING_UPDATE))
+        }
         
         // Sync UI with TrackingService state
         isTracking = TrackingService.isTracking
@@ -198,8 +228,8 @@ class MapFragment : Fragment(), OnMapReadyCallback {
         }
 
         binding.btnRecordStartStop.setOnClickListener {
-            if (!isRecording) startRecordingTrail()
-            else stopRecordingTrail()
+            if (!isRecording) startRecordingTrailPro()
+            else stopRecordingTrailPro()
         }
         
         binding.btnRecordAddCheckpoint.setOnClickListener {
@@ -236,9 +266,8 @@ class MapFragment : Fragment(), OnMapReadyCallback {
         }
     }
 
-    private fun startRecordingTrail() {
+    private fun startRecordingTrailPro() {
         clearMapArtifacts()
-        
         if (ActivityCompat.checkSelfPermission(requireContext(), Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             checkLocationPermissions()
             return
@@ -248,46 +277,221 @@ class MapFragment : Fragment(), OnMapReadyCallback {
             return
         }
 
-        isRecording = true
-        recordedTrailPoints.clear()
-        recordingDistanceMeters = 0.0
-        recordingElevationGainMeters = 0
-        recordingLastElevation = null
-
-        recordingPolyline?.remove()
-        recordingPolyline = mMap.addPolyline(PolylineOptions().color(Color.RED).width(12f).zIndex(100f))
+        val intent = Intent(requireContext(), TrackingService::class.java).apply {
+            action = "ACTION_START_RECORDING"
+            putExtra("startTime", System.currentTimeMillis())
+        }
         
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            requireContext().startForegroundService(intent)
+        } else {
+            requireContext().startService(intent)
+        }
+
+        isRecording = true
+        isTracking = true
         binding.btnRecordStartStop.text = getString(R.string.stop_recording)
-        binding.recordingStatus.text = getString(R.string.msg_recording_path)
+        binding.recordingStatus.text = getString(R.string.recording_path)
         binding.recChronometer.base = SystemClock.elapsedRealtime()
         binding.recChronometer.start()
+        binding.gpsStatusPanel.visibility = View.VISIBLE
         
-        // Reset labels
-        binding.recLiveDistance.text = getString(R.string.default_0_0km_no_space)
-        binding.recLiveElevation.text = getString(R.string.default_0m)
-        
-        startLocationUpdates() // Force high-accuracy updates for recording
-        Toast.makeText(requireContext(), getString(R.string.msg_recording_path), Toast.LENGTH_SHORT).show()
+        Toast.makeText(requireContext(), "Pro Recording Started!", Toast.LENGTH_SHORT).show()
     }
 
-    private fun stopRecordingTrail() {
+    private fun stopRecordingTrailPro() {
+        // Logic to stop the service for recording
+        requireContext().stopService(Intent(requireContext(), TrackingService::class.java))
         isRecording = false
+        isTracking = false
         binding.btnRecordStartStop.text = getString(R.string.start_recording)
-        binding.recordingStatus.text = getString(R.string.recording_stopped)
         binding.recChronometer.stop()
+        binding.gpsStatusPanel.visibility = View.GONE
         
-        val userId = FirebaseAuth.getInstance().currentUser?.uid
-        if (userId != null) {
-            firebaseDb.child("active_hikes").child(userId).removeValue()
+        // Show summary but marked as recording-based (for admin validation form)
+        showHikeSummaryDialog(isFromActivity = false)
+    }
+
+    private fun updateLiveUI(lat: Double, lon: Double, accuracy: Float, speed: Float, dist: Double, gain: Int, isRec: Boolean, waypoints: Int) {
+        if (!::mMap.isInitialized || _binding == null) return
+        
+        val latLng = LatLng(lat, lon)
+        
+        // G) GPS Accuracy Indicator & Halo
+        updateAccuracyHalo(latLng, accuracy)
+        binding.tvGpsAccuracy.text = "GPS: ±${accuracy.toInt()}m"
+        val signalColor = when {
+            accuracy < 10 -> Color.GREEN
+            accuracy < 20 -> Color.YELLOW
+            else -> Color.RED
         }
-        
-        if (recordedTrailPoints.size > 1) { // Accept points to show the save panel dialog option
-            binding.btnSaveTrail.visibility = View.VISIBLE
-            Toast.makeText(requireContext(), getString(R.string.msg_recording_complete), Toast.LENGTH_SHORT).show()
+        binding.ivGpsSignal.setColorFilter(signalColor)
+
+        if (isRec) {
+            binding.recLiveDistance.text = "%.2fkm".format(dist / 1000.0)
+            binding.recLiveElevation.text = "+${gain}m"
+            binding.recLiveSpeed.text = "%.1f km/h".format(speed * 3.6)
+            binding.recLiveAccuracy.text = "±${accuracy.toInt()}m"
+            binding.recLiveWaypoints.text = waypoints.toString()
+
+            // Draw real-time path
+            recordedTrailPoints.add(latLng)
+            if (recordingPolyline == null) {
+                recordingPolyline = mMap.addPolyline(PolylineOptions().color(Color.RED).width(10f).zIndex(200f))
+            }
+            recordingPolyline?.points = recordedTrailPoints
+        }
+    }
+
+    private fun updateAccuracyHalo(position: LatLng, accuracy: Float) {
+        if (accuracyCircle == null) {
+            accuracyCircle = mMap.addCircle(CircleOptions()
+                .center(position)
+                .radius(accuracy.toDouble())
+                .fillColor(Color.argb(50, 0, 150, 255))
+                .strokeColor(Color.argb(100, 0, 150, 255))
+                .strokeWidth(2f)
+                .zIndex(100f))
         } else {
-            Toast.makeText(requireContext(), getString(R.string.msg_recording_too_short), Toast.LENGTH_SHORT).show()
-            clearRecordedData()
+            accuracyCircle?.center = position
+            accuracyCircle?.radius = accuracy.toDouble()
         }
+    }
+
+    private fun showHikeSummaryDialog(isFromActivity: Boolean) {
+        val dialog = BottomSheetDialog(requireContext())
+        val view = layoutInflater.inflate(R.layout.dialog_hike_summary, binding.root as? ViewGroup, false)
+        dialog.setContentView(view)
+
+        // Populate with final stats from the live recording UI
+        val finalDist = if (isFromActivity) binding.tvProgressPercentage.text.toString() else binding.recLiveDistance.text.toString()
+        view.findViewById<TextView>(R.id.sum_distance).text = finalDist
+        view.findViewById<TextView>(R.id.sum_gain).text = if (isFromActivity) "Verified" else binding.recLiveElevation.text.toString()
+        
+        // Get actual elapsed time
+        val elapsedMillis = if (!isFromActivity) {
+            SystemClock.elapsedRealtime() - binding.recChronometer.base
+        } else {
+            // For activity, we could track start/end time
+            System.currentTimeMillis() - startTime 
+        }
+        val hours = (elapsedMillis / 3600000).toInt()
+        val minutes = (elapsedMillis % 3600000 / 60000).toInt()
+        val seconds = (elapsedMillis % 60000 / 1000).toInt()
+        val timeString = if (hours > 0) {
+            String.format(Locale.getDefault(), "%02d:%02d:%02d", hours, minutes, seconds)
+        } else {
+            String.format(Locale.getDefault(), "%02d:%02d", minutes, seconds)
+        }
+        view.findViewById<TextView>(R.id.sum_time).text = timeString
+
+        // Set up Spinners (Surface Type & Visibility)
+        val surfaceSpinner = view.findViewById<Spinner>(R.id.spinner_surface)
+        val surfaceOptions = arrayOf("Dirt", "Rocky", "Paved", "Mixed", "Technical")
+        val surfaceAdapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_item, surfaceOptions)
+        surfaceAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        surfaceSpinner.adapter = surfaceAdapter
+
+        val visibilitySpinner = view.findViewById<Spinner>(R.id.spinner_share_visibility)
+        val visibilityOptions = arrayOf("Public Community", "Matches Only", "Private (Save Only)")
+        val visibilityAdapter = ArrayAdapter(requireContext(), android.R.layout.simple_spinner_item, visibilityOptions)
+        visibilityAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        visibilitySpinner.adapter = visibilityAdapter
+
+        view.findViewById<Button>(R.id.btn_sum_post).setOnClickListener {
+            val name = view.findViewById<EditText>(R.id.et_sum_trail_name).text.toString().trim()
+            val note = view.findViewById<EditText>(R.id.et_sum_note).text.toString().trim()
+            val surface = surfaceSpinner.selectedItem.toString()
+            val visibility = if (visibilitySpinner.selectedItemPosition == 0) "public" else "matches"
+            
+            if (name.isEmpty()) {
+                Toast.makeText(requireContext(), "Please enter a trail name", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+
+            saveAndUploadTrail(name, note, surface, visibility, timeString)
+            dialog.dismiss()
+        }
+        
+        view.findViewById<Button>(R.id.btn_sum_discard).setOnClickListener {
+            clearMapArtifacts()
+            dialog.dismiss()
+        }
+
+        dialog.show()
+    }
+
+    private fun saveAndUploadTrail(name: String, note: String, surface: String, visibility: String, duration: String) {
+        val trailId = "trail_${System.currentTimeMillis()}"
+        val finalDistance = calculatePathDistance(recordedTrailPoints)
+        
+        // B) Dougals-Peucker Smoothing
+        val smoothedPoints = TrailMathUtils.simplifyPath(recordedTrailPoints, 2.0)
+        
+        lifecycleScope.launch(Dispatchers.IO) {
+            val db = TrailDatabase.getDatabase(requireContext())
+            
+            val trail = TrailEntity(
+                id = trailId,
+                name = name,
+                description = note,
+                distanceKm = finalDistance,
+                durationSeconds = (SystemClock.elapsedRealtime() - binding.recChronometer.base) / 1000,
+                elevationGain = recordingElevationGainMeters,
+                surfaceType = surface,
+                status = "pending",
+                creatorId = FirebaseAuth.getInstance().currentUser?.uid
+            )
+            
+            val nodes = smoothedPoints.mapIndexed { index: Int, p: LatLng ->
+                TrailNodeEntity(
+                    id = "${trailId}_$index",
+                    trailId = trailId,
+                    latitude = p.latitude,
+                    longitude = p.longitude,
+                    isCheckpoint = index == 0 || index == smoothedPoints.size - 1
+                )
+            }
+            
+            db.trailDao().insertTrail(trail)
+            db.trailDao().insertNodes(nodes)
+            
+            // Create a HikePost so it appears in the community feed
+            createHikePostFromActivity(trail, visibility)
+            
+            // Trigger background upload for admin review
+            val workRequest = OneTimeWorkRequestBuilder<AdminTrailValidationWorker>()
+                .setInputData(Data.Builder().putString("trailId", trailId).build())
+                .build()
+            WorkManager.getInstance(requireContext()).enqueue(workRequest)
+            
+            withContext(Dispatchers.Main) {
+                Toast.makeText(requireContext(), "Trail saved! Adventure shared.", Toast.LENGTH_LONG).show()
+                clearMapArtifacts()
+                binding.recordingPanel.visibility = View.GONE
+                binding.bottomPanel.visibility = View.VISIBLE
+            }
+        }
+    }
+
+    private fun createHikePostFromActivity(trail: TrailEntity, visibility: String) {
+        val user = FirebaseAuth.getInstance().currentUser ?: return
+        val postId = "post_${trail.id}"
+        
+        val hikePost = HikePost(
+            postId = postId,
+            userId = user.uid,
+            userName = user.displayName ?: "Hiker",
+            userAvatar = user.photoUrl?.toString(),
+            trailName = trail.name,
+            content = trail.description,
+            trailLocation = "Bataan", // Default
+            difficulty = trail.difficulty,
+            visibility = visibility,
+            timestamp = ServerValue.TIMESTAMP
+        )
+        
+        firebaseDb.child("posts").child(postId).setValue(hikePost)
     }
 
     private fun addManualCheckpoint() {
@@ -563,8 +767,11 @@ class MapFragment : Fragment(), OnMapReadyCallback {
         binding.startHikeBtn.text = getString(R.string.start_active_hike)
         binding.hikingProgressContainer.visibility = View.GONE
         stopLocationUpdates()
+        
         firebaseDb.child("active_hikes").child(FirebaseAuth.getInstance().currentUser?.uid ?: "").removeValue()
-        clearMapArtifacts()
+        
+        // NEW: Trigger the Post-Hike Summary flow after the hiking activity
+        showHikeSummaryDialog(isFromActivity = true)
     }
 
     private fun initLocationTracking() {
@@ -1116,6 +1323,11 @@ class MapFragment : Fragment(), OnMapReadyCallback {
     }
 
     override fun onDestroyView() {
+        try {
+            requireContext().unregisterReceiver(trackingReceiver)
+        } catch (e: Exception) {
+            // Receiver might not be registered
+        }
         adminAlertListener?.let { firebaseDb.child("admin_alerts").removeEventListener(it) }
         buddyTrackingListener?.let { firebaseDb.child("active_hikes").removeEventListener(it) }
         stopLocationUpdates()

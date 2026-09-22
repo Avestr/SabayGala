@@ -57,65 +57,25 @@ class TrailRepository(private val context: Context) {
 
     suspend fun syncTrailsFromRemote() = withContext(Dispatchers.IO) {
         try {
-            Log.d("TrailRepository", "Starting full trail sync from Firebase...")
+            Log.d("TrailRepository", "Syncing lightweight trail list from Firebase...")
+            // OPTIMIZATION: Only fetch the basic trail metadata for the dashboard
+            // Don't download nodes and edges for everything at once to save data and speed up sync
             val trailsSnapshot = firebaseDb.child("trails").get().await()
-            val nodesRootSnapshot = firebaseDb.child("trail_nodes").get().await()
-            val edgesRootSnapshot = firebaseDb.child("trail_edges").get().await()
 
             if (trailsSnapshot.exists()) {
                 val newTrails = mutableListOf<TrailEntity>()
-                val newNodes = mutableListOf<TrailNodeEntity>()
-                val newEdges = mutableListOf<TrailEdgeEntity>()
 
                 trailsSnapshot.children.forEach { trailSnap ->
                     val trailKey = trailSnap.key ?: return@forEach
                     val trail = trailSnap.getValue(TrailEntity::class.java)?.copy(id = trailKey)
-                    
                     if (trail != null) {
                         newTrails.add(trail)
-                        
-                        // Sync nodes
-                        val nodesSnapshot = if (nodesRootSnapshot.child(trailKey).exists()) {
-                            nodesRootSnapshot.child(trailKey)
-                        } else {
-                            trailSnap.child("nodes")
-                        }
-
-                        nodesSnapshot.children.forEach { nodeSnap ->
-                            val node = nodeSnap.getValue(TrailNodeEntity::class.java)
-                            if (node != null) {
-                                // Ensure ID uniqueness by prefixing with trailId if it's just an index
-                                val nodeKey = nodeSnap.key ?: ""
-                                val finalId = if (node.id.isNullOrEmpty() || node.id.length < 5 || node.id.toIntOrNull() != null) {
-                                    "${trailKey}_${nodeKey}"
-                                } else {
-                                    node.id
-                                }
-                                newNodes.add(node.copy(id = finalId, trailId = trailKey))
-                            }
-                        }
-
-                        // Sync edges
-                        val edgesSnapshot = if (edgesRootSnapshot.child(trailKey).exists()) {
-                            edgesRootSnapshot.child(trailKey)
-                        } else {
-                            trailSnap.child("edges")
-                        }
-
-                        edgesSnapshot.children.forEach { edgeSnap ->
-                            val edge = edgeSnap.getValue(TrailEdgeEntity::class.java)
-                            if (edge != null) {
-                                newEdges.add(edge.copy(trailId = trailKey))
-                            }
-                        }
                     }
                 }
 
                 if (newTrails.isNotEmpty()) {
                     trailDao.insertTrail(newTrails)
-                    if (newNodes.isNotEmpty()) trailDao.insertNodes(newNodes)
-                    if (newEdges.isNotEmpty()) trailDao.insertEdges(newEdges)
-                    Log.d("TrailRepository", "Sync successful: ${newTrails.size} trails, ${newNodes.size} nodes synced.")
+                    Log.d("TrailRepository", "Lightweight sync successful: ${newTrails.size} trails updated.")
                 }
             }
         } catch (e: Exception) {

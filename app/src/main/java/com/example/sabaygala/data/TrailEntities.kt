@@ -26,7 +26,23 @@ data class TrailEntity(
     @JvmField
     val isDownloaded: Boolean = false,
     val color: String = "#4CAF50", // Hex color for the trail
-    val responderPhone: String = "09707643545" // Dynamic LGU Responder Number
+    val responderPhone: String = "09707643545", // Dynamic LGU Responder Number
+    
+    // NEW: Professional Tracking Stats
+    val elevationGain: Int = 0,
+    val elevationLoss: Int = 0,
+    val minAltitude: Int = 0,
+    val maxAltitude: Int = 0,
+    val avgSpeed: Double = 0.0,
+    val durationSeconds: Long = 0,
+    
+    // NEW: Metadata for Validation
+    val surfaceType: String = "Mixed", // Dirt, Rocky, Paved, Mixed
+    val hazards: String = "", // Comma-separated list
+    val waterAccess: Boolean = false,
+    val shadeCoverage: String = "Medium", // High, Medium, Low
+    val bestSeason: String = "Year-round",
+    val status: String = "active" // active, pending, rejected
 )
 
 @Entity(tableName = "trail_nodes")
@@ -38,10 +54,23 @@ data class TrailNodeEntity(
     val longitude: Double = 0.0,
     val elevation: Int = 0, 
     val isCheckpoint: Boolean = false,
-    val description: String = ""
+    val description: String = "",
+    val nodeType: String = "waypoint", // waypoint, sharp_turn, elevation_change, manual, start, end
+    val timestamp: Long = 0L
 ) {
     fun toLatLng() = LatLng(latitude, longitude)
 }
+
+@Entity(tableName = "trail_raw_points")
+data class TrailRawPointEntity(
+    @PrimaryKey(autoGenerate = true) val pointId: Long = 0,
+    val trailId: String,
+    val latitude: Double,
+    val longitude: Double,
+    val elevation: Int,
+    val timestamp: Long,
+    val accuracy: Float
+)
 
 @Entity(tableName = "trail_edges")
 data class TrailEdgeEntity(

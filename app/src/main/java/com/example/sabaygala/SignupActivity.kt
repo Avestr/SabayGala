@@ -76,20 +76,28 @@ class SignupActivity : AppCompatActivity() {
         // Check for Google Onboarding Extras
         val isGoogleOnboarding = intent.getBooleanExtra("IS_GOOGLE_ONBOARDING", false)
         val googleEmail = intent.getStringExtra("GOOGLE_EMAIL")
+        val googleName = intent.getStringExtra("GOOGLE_NAME")
+        val googlePhoto = intent.getStringExtra("GOOGLE_PHOTO")
 
         if (isGoogleOnboarding && googleEmail != null) {
+            val titleText = findViewById<TextView>(R.id.signup_title_text)
+            titleText.text = "Complete Your Profile"
+            signupBtn.text = "Complete Profile"
+            
             emailInput.setText(googleEmail)
             emailInput.isEnabled = false
             
-            val namePrefix = googleEmail.substringBefore("@").replaceFirstChar { it.uppercase() }
-            fullnameInput.setText(getString(R.string.google_hiker_format, namePrefix))
+            // Pre-fill name from Google Account instead of prefixing
+            fullnameInput.setText(googleName ?: "")
             
             passwordInput.visibility = View.GONE
+            findViewById<TextView>(R.id.label_password).visibility = View.GONE
             confirmPasswordInput.visibility = View.GONE
+            findViewById<TextView>(R.id.label_confirm_password).visibility = View.GONE
             
             // Set dummy passwords to satisfy non-empty validation if still in place
-            passwordInput.setText("googleSecurePass123")
-            confirmPasswordInput.setText("googleSecurePass123")
+            passwordInput.setText("google_authenticated")
+            confirmPasswordInput.setText("google_authenticated")
             
             // Hide the "Login" link as they are already authenticated via Google
             loginLink.visibility = View.GONE
@@ -145,7 +153,8 @@ class SignupActivity : AppCompatActivity() {
                         "destination" to destination,
                         "skillLevel" to skillLevel,
                         "role" to "hiker",
-                        "userId" to userId
+                        "userId" to userId,
+                        "profileImageUrl" to (googlePhoto ?: "")
                     )
                     database.getReference(nodeName).child(userId).setValue(userProfile).addOnCompleteListener { profileTask ->
                         if (profileTask.isSuccessful) {

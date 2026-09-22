@@ -8,7 +8,6 @@ import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.core.content.ContextCompat
-import androidx.core.os.bundleOf
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
@@ -99,7 +98,10 @@ class ProfileFragment : BaseFragment<FragmentProfileBinding>(FragmentProfileBind
             onPostClick = { post -> openPostDetail(post.postId) },
             onAvatarClick = { post ->
                 if (post.userId != targetUserId) {
-                    val bundle = bundleOf("userId" to post.userId, "userName" to post.userName)
+                    val bundle = Bundle().apply {
+                        putString("userId", post.userId)
+                        putString("userName", post.userName)
+                    }
                     findNavController().navigate(R.id.nav_profile, bundle)
                 }
             }

@@ -87,7 +87,10 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
         
         binding.composerAvatar.setOnClickListener {
             val uid = auth.currentUser?.uid ?: return@setOnClickListener
-            val bundle = bundleOf("userId" to uid, "userName" to (auth.currentUser?.displayName ?: "User"))
+            val bundle = Bundle().apply {
+                putString("userId", uid)
+                putString("userName", auth.currentUser?.displayName ?: "User")
+            }
             findNavController().navigate(R.id.nav_profile, bundle)
         }
 
@@ -186,7 +189,9 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
     )
 
     private fun openPostDetail(postId: String) {
-        val bundle = bundleOf("postId" to postId)
+        val bundle = Bundle().apply {
+            putString("postId", postId)
+        }
         findNavController().navigate(R.id.nav_post_detail, bundle)
     }
 
@@ -297,7 +302,10 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(FragmentHomeBinding::infl
     }
 
     private fun openProfile(userId: String, userName: String) {
-        val bundle = bundleOf("userId" to userId, "userName" to userName)
+        val bundle = Bundle().apply {
+            putString("userId", userId)
+            putString("userName", userName)
+        }
         findNavController().navigate(R.id.nav_profile, bundle)
     }
 

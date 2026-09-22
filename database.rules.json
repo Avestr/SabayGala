@@ -6,6 +6,7 @@
     },
     "hikers": {
       ".read": "auth != null",
+      ".indexOn": ["fullname", "email"],
       "$uid": {
         ".write": "auth != null && (auth.uid == $uid || root.child('admins').child(auth.uid).exists())"
       }
@@ -18,6 +19,7 @@
     },
     "posts": {
       ".read": "auth != null",
+      ".indexOn": ["userId", "timestamp", "visibility"],
       "$post_id": {
         ".write": "auth != null && (!data.exists() || data.child('userId').val() == auth.uid || root.child('admins').child(auth.uid).exists())",
         "likes": {
@@ -39,6 +41,7 @@
     },
     "trails": {
       ".read": "true",
+      ".indexOn": ["isValidated", "creatorId", "isDownloaded"],
       "$trail_id": {
         ".write": "auth != null && (!data.exists() || data.child('creatorId').val() == auth.uid || root.child('admins').child(auth.uid).exists())"
       }
@@ -51,6 +54,7 @@
     },
     "sos_alerts": {
       ".read": "auth != null",
+      ".indexOn": ["status", "timestamp"],
       "$uid": {
         ".write": "auth != null && (auth.uid == $uid || root.child('admins').child(auth.uid).exists())"
       }
@@ -77,6 +81,7 @@
     },
     "active_hikes": {
       ".read": "auth != null",
+      ".indexOn": ["status", "timestamp"],
       "$uid": {
         ".write": "auth != null && (auth.uid == $uid || root.child('admins').child(auth.uid).exists())"
       }
@@ -87,7 +92,8 @@
     },
     "community_hazards": {
       ".read": "true",
-      ".write": "auth != null"
+      ".write": "auth != null",
+      ".indexOn": ["trailId", "timestamp"]
     },
     "emergency_alerts": {
       ".read": "auth != null",

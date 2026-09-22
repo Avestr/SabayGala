@@ -280,6 +280,29 @@
     <string name="msg_safest_path_calculated">Safest path calculated and shown in yellow.</string>
     <string name="error_no_path_data">Trail has no path data.</string>
     <string name="progress_status_format">%1$d%% • Finish in %2$dm</string>
+    <string name="desc_gps_accuracy">GPS Accuracy</string>
+    <string name="default_gps_accuracy">GPS: ±--m</string>
+    <string name="speed_label">SPEED</string>
+    <string name="default_speed">0.0 km/h</string>
+    <string name="accuracy_label">ACCURACY</string>
+    <string name="default_accuracy">±--m</string>
+    <string name="waypoints_label">WAYPOINTS</string>
+    <string name="adventure_complete">Adventure Complete!</string>
+    <string name="summary_subtitle">Great job! Review your stats and share your journey.</string>
+    <string name="dist_caps">DIST</string>
+    <string name="time_caps">TIME</string>
+    <string name="gain_caps">GAIN</string>
+    <string name="label_trail_surface">Trail Surface</string>
+    <string name="label_detected_hazards">Detected Hazards</string>
+    <string name="chip_steep">Steep</string>
+    <string name="chip_loose_rocks">Loose Rocks</string>
+    <string name="chip_water_crossing">Water Crossing</string>
+    <string name="switch_water_source">Water Source Available?</string>
+    <string name="label_personal_note">Personal Note</string>
+    <string name="hint_how_was_hike">How was the hike?</string>
+    <string name="label_share_visibility">Share Visibility</string>
+    <string name="btn_share_adventure">Share Adventure</string>
+    <string name="btn_discard_activity">Discard Activity</string>
 
     <!-- fragment_matching.xml -->
     <string name="find_hiking_partners">Find Hiking Partners</string>

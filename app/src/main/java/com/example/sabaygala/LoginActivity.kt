@@ -8,38 +8,27 @@ import android.widget.TextView
 import android.widget.ProgressBar
 import android.widget.Toast
 import android.view.View
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
-import com.google.android.gms.auth.api.signin.GoogleSignIn
-import com.google.android.gms.auth.api.signin.GoogleSignInClient
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions
-import com.google.android.gms.common.api.ApiException
+import androidx.credentials.CredentialManager
+import androidx.credentials.GetCredentialRequest
+import androidx.credentials.CustomCredential
+import androidx.lifecycle.lifecycleScope
+import com.google.android.libraries.identity.googleid.GetGoogleIdOption
+import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.auth.GoogleAuthProvider
 import com.google.firebase.database.FirebaseDatabase
+import kotlinx.coroutines.launch
 
 class LoginActivity : AppCompatActivity() {
 
     private lateinit var auth: FirebaseAuth
-    private lateinit var googleSignInClient: GoogleSignInClient
     private lateinit var progressBar: ProgressBar
 
     // Unified URL format (no trailing slash)
     private val DB_URL = "https://sabaygala-default-rtdb.asia-southeast1.firebasedatabase.app"
-
-    private val googleSignInLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-        if (result.resultCode == RESULT_OK) {
-            val task = GoogleSignIn.getSignedInAccountFromIntent(result.data)
-            try {
-                val account = task.getResult(ApiException::class.java)!!
-                firebaseAuthWithGoogle(account.idToken!!)
-            } catch (e: ApiException) {
-                Toast.makeText(this, "Google Sign-In failed: ${e.message}", Toast.LENGTH_SHORT).show()
-            }
-        }
-    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -51,13 +40,6 @@ class LoginActivity : AppCompatActivity() {
         if (auth.currentUser != null) {
             checkUserRoleAndNavigate(auth.currentUser!!.uid)
         }
-
-        // Configure Google Sign-In
-        val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
-            .requestIdToken(getString(R.string.default_web_client_id))
-            .requestEmail()
-            .build()
-        googleSignInClient = GoogleSignIn.getClient(this, gso)
 
         val emailInput = findViewById<EditText>(R.id.login_email)
         val passwordInput = findViewById<EditText>(R.id.login_password)
@@ -80,12 +62,14 @@ class LoginActivity : AppCompatActivity() {
                     val user = auth.currentUser
                     
                     user?.reload()?.addOnCompleteListener { reloadTask ->
-                        if (user != null && !user.isEmailVerified) {
-                            setLoading(false)
-                            showVerificationDialog(user)
-                            auth.signOut()
-                        } else if (user != null) {
-                            checkUserRoleAndNavigate(user.uid)
+                        if (user != null) {
+                            if (!user.isEmailVerified) {
+                                setLoading(false)
+                                showVerificationDialog(user)
+                                auth.signOut()
+                            } else {
+                                checkUserRoleAndNavigate(user.uid)
+                            }
                         }
                     }
                 } else {
@@ -103,19 +87,49 @@ class LoginActivity : AppCompatActivity() {
         val googleBtn = findViewById<Button>(R.id.google_login_btn)
         googleBtn.setOnClickListener {
             setLoading(true)
-            googleSignInClient.signOut().addOnCompleteListener {
-                val signInIntent = googleSignInClient.signInIntent
-                googleSignInLauncher.launch(signInIntent)
+            triggerGoogleSignIn()
+        }
+    }
+
+    private fun triggerGoogleSignIn() {
+        val credentialManager = CredentialManager.create(this)
+
+        val googleIdOption = GetGoogleIdOption.Builder()
+            .setFilterByAuthorizedAccounts(false)
+            .setServerClientId(getString(R.string.default_web_client_id))
+            .setAutoSelectEnabled(false)
+            .build()
+
+        val request = GetCredentialRequest.Builder()
+            .addCredentialOption(googleIdOption)
+            .build()
+
+        lifecycleScope.launch {
+            try {
+                val result = credentialManager.getCredential(this@LoginActivity, request)
+                val credential = result.credential
+
+                if (credential is CustomCredential && credential.type == GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL) {
+                    val googleIdTokenCredential = GoogleIdTokenCredential.createFrom(credential.data)
+                    val idToken = googleIdTokenCredential.idToken
+                    firebaseAuthWithGoogle(idToken)
+                } else {
+                    setLoading(false)
+                    Toast.makeText(this@LoginActivity, "Unexpected credential type", Toast.LENGTH_SHORT).show()
+                }
+            } catch (e: Exception) {
+                setLoading(false)
+                Toast.makeText(this@LoginActivity, "Google Sign-In failed: ${e.message}", Toast.LENGTH_SHORT).show()
             }
         }
     }
 
     private fun setLoading(isLoading: Boolean) {
         progressBar.visibility = if (isLoading) View.VISIBLE else View.GONE
-        findViewById<Button>(R.id.login_btn).isEnabled = !isLoading
-        findViewById<Button>(R.id.google_login_btn).isEnabled = !isLoading
-        findViewById<EditText>(R.id.login_email).isEnabled = !isLoading
-        findViewById<EditText>(R.id.login_password).isEnabled = !isLoading
+        findViewById<View>(R.id.login_btn).isEnabled = !isLoading
+        findViewById<View>(R.id.google_login_btn).isEnabled = !isLoading
+        findViewById<View>(R.id.login_email).isEnabled = !isLoading
+        findViewById<View>(R.id.login_password).isEnabled = !isLoading
     }
 
     private fun firebaseAuthWithGoogle(idToken: String) {
@@ -131,29 +145,18 @@ class LoginActivity : AppCompatActivity() {
                             // Fully onboarded user, go to main
                             navigateToMain()
                         } else {
-                            // Automatically create profile for new Google user
-                            val userProfile = mapOf(
-                                "fullname" to (user.displayName ?: "Google User"),
-                                "email" to (user.email ?: ""),
-                                "role" to "hiker",
-                                "userId" to user.uid,
-                                "profileImageUrl" to (user.photoUrl?.toString() ?: "")
-                            )
-                            database.child("hikers").child(user.uid).setValue(userProfile).addOnCompleteListener { profileTask ->
-                                if (profileTask.isSuccessful) {
-                                    Toast.makeText(this, "Welcome to SabayGala!", Toast.LENGTH_SHORT).show()
-                                    navigateToMain()
-                                } else {
-                                    setLoading(false)
-                                    // Fallback to manual onboarding if auto-creation fails
-                                    val intent = Intent(this, SignupActivity::class.java).apply {
-                                        putExtra("IS_GOOGLE_ONBOARDING", true)
-                                        putExtra("GOOGLE_EMAIL", user.email)
-                                    }
-                                    startActivity(intent)
-                                }
+                            // New Google user: Redirect to SignupActivity to complete personal information
+                            val intent = Intent(this, SignupActivity::class.java).apply {
+                                putExtra("IS_GOOGLE_ONBOARDING", true)
+                                putExtra("GOOGLE_EMAIL", user.email)
+                                putExtra("GOOGLE_NAME", user.displayName)
+                                putExtra("GOOGLE_PHOTO", user.photoUrl?.toString())
                             }
+                            startActivity(intent)
+                            finish()
                         }
+                    }.addOnSuccessListener {
+                        // Handled above
                     }.addOnFailureListener {
                         setLoading(false)
                         Toast.makeText(this, "Database error. Please try again.", Toast.LENGTH_SHORT).show()
@@ -174,23 +177,37 @@ class LoginActivity : AppCompatActivity() {
             if (adminSnap.exists()) {
                 navigateToMain()
             } else {
-                // 2. FIXED: Check if user exists in 'hikers' node (was 'users')
+                // 2. Check if user exists in 'hikers' node
                 database.child("hikers").child(userId).get().addOnSuccessListener { userSnap ->
                     if (userSnap.exists()) {
                         navigateToMain()
                     } else {
-                        setLoading(false)
-                        Toast.makeText(this, "Account data not found in hikers profile.", Toast.LENGTH_LONG).show()
-                        auth.signOut()
+                        // User is logged into Firebase but missing database profile
+                        val user = auth.currentUser
+                        if (user != null && user.providerData.any { it.providerId == "google.com" }) {
+                            // Google user whose onboarding was interrupted: redirect to finish profile
+                            val intent = Intent(this@LoginActivity, SignupActivity::class.java).apply {
+                                putExtra("IS_GOOGLE_ONBOARDING", true)
+                                putExtra("GOOGLE_EMAIL", user.email)
+                                putExtra("GOOGLE_NAME", user.displayName)
+                                putExtra("GOOGLE_PHOTO", user.photoUrl?.toString())
+                            }
+                            startActivity(intent)
+                            finish()
+                        } else {
+                            setLoading(false)
+                            Toast.makeText(this@LoginActivity, "Account data not found in hikers profile.", Toast.LENGTH_LONG).show()
+                            auth.signOut()
+                        }
                     }
                 }.addOnFailureListener {
                     setLoading(false)
-                    Toast.makeText(this, "Database error: ${it.message}", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@LoginActivity, "Database error: ${it.message}", Toast.LENGTH_SHORT).show()
                 }
             }
         }.addOnFailureListener { e ->
             setLoading(false)
-            Toast.makeText(this, "Database error: ${e.message}", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this@LoginActivity, "Database error: ${e.message}", Toast.LENGTH_SHORT).show()
         }
     }
 

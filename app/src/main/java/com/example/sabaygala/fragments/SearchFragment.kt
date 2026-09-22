@@ -4,7 +4,6 @@ import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
 import android.view.View
-import androidx.core.os.bundleOf
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.sabaygala.R
@@ -45,7 +44,10 @@ class SearchFragment : BaseFragment<FragmentSearchBinding>(FragmentSearchBinding
 
     private fun setupRecyclerView() {
         userAdapter = UserAdapter(userList) { user ->
-            val bundle = bundleOf("userId" to user.userId, "userName" to user.fullname)
+            val bundle = Bundle().apply {
+                putString("userId", user.userId)
+                putString("userName", user.fullname)
+            }
             findNavController().navigate(R.id.nav_profile, bundle)
         }
         binding.rvSearchResults.layoutManager = LinearLayoutManager(requireContext())

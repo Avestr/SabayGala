@@ -12,8 +12,9 @@ import androidx.room.RoomDatabase
     SmsQueueEntity::class,
     PostEntity::class,
     BuddyEntity::class,
-    GearShopEntity::class
-], version = 18, exportSchema = false)
+    GearShopEntity::class,
+    TrailRawPointEntity::class
+], version = 19, exportSchema = false)
 abstract class TrailDatabase : RoomDatabase() {
     abstract fun trailDao(): TrailDao
 

@@ -148,6 +148,7 @@ class EditProfileFragment : BaseFragment<FragmentEditProfileBinding>(FragmentEdi
     }
 
     private fun setSpinnerSelection(spinner: android.widget.Spinner, value: String) {
+        @Suppress("UNCHECKED_CAST")
         val adapter = spinner.adapter as? ArrayAdapter<String> ?: return
         val position = adapter.getPosition(value)
         if (position >= 0) spinner.setSelection(position)

@@ -47,6 +47,7 @@ class SmsWorker(context: Context, params: WorkerParameters) : CoroutineWorker(co
                 telephonyManager.serviceState?.state == ServiceState.STATE_IN_SERVICE
             } catch (e: SecurityException) {
                 // Fallback to networkType if permission is restricted
+                @Suppress("DEPRECATION")
                 telephonyManager.networkType != TelephonyManager.NETWORK_TYPE_UNKNOWN
             }
         } else {

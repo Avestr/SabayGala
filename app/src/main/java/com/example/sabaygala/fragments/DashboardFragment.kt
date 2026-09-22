@@ -174,6 +174,11 @@ class DashboardFragment : BaseFragment<FragmentDashboardBinding>(
     }
 
     private fun showTrailDetails(trail: TrailWithNodesAndEdges) {
+        // Sync full trail data (nodes/edges) in background when selected
+        viewLifecycleOwner.lifecycleScope.launch {
+            repository.syncSingleTrail(trail.trail.id)
+        }
+
         val dialog = BottomSheetDialog(requireContext())
         // FIX: Pass the binding root as the parent for inflation to respect layout params
         val view = layoutInflater.inflate(R.layout.bottom_sheet_trail_details, binding.root as? ViewGroup, false)

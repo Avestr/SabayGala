@@ -121,6 +121,7 @@ class PostAdapter(
                     else -> R.color.difficulty_beginner
                 }
                 tvDifficulty.setBackgroundResource(R.drawable.bg_difficulty_chip)
+                @Suppress("DEPRECATION")
                 tvDifficulty.background?.setColorFilter(
                     ContextCompat.getColor(itemView.context, difficultyColor),
                     PorterDuff.Mode.SRC_IN

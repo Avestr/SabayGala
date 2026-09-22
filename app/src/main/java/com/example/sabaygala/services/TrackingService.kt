@@ -9,15 +9,22 @@ import android.location.Location
 import android.os.Build
 import android.os.IBinder
 import android.os.Looper
+import android.os.VibrationEffect
+import android.os.Vibrator
+import android.os.VibratorManager
 import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.work.*
 import com.example.sabaygala.MainActivity
 import com.example.sabaygala.R
 import com.example.sabaygala.algorithms.DijkstraAlgorithm
+import com.example.sabaygala.algorithms.TrailMathUtils
 import com.example.sabaygala.data.TrailDatabase
+import com.example.sabaygala.data.TrailNodeEntity
+import com.example.sabaygala.data.TrailRawPointEntity
 import com.example.sabaygala.models.TrailNode
 import com.example.sabaygala.models.TrailEdge
+import kotlin.math.abs
 import com.example.sabaygala.services.SmsQueueManager
 import com.google.android.gms.location.*
 import com.google.android.gms.maps.model.LatLng
@@ -71,9 +78,20 @@ class TrackingService : Service() {
     private var startTime: Long = 0
     private var totalDistance: Double = 0.0
 
+    // PRO RECORDING STATE
+    private var isRecordingMode = false
+    private val rawLocations = mutableListOf<Location>()
+    private val detectedWaypoints = mutableListOf<TrailNodeEntity>()
+    private var elevationGain = 0
+    private var elevationLoss = 0
+    private var minAlt = Int.MAX_VALUE
+    private var maxAlt = Int.MIN_VALUE
+    private var lastRecordedAltitude: Double? = null
+
     companion object {
         const val CHANNEL_ID = "tracking_channel"
         const val NOTIFICATION_ID = 1
+        const val ACTION_TRACKING_UPDATE = "com.example.sabaygala.TRACKING_UPDATE"
         var isTracking = false
     }
 
@@ -87,10 +105,16 @@ class TrackingService : Service() {
             override fun onLocationResult(locationResult: LocationResult) {
                 super.onLocationResult(locationResult)
                 locationResult.lastLocation?.let { location ->
+                    if (isRecordingMode) {
+                        processRecordingPoint(location)
+                    } else {
+                        // Only check deviation if NOT recording a new trail
+                        checkRouteDeviation(location)
+                    }
                     updateLocationInFirebase(location)
-                    checkRouteDeviation(location)
                     checkInactivity(location)
                     checkAbnormalPacing(location)
+                    broadcastUpdate(location)
                 }
             }
         }
@@ -99,17 +123,23 @@ class TrackingService : Service() {
     }
 
     private fun loadActiveTrail(trailId: String?) {
+        // IMPORTANT: Clear previous trail data if starting fresh or recording
+        if (trailId == null) {
+            currentPath = emptyList()
+            pathLatLngs = emptyList()
+            cumulativePathLengths = emptyList()
+            return
+        }
+
         serviceScope.launch {
             try {
                 val db = TrailDatabase.getDatabase(applicationContext).trailDao()
                 
                 // Fetch dynamic responder phone if available
-                trailId?.let { id ->
-                    val trailData = db.getTrailWithNodesAndEdgesById(id)
-                    trailData?.let {
-                        responderPhone = it.trail.responderPhone
-                        Log.d("TrackingService", "Loaded dynamic responder for $activeTrailName: $responderPhone")
-                    }
+                val trailData = db.getTrailWithNodesAndEdgesById(trailId)
+                trailData?.let {
+                    responderPhone = it.trail.responderPhone
+                    Log.d("TrackingService", "Loaded dynamic responder for $activeTrailName: $responderPhone")
                 }
 
                 val nodes = db.getAllNodes().map { TrailNode(it.id, it.name, it.latitude, it.longitude, it.isCheckpoint, it.description) }
@@ -283,14 +313,20 @@ class TrackingService : Service() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        if (isTracking) return START_STICKY // Prevent re-initialization
+        if (isTracking && intent?.action != "ACTION_START_RECORDING") return START_STICKY 
         
+        isRecordingMode = intent?.getBooleanAction("ACTION_START_RECORDING") ?: false
         activeTrailId = intent?.getStringExtra("trailId")
         activeTrailName = intent?.getStringExtra("trailName")
         startTime = intent?.getLongExtra("startTime", System.currentTimeMillis()) ?: System.currentTimeMillis()
         
+        if (isRecordingMode) {
+            resetRecordingStats()
+        }
+
         createNotificationChannel()
-        val notification = createNotification("SabayGala Safety Monitor is active" + (if (activeTrailName != null) " on $activeTrailName" else ""))
+        val statusMsg = if (isRecordingMode) "Recording new trail..." else "SabayGala Safety Monitor is active"
+        val notification = createNotification(statusMsg + (if (activeTrailName != null) " on $activeTrailName" else ""))
         
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
@@ -300,21 +336,140 @@ class TrackingService : Service() {
             }
         } catch (e: Exception) {
             Log.e("TrackingService", "Failed to start foreground service: ${e.message}")
-            // Fallback or stop
             stopSelf()
             return START_NOT_STICKY
         }
 
-        // Setup onDisconnect only once
         val userId = auth.currentUser?.uid
         if (userId != null) {
             database.child("active_hikes").child(userId).onDisconnect().removeValue()
         }
 
         loadActiveTrail(activeTrailId)
-        startLocationUpdates(activeUpdateIntervalMillis)
+        
+        val interval = if (isRecordingMode) 5000L else activeUpdateIntervalMillis
+        startLocationUpdates(interval)
+        
         isTracking = true
         return START_STICKY
+    }
+
+    private fun Intent.getBooleanAction(action: String): Boolean = this.action == action
+
+    private fun resetRecordingStats() {
+        rawLocations.clear()
+        detectedWaypoints.clear()
+        elevationGain = 0
+        elevationLoss = 0
+        minAlt = Int.MAX_VALUE
+        maxAlt = Int.MIN_VALUE
+        lastRecordedAltitude = null
+        totalDistance = 0.0
+    }
+
+    private fun processRecordingPoint(location: Location) {
+        // A) Accuracy Filter (< 10m)
+        if (location.accuracy > 10.0) {
+            Log.d("TrackingService", "Skipping point due to low accuracy: ${location.accuracy}m")
+            return
+        }
+
+        // Stationary Check (skip if user hasn't moved 3m in 15s)
+        rawLocations.lastOrNull()?.let { last ->
+            if (location.distanceTo(last) < 3.0 && location.time - last.time > 15000) {
+                return
+            }
+        }
+
+        // C) Elevation Tracking
+        val alt = location.altitude
+        if (lastRecordedAltitude != null) {
+            val diff = alt - lastRecordedAltitude!!
+            if (diff > 0.5) elevationGain += diff.toInt()
+            else if (diff < -0.5) elevationLoss += abs(diff).toInt()
+        }
+        lastRecordedAltitude = alt
+        if (alt < minAlt) minAlt = alt.toInt()
+        if (alt > maxAlt) maxAlt = alt.toInt()
+
+        // D) Waypoint Intelligence
+        checkIntelligentWaypoints(location)
+
+        rawLocations.add(location)
+        
+        // Update distance
+        if (rawLocations.size > 1) {
+            totalDistance += location.distanceTo(rawLocations[rawLocations.size - 2])
+        }
+        
+        updateForegroundNotification()
+    }
+
+    private fun checkIntelligentWaypoints(location: Location) {
+        val latLng = LatLng(location.latitude, location.longitude)
+        
+        // Sharp Turn (> 30°)
+        if (rawLocations.size >= 2) {
+            val p1 = LatLng(rawLocations[rawLocations.size - 2].latitude, rawLocations[rawLocations.size - 2].longitude)
+            val p2 = LatLng(rawLocations.last().latitude, rawLocations.last().longitude)
+            if (TrailMathUtils.isSharpTurn(p1, p2, latLng)) {
+                addDetectedWaypoint("Sharp Turn", "sharp_turn", location)
+            }
+        }
+
+        // Significant Elevation Change (> 50m from start or last checkpoint)
+        val lastCheckpointAlt = detectedWaypoints.lastOrNull()?.elevation ?: rawLocations.firstOrNull()?.altitude?.toInt() ?: 0
+        if (abs(location.altitude - lastCheckpointAlt) > 50) {
+            addDetectedWaypoint("Elevation Change", "elevation_change", location)
+        }
+    }
+
+    private fun addDetectedWaypoint(name: String, type: String, loc: Location) {
+        val wp = TrailNodeEntity(
+            id = "wp_${System.currentTimeMillis()}",
+            name = name,
+            latitude = loc.latitude,
+            longitude = loc.longitude,
+            elevation = loc.altitude.toInt(),
+            nodeType = type,
+            timestamp = System.currentTimeMillis()
+        )
+        detectedWaypoints.add(wp)
+        
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            val vibratorManager = getSystemService(VIBRATOR_MANAGER_SERVICE) as? VibratorManager
+            vibratorManager?.defaultVibrator?.vibrate(VibrationEffect.createOneShot(100, VibrationEffect.DEFAULT_AMPLITUDE))
+        } else {
+            @Suppress("DEPRECATION")
+            val vibrator = getSystemService(VIBRATOR_SERVICE) as? Vibrator
+            @Suppress("DEPRECATION")
+            vibrator?.vibrate(100)
+        }
+    }
+
+    private fun broadcastUpdate(location: Location) {
+        val intent = Intent(ACTION_TRACKING_UPDATE).apply {
+            putExtra("lat", location.latitude)
+            putExtra("lon", location.longitude)
+            putExtra("accuracy", location.accuracy)
+            putExtra("speed", location.speed)
+            putExtra("dist", totalDistance)
+            putExtra("gain", elevationGain)
+            putExtra("isRecording", isRecordingMode)
+            putExtra("waypointsCount", detectedWaypoints.size)
+        }
+        sendBroadcast(intent)
+    }
+
+    private fun updateForegroundNotification() {
+        val msg = if (isRecordingMode) {
+            "Recording: %.2f km | +%d m".format(totalDistance / 1000.0, elevationGain)
+        } else {
+            "SabayGala Safety Monitor is active"
+        }
+        val notification = createNotification(msg)
+        val manager = getSystemService(NotificationManager::class.java)
+        manager.notify(NOTIFICATION_ID, notification)
     }
 
     @SuppressLint("MissingPermission")
