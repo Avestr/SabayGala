@@ -87,20 +87,13 @@ class SmsWorker(context: Context, params: WorkerParameters) : CoroutineWorker(co
             }
 
             try {
-                // FIXED: Support for long messages (Multipart)
-                // Critical for coordinates and detailed hazard descriptions
-                val parts = smsManager.divideMessage(sms.message)
-                if (parts.size > 1) {
-                    smsManager.sendMultipartTextMessage(sms.phoneNumber, null, parts, null, null)
-                } else {
-                    smsManager.sendTextMessage(sms.phoneNumber, null, sms.message, null, null)
-                }
+                // Send via UniSMS API
+                UniSmsGateway.sendSms(sms.phoneNumber, sms.message)
                 
-                // Success: Mark as sent to remove from pending queue
+                // Success via UniSMS Gateway
                 dao.updateSms(sms.copy(isSent = true))
-                Log.d("SmsWorker", "SMS Sent Successfully to ${sms.phoneNumber}")
+                Log.d("SmsWorker", "SMS Sent Successfully via UniSMS to ${sms.phoneNumber}")
             } catch (e: Exception) {
-                // FAILURE: Increment retry count and trigger backoff
                 Log.e("SmsWorker", "Send failure (Attempt ${sms.retryCount}): ${e.message}")
                 dao.updateSms(sms.copy(retryCount = sms.retryCount + 1))
                 hasFailures = true

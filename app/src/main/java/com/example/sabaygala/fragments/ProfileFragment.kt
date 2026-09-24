@@ -11,6 +11,7 @@ import androidx.core.content.ContextCompat
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
+import com.bumptech.glide.load.engine.DiskCacheStrategy
 import com.example.sabaygala.R
 import com.example.sabaygala.adapters.PostAdapter
 import com.example.sabaygala.databinding.FragmentProfileBinding
@@ -29,6 +30,8 @@ class ProfileFragment : BaseFragment<FragmentProfileBinding>(FragmentProfileBind
     
     private var targetUserId: String? = null
     private var targetUserName: String? = null
+    private var latestProfilePic: String = ""
+    private var latestFullname: String = ""
     
     private var profileListener: ValueEventListener? = null
     private var timelineListener: ValueEventListener? = null
@@ -68,10 +71,7 @@ class ProfileFragment : BaseFragment<FragmentProfileBinding>(FragmentProfileBind
             
             binding.btnEditProfileMain.visibility = View.VISIBLE
             binding.btnEditProfileMain.setOnClickListener {
-                parentFragmentManager.beginTransaction()
-                    .replace(R.id.fragment_container, EditProfileFragment())
-                    .addToBackStack(null)
-                    .commit()
+                findNavController().navigate(R.id.nav_edit_profile)
             }
         } else {
             binding.btnEditProfileMain.visibility = View.GONE
@@ -111,11 +111,8 @@ class ProfileFragment : BaseFragment<FragmentProfileBinding>(FragmentProfileBind
     }
 
     private fun openPostDetail(postId: String) {
-        val fragment = PostDetailFragment.newInstance(postId)
-        parentFragmentManager.beginTransaction()
-            .replace(R.id.fragment_container, fragment)
-            .addToBackStack(null)
-            .commit()
+        val bundle = Bundle().apply { putString("postId", postId) }
+        findNavController().navigate(R.id.nav_post_detail, bundle)
     }
 
     private fun loadUserData() {
@@ -134,20 +131,34 @@ class ProfileFragment : BaseFragment<FragmentProfileBinding>(FragmentProfileBind
                 if (snapshot.exists()) {
                     val fullname = snapshot.child("fullname").value?.toString() 
                         ?: snapshot.child("fullName").value?.toString() 
+                        ?: snapshot.child("name").value?.toString()
                         ?: targetUserName
                         ?: "Unknown Hiker"
                     
                     val bio = snapshot.child("bio").value?.toString() 
                         ?: snapshot.child("caption").value?.toString() 
+                        ?: snapshot.child("about").value?.toString()
                         ?: getString(R.string.exploring_peaks_bio)
                         
                     val destination = snapshot.child("destination").value?.toString() ?: getString(R.string.undecided_label)
                     val skill = snapshot.child("skillLevel").value?.toString() ?: getString(R.string.beginner_label)
                     val age = snapshot.child("age").value?.toString() ?: ""
                     val gender = snapshot.child("gender").value?.toString() ?: ""
-                    val locationFrom = snapshot.child("locationFrom").value?.toString() ?: getString(R.string.philippines_label)
+                    val locationFrom = snapshot.child("locationFrom").value?.toString() 
+                        ?: snapshot.child("location").value?.toString() 
+                        ?: snapshot.child("address").value?.toString()
+                        ?: getString(R.string.philippines_label)
+                        
                     val profilePic = snapshot.child("profileImageUrl").value?.toString()
+                        ?: snapshot.child("profilePic").value?.toString()
+                        ?: snapshot.child("photoUrl").value?.toString()
+                        ?: snapshot.child("avatar").value?.toString()
+                        ?: ""
+                        
                     val pacing = snapshot.child("pacing").value?.toString() ?: getString(R.string.moderate_label)
+
+                    latestProfilePic = profilePic
+                    latestFullname = fullname
 
                     binding.profileName.text = fullname
                     binding.profileToolbar.title = if (userId == auth.currentUser?.uid) getString(R.string.my_profile) else fullname
@@ -166,6 +177,9 @@ class ProfileFragment : BaseFragment<FragmentProfileBinding>(FragmentProfileBind
                         Glide.with(this@ProfileFragment)
                             .load(profilePic)
                             .placeholder(R.drawable.ic_avatar_placeholder)
+                            .error(R.drawable.ic_avatar_placeholder)
+                            .diskCacheStrategy(DiskCacheStrategy.NONE)
+                            .skipMemoryCache(true)
                             .circleCrop()
                             .into(binding.profileImageLarge)
                     } else if (userId == auth.currentUser?.uid) {
@@ -175,9 +189,16 @@ class ProfileFragment : BaseFragment<FragmentProfileBinding>(FragmentProfileBind
                             Glide.with(this@ProfileFragment)
                                 .load(authPhoto)
                                 .placeholder(R.drawable.ic_avatar_placeholder)
+                                .error(R.drawable.ic_avatar_placeholder)
+                                .diskCacheStrategy(DiskCacheStrategy.NONE)
+                                .skipMemoryCache(true)
                                 .circleCrop()
                                 .into(binding.profileImageLarge)
+                        } else {
+                            binding.profileImageLarge.setImageResource(R.drawable.ic_avatar_placeholder)
                         }
+                    } else {
+                        binding.profileImageLarge.setImageResource(R.drawable.ic_avatar_placeholder)
                     }
 
                     binding.statsBuddies.text = snapshot.child("buddiesCount").value?.toString() ?: "0"
@@ -185,8 +206,22 @@ class ProfileFragment : BaseFragment<FragmentProfileBinding>(FragmentProfileBind
 
                     loadAchievements(snapshot.child("achievements"))
                 } else {
-                    // Fallback to passed name if snapshot doesn't exist
-                    binding.profileName.text = targetUserName ?: "Hiker"
+                    // Fallback: If not found under "hikers", try checking "users" node
+                    database.child("users").child(userId).get().addOnSuccessListener { userSnap ->
+                        if (userSnap.exists() && isAdded && _binding != null) {
+                            val fullname = userSnap.child("fullname").value?.toString() ?: userSnap.child("fullName").value?.toString() ?: targetUserName ?: "Hiker"
+                            val profilePic = userSnap.child("profileImageUrl").value?.toString() ?: userSnap.child("profilePic").value?.toString() ?: userSnap.child("photoUrl").value?.toString() ?: ""
+                            binding.profileName.text = fullname
+                            if (!profilePic.isNullOrEmpty()) {
+                                Glide.with(this@ProfileFragment).load(profilePic).placeholder(R.drawable.ic_avatar_placeholder).error(R.drawable.ic_avatar_placeholder).circleCrop().into(binding.profileImageLarge)
+                            } else {
+                                binding.profileImageLarge.setImageResource(R.drawable.ic_avatar_placeholder)
+                            }
+                        } else {
+                            binding.profileName.text = targetUserName ?: "Hiker"
+                            binding.profileImageLarge.setImageResource(R.drawable.ic_avatar_placeholder)
+                        }
+                    }
                 }
             }
 
@@ -244,7 +279,11 @@ class ProfileFragment : BaseFragment<FragmentProfileBinding>(FragmentProfileBind
                 for (postSnapshot in snapshot.children) {
                     val post = postSnapshot.getValue(HikePost::class.java)?.copy(postId = postSnapshot.key ?: "")
                     if (post != null && post.userId == userId) {
-                        userPostsList.add(0, post)
+                        val updatedPost = post.copy(
+                            userAvatar = if (latestProfilePic.isNotEmpty()) latestProfilePic else post.userAvatar,
+                            userName = if (latestFullname.isNotEmpty()) latestFullname else post.userName
+                        )
+                        userPostsList.add(0, updatedPost)
                     }
                 }
                 timelineAdapter.updatePosts(userPostsList)

@@ -10,7 +10,10 @@ import androidx.lifecycle.lifecycleScope
 import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.setupWithNavController
+import androidx.work.OneTimeWorkRequestBuilder
+import androidx.work.WorkManager
 import com.example.sabaygala.data.TrailRepository
+import com.example.sabaygala.workers.SyncTrailWorker
 import com.example.sabaygala.databinding.ActivityMainBinding
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.DataSnapshot
@@ -107,6 +110,8 @@ class MainActivity : AppCompatActivity() {
                     Log.e("SabayGala", "Sync failed: ${e.message}")
                 }
             }
+            val syncWork = OneTimeWorkRequestBuilder<SyncTrailWorker>().build()
+            WorkManager.getInstance(this).enqueue(syncWork)
         } catch (e: Exception) {
             Log.e("SabayGala", "triggerAppSync failed", e)
         }

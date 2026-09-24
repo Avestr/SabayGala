@@ -2,7 +2,12 @@ package com.example.sabaygala
 
 import android.app.DatePickerDialog
 import android.content.Intent
+import android.graphics.Color
+import android.os.Build
 import android.os.Bundle
+import android.os.VibrationEffect
+import android.os.Vibrator
+import android.os.VibratorManager
 import android.view.View
 import android.widget.Button
 import android.widget.EditText
@@ -30,6 +35,9 @@ class SignupActivity : AppCompatActivity() {
     companion object {
         private const val DB_URL = "https://sabaygala-default-rtdb.asia-southeast1.firebasedatabase.app"
     }
+
+    private var isGoogleOnboarding = false
+    private var googlePhotoUrl: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -66,6 +74,16 @@ class SignupActivity : AppCompatActivity() {
                 val date = String.format(Locale.getDefault(), "%d-%02d-%02d", selectedYear, selectedMonth + 1, selectedDay)
                 birthdateInput.setText(date)
                 selectedAge = calculateAge(selectedYear, selectedMonth, selectedDay)
+
+                if (selectedAge < 18) {
+                    birthdateInput.setBackgroundColor(Color.parseColor("#FFEBEE"))
+                    birthdateInput.setTextColor(Color.RED)
+                    triggerVibrationWarning()
+                    Toast.makeText(this, "Warning: You must be at least 18 years old to register.", Toast.LENGTH_LONG).show()
+                } else {
+                    birthdateInput.setBackgroundColor(Color.WHITE)
+                    birthdateInput.setTextColor(Color.BLACK)
+                }
             }, year, month, day).show()
         }
 
@@ -74,33 +92,13 @@ class SignupActivity : AppCompatActivity() {
         setupSpinner(skillLevelSpinner, arrayOf(getString(R.string.beginner_label), getString(R.string.intermediate_label), getString(R.string.expert_label)))
 
         // Check for Google Onboarding Extras
-        val isGoogleOnboarding = intent.getBooleanExtra("IS_GOOGLE_ONBOARDING", false)
-        val googleEmail = intent.getStringExtra("GOOGLE_EMAIL")
-        val googleName = intent.getStringExtra("GOOGLE_NAME")
-        val googlePhoto = intent.getStringExtra("GOOGLE_PHOTO")
+        val intentIsGoogle = intent.getBooleanExtra("IS_GOOGLE_ONBOARDING", false)
+        val intentEmail = intent.getStringExtra("GOOGLE_EMAIL")
+        val intentName = intent.getStringExtra("GOOGLE_NAME")
+        val intentPhoto = intent.getStringExtra("GOOGLE_PHOTO")
 
-        if (isGoogleOnboarding && googleEmail != null) {
-            val titleText = findViewById<TextView>(R.id.signup_title_text)
-            titleText.text = "Complete Your Profile"
-            signupBtn.text = "Complete Profile"
-            
-            emailInput.setText(googleEmail)
-            emailInput.isEnabled = false
-            
-            // Pre-fill name from Google Account instead of prefixing
-            fullnameInput.setText(googleName ?: "")
-            
-            passwordInput.visibility = View.GONE
-            findViewById<TextView>(R.id.label_password).visibility = View.GONE
-            confirmPasswordInput.visibility = View.GONE
-            findViewById<TextView>(R.id.label_confirm_password).visibility = View.GONE
-            
-            // Set dummy passwords to satisfy non-empty validation if still in place
-            passwordInput.setText("google_authenticated")
-            confirmPasswordInput.setText("google_authenticated")
-            
-            // Hide the "Login" link as they are already authenticated via Google
-            loginLink.visibility = View.GONE
+        if (intentIsGoogle && intentEmail != null) {
+            setupGoogleOnboarding(intentEmail, intentName, intentPhoto)
         }
 
         signupBtn.setOnClickListener {
@@ -154,7 +152,7 @@ class SignupActivity : AppCompatActivity() {
                         "skillLevel" to skillLevel,
                         "role" to "hiker",
                         "userId" to userId,
-                        "profileImageUrl" to (googlePhoto ?: "")
+                        "profileImageUrl" to (googlePhotoUrl ?: "")
                     )
                     database.getReference(nodeName).child(userId).setValue(userProfile).addOnCompleteListener { profileTask ->
                         if (profileTask.isSuccessful) {
@@ -166,7 +164,7 @@ class SignupActivity : AppCompatActivity() {
                         }
                     }
                 } else {
-                    Toast.makeText(this, getString(R.string.error_auth_session_lost), Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, "Authentication session lost. Please login again.", Toast.LENGTH_SHORT).show()
                 }
             } else {
                 // Standard Signup Flow
@@ -196,7 +194,7 @@ class SignupActivity : AppCompatActivity() {
 
                         database.getReference(nodeName).child(userId).setValue(userProfile).addOnCompleteListener { profileTask ->
                             if (profileTask.isSuccessful) {
-                                Toast.makeText(this, getString(R.string.msg_hiker_account_created), Toast.LENGTH_LONG).show()
+                                Toast.makeText(this, getString(R.string.msg_hiker_account_created), Toast.LENGTH_SHORT).show()
                                 startActivity(Intent(this, LoginActivity::class.java))
                                 finish()
                             }
@@ -214,6 +212,36 @@ class SignupActivity : AppCompatActivity() {
         }
     }
 
+    private fun setupGoogleOnboarding(email: String, name: String?, photo: String?) {
+        isGoogleOnboarding = true
+        googlePhotoUrl = photo
+
+        val titleText = findViewById<TextView>(R.id.signup_title_text)
+        titleText.text = "Complete Your Profile"
+        
+        val signupBtn = findViewById<Button>(R.id.signup_btn)
+        signupBtn.text = "Complete Profile"
+        
+        val emailInput = findViewById<EditText>(R.id.signup_email)
+        emailInput.setText(email)
+        emailInput.isEnabled = false
+        
+        val fullnameInput = findViewById<EditText>(R.id.signup_fullname)
+        fullnameInput.setText(name ?: "")
+        
+        val passwordInput = findViewById<EditText>(R.id.signup_password)
+        passwordInput.setText("google_authenticated")
+        passwordInput.visibility = View.GONE
+        findViewById<TextView>(R.id.label_password).visibility = View.GONE
+
+        val confirmPasswordInput = findViewById<EditText>(R.id.signup_confirm_password)
+        confirmPasswordInput.setText("google_authenticated")
+        confirmPasswordInput.visibility = View.GONE
+        findViewById<TextView>(R.id.label_confirm_password).visibility = View.GONE
+        
+        findViewById<TextView>(R.id.login_link).visibility = View.GONE
+    }
+
     private fun calculateAge(year: Int, month: Int, day: Int): Int {
         val dob = Calendar.getInstance()
         dob.set(year, month, day)
@@ -223,6 +251,22 @@ class SignupActivity : AppCompatActivity() {
             age--
         }
         return age
+    }
+
+    private fun triggerVibrationWarning() {
+        val vibrator = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            val vibratorManager = getSystemService(VIBRATOR_MANAGER_SERVICE) as? VibratorManager
+            vibratorManager?.defaultVibrator
+        } else {
+            @Suppress("DEPRECATION")
+            getSystemService(VIBRATOR_SERVICE) as? Vibrator
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            vibrator?.vibrate(VibrationEffect.createOneShot(400, VibrationEffect.DEFAULT_AMPLITUDE))
+        } else {
+            @Suppress("DEPRECATION")
+            vibrator?.vibrate(400)
+        }
     }
 
     private fun loadDestinations(spinner: Spinner) {

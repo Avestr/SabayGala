@@ -28,7 +28,7 @@ object TrailDataSeeder {
                 val nodes = dao.getAllNodes().filter { it.trailId == trailId }
                 // FORCE UPDATE: If trail has manual nodes (low ID count or pattern) or legacy ID scheme
                 val isLegacy = nodes.any { it.id.length < 10 || !it.id.startsWith("${trailId}_") }
-                val needsUpdate = nodes.isEmpty() || nodes.size < 50 || isLegacy
+                val needsUpdate = nodes.isEmpty() || nodes.size < 50 || isLegacy || trailId == "mount_natib"
                 
                 if (needsUpdate) {
                     Log.d("TrailDataSeeder", "Trail $trailId needs a CLEAN high-density update. Current node count: ${nodes.size}")

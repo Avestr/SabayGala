@@ -63,6 +63,7 @@ class EditProfileFragment : BaseFragment<FragmentEditProfileBinding>(FragmentEdi
         }
 
         binding.btnChangePhoto.setOnClickListener {
+            selectedImageUri = null
             pickImage.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
         }
 
@@ -240,6 +241,18 @@ class EditProfileFragment : BaseFragment<FragmentEditProfileBinding>(FragmentEdi
         database.reference.child("hikers").child(userId).updateChildren(updates)
             .addOnSuccessListener {
                 Log.d("EditProfile", "Save Successful")
+                
+                // Propagate updated profile image and name to all user posts in real-time
+                database.reference.child("posts").orderByChild("userId").equalTo(userId)
+                    .get().addOnSuccessListener { postsSnap ->
+                        for (postSnap in postsSnap.children) {
+                            if (profileImageUrl != null) {
+                                postSnap.ref.child("userAvatar").setValue(profileImageUrl)
+                            }
+                            postSnap.ref.child("userName").setValue(name)
+                        }
+                    }
+
                 if (isAdded) {
                     Toast.makeText(requireContext(), "Profile updated!", Toast.LENGTH_SHORT).show()
                     parentFragmentManager.popBackStack()

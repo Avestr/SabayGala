@@ -319,15 +319,37 @@
                     android:textSize="13sp"
                     android:gravity="center" />
 
-                <Button
-                    android:id="@+id/start_hike_btn"
+                <LinearLayout
+                    android:id="@+id/hike_action_buttons_layout"
                     android:layout_width="match_parent"
-                    android:layout_height="48dp"
+                    android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:text="@string/start_active_hike"
-                    android:backgroundTint="@color/forest_green"
-                    android:textSize="14sp"
-                    app:cornerRadius="24dp" />
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btn_pause_hike"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="6dp"
+                        android:text="@string/pause_hike"
+                        android:visibility="gone"
+                        android:backgroundTint="#FF9800"
+                        android:textColor="@android:color/white"
+                        android:textSize="13sp"
+                        app:cornerRadius="24dp" />
+
+                    <Button
+                        android:id="@+id/start_hike_btn"
+                        android:layout_width="0dp"
+                        android:layout_height="48dp"
+                        android:layout_weight="1"
+                        android:layout_marginStart="0dp"
+                        android:text="@string/start_active_hike"
+                        android:backgroundTint="@color/forest_green"
+                        android:textSize="13sp"
+                        app:cornerRadius="24dp" />
+                </LinearLayout>
                 </LinearLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>

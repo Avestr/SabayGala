@@ -63,14 +63,19 @@ class GeofenceBroadcastReceiver : BroadcastReceiver() {
     private fun updateFirebaseCheckIn(checkpointName: String) {
         val userId = FirebaseAuth.getInstance().currentUser?.uid ?: return
         val db = FirebaseDatabase.getInstance(DB_URL).reference
+        val now = System.currentTimeMillis()
         
-        val checkInData = mapOf(
+        val checkInData = mapOf<String, Any>(
             "lastCheckpoint" to checkpointName,
-            "lastCheckInTime" to ServerValue.TIMESTAMP,
-            "status" to "ACTIVE"
+            "lastCheckInTime" to now,
+            "lastUpdate" to now,
+            "lastHeartbeat" to now,
+            "timestamp" to now,
+            "status" to "ACTIVE",
+            "online" to true,
+            "isOnline" to true
         )
         
-        // FIXED: Changed "users" to "hikers"
         db.child("hikers").child(userId).updateChildren(checkInData)
         db.child("active_hikes").child(userId).updateChildren(checkInData)
             .addOnSuccessListener { Log.d("GeofenceReceiver", "Checkpoint updated: $checkpointName") }
@@ -109,7 +114,10 @@ class GeofenceBroadcastReceiver : BroadcastReceiver() {
         val notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val channel = NotificationChannel(channelId, "Achievements", NotificationManager.IMPORTANCE_HIGH)
+            val channel = NotificationChannel(channelId, "Achievements", NotificationManager.IMPORTANCE_HIGH).apply {
+                enableVibration(true)
+                vibrationPattern = longArrayOf(0, 300, 200, 300)
+            }
             notificationManager.createNotificationChannel(channel)
         }
 
@@ -118,6 +126,7 @@ class GeofenceBroadcastReceiver : BroadcastReceiver() {
             .setContentTitle("🏆 New Achievement Unlocked!")
             .setContentText("Congratulations! You've earned the '$badgeName' badge.")
             .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setVibrate(longArrayOf(0, 300, 200, 300))
             .setAutoCancel(true)
             .build()
 
@@ -129,7 +138,10 @@ class GeofenceBroadcastReceiver : BroadcastReceiver() {
         val notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val channel = NotificationChannel(channelId, "Checkpoint Alerts", NotificationManager.IMPORTANCE_HIGH)
+            val channel = NotificationChannel(channelId, "Checkpoint Alerts", NotificationManager.IMPORTANCE_HIGH).apply {
+                enableVibration(true)
+                vibrationPattern = longArrayOf(0, 300, 200, 300)
+            }
             notificationManager.createNotificationChannel(channel)
         }
 
@@ -141,6 +153,7 @@ class GeofenceBroadcastReceiver : BroadcastReceiver() {
             .setContentTitle("🚩 Checkpoint Reached!")
             .setContentText("You've successfully reached $checkpointId.")
             .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setVibrate(longArrayOf(0, 300, 200, 300))
             .setContentIntent(pendingIntent)
             .setAutoCancel(true)
             .build()

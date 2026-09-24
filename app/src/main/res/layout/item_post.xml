@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginHorizontal="12dp"
@@ -45,7 +46,6 @@
                     android:textStyle="bold"
                     android:textSize="15sp"
                     android:textColor="@color/dark_gray"
-                    xmlns:tools="http://schemas.android.com/tools"
                     tools:text="User Name" />
 
                 <TextView
@@ -54,7 +54,6 @@
                     android:layout_height="wrap_content"
                     android:textSize="12sp"
                     android:textColor="@color/gray"
-                    xmlns:tools="http://schemas.android.com/tools"
                     tools:text="Date · Time" />
             </LinearLayout>
 
@@ -138,6 +137,142 @@
             android:lineSpacingExtra="2dp"
             xmlns:tools="http://schemas.android.com/tools"
             tools:text="Post content goes here..." />
+
+        <!-- Strava-Like Activity Metrics & Map Route Card -->
+        <LinearLayout
+            android:id="@+id/llActivityMetricsContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="12dp"
+            android:layout_marginTop="8dp"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <!-- Metrics Strip -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:background="@drawable/bg_stats_panel"
+                android:padding="12dp"
+                android:gravity="center">
+
+                <!-- Distance -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:gravity="center">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="DISTANCE"
+                        android:textSize="10sp"
+                        android:textColor="@color/gray"
+                        android:textStyle="bold" />
+                    <TextView
+                        android:id="@+id/tvPostDistance"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textSize="15sp"
+                        android:textColor="@color/dark_gray"
+                        android:textStyle="bold"
+                        tools:text="8.42 km" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="24dp"
+                    android:background="@color/gray" />
+
+                <!-- Elevation Gain -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:gravity="center">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="ELEV GAIN"
+                        android:textSize="10sp"
+                        android:textColor="@color/gray"
+                        android:textStyle="bold" />
+                    <TextView
+                        android:id="@+id/tvPostElevation"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textSize="15sp"
+                        android:textColor="@color/dark_gray"
+                        android:textStyle="bold"
+                        tools:text="+650 m" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="24dp"
+                    android:background="@color/gray" />
+
+                <!-- Time -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:gravity="center">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="TIME"
+                        android:textSize="10sp"
+                        android:textColor="@color/gray"
+                        android:textStyle="bold" />
+                    <TextView
+                        android:id="@+id/tvPostDuration"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textSize="15sp"
+                        android:textColor="@color/dark_gray"
+                        android:textStyle="bold"
+                        tools:text="2h 45m" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Map Route Preview Card -->
+            <RelativeLayout
+                android:id="@+id/mapRoutePreviewContainer"
+                android:layout_width="match_parent"
+                android:layout_height="140dp"
+                android:layout_marginTop="6dp"
+                android:visibility="gone">
+                <ImageView
+                    android:id="@+id/ivMapRoutePreview"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
+                    android:background="@drawable/ic_trail_placeholder"
+                    android:contentDescription="Map route preview" />
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="#30000000" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentBottom="true"
+                    android:layout_alignParentEnd="true"
+                    android:layout_margin="8dp"
+                    android:background="@drawable/bg_difficulty_chip"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="4dp"
+                    android:text="GPS Track Map"
+                    android:textSize="11sp"
+                    android:textColor="@color/dark_gray"
+                    android:textStyle="bold" />
+            </RelativeLayout>
+        </LinearLayout>
 
         <!-- Action Buttons: Like, Comment, Share (always at bottom) -->
         <LinearLayout

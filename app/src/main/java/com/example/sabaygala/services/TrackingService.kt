@@ -22,6 +22,7 @@ import com.example.sabaygala.algorithms.TrailMathUtils
 import com.example.sabaygala.data.TrailDatabase
 import com.example.sabaygala.data.TrailNodeEntity
 import com.example.sabaygala.data.TrailRawPointEntity
+import com.example.sabaygala.models.ActiveHikeHelper
 import com.example.sabaygala.models.TrailNode
 import com.example.sabaygala.models.TrailEdge
 import kotlin.math.abs
@@ -30,6 +31,7 @@ import com.example.sabaygala.workers.InactivityCheckWorker
 import com.google.android.gms.location.*
 import com.google.android.gms.maps.model.LatLng
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.database.*
 import com.google.maps.android.SphericalUtil
 import kotlinx.coroutines.*
@@ -63,9 +65,9 @@ class TrackingService : Service() {
     private val inactivityThresholdMillis = 15 * 60 * 1000 // 15 minutes
     private val movementMinDistance = 5.0
 
-    // Adaptive Tracking Interval Constants
-    private val activeUpdateIntervalMillis = 30000L
-    private val stationaryUpdateIntervalMillis = 120000L
+    // High-frequency Realtime Tracking Interval Constants (5 seconds for Admin Live Monitor)
+    private val activeUpdateIntervalMillis = 5000L
+    private val stationaryUpdateIntervalMillis = 10000L
     private var isCurrentlyStationary = false
     
     // Abnormal Pacing Detection Constants
@@ -90,11 +92,18 @@ class TrackingService : Service() {
     private var maxAlt = Int.MIN_VALUE
     private var lastRecordedAltitude: Double? = null
 
+    private var currentStatus: String = "ACTIVE"
+    private var heartbeatJob: Job? = null
+
     companion object {
         const val CHANNEL_ID = "tracking_channel"
         const val NOTIFICATION_ID = 1
         const val ACTION_TRACKING_UPDATE = "com.example.sabaygala.TRACKING_UPDATE"
+        const val ACTION_PAUSE_TRACKING = "com.example.sabaygala.ACTION_PAUSE_TRACKING"
+        const val ACTION_RESUME_TRACKING = "com.example.sabaygala.ACTION_RESUME_TRACKING"
+        const val ACTION_SET_STATUS_SOS = "com.example.sabaygala.ACTION_SET_STATUS_SOS"
         var isTracking = false
+        var isPaused = false
     }
 
     override fun onCreate() {
@@ -107,6 +116,7 @@ class TrackingService : Service() {
             override fun onLocationResult(locationResult: LocationResult) {
                 super.onLocationResult(locationResult)
                 locationResult.lastLocation?.let { location ->
+                    lastLocation = location
                     if (isRecordingMode) {
                         processRecordingPoint(location)
                     } else {
@@ -137,34 +147,38 @@ class TrackingService : Service() {
             try {
                 val db = TrailDatabase.getDatabase(applicationContext).trailDao()
                 
-                // Fetch dynamic responder phone if available
+                // 1. Load local nodes immediately as baseline (ensures offline reliability)
+                val localNodes = db.getAllNodes().filter { it.trailId == trailId }
+                    .map { TrailNode(it.id, it.name, it.latitude, it.longitude, it.isCheckpoint, it.description) }
+                
+                if (localNodes.isNotEmpty()) {
+                    pathLatLngs = localNodes.map { it.toLatLng() }
+                    Log.d("TrackingService", "Loaded baseline path from local DB: ${pathLatLngs.size} points for trail $trailId")
+                }
+
                 val trailData = db.getTrailWithNodesAndEdgesById(trailId)
                 trailData?.let {
                     responderPhone = it.trail.responderPhone
-                    Log.d("TrackingService", "Loaded dynamic responder for $activeTrailName: $responderPhone")
+                    Log.d("TrackingService", "Loaded dynamic responder for ${it.trail.name}: $responderPhone")
                 }
 
-                // Requirement: Admin Route Contract
-                // Fetch the approved route from Firebase if possible, otherwise use local nodes
-                val remoteRouteSnap = database.child("trails").child(trailId).child("route").get().await()
-                
-                if (remoteRouteSnap.exists()) {
-                    val points = mutableListOf<LatLng>()
-                    remoteRouteSnap.children.forEach { pSnap ->
-                        val lat = pSnap.child("latitude").value as? Double ?: 0.0
-                        val lon = pSnap.child("longitude").value as? Double ?: 0.0
-                        points.add(LatLng(lat, lon))
+                // 2. Try fetching approved route from Firebase (overrides local if available)
+                try {
+                    val remoteRouteSnap = database.child("trails").child(trailId).child("route").get().await()
+                    if (remoteRouteSnap.exists()) {
+                        val points = mutableListOf<LatLng>()
+                        remoteRouteSnap.children.forEach { pSnap ->
+                            val lat = pSnap.child("latitude").value as? Double ?: 0.0
+                            val lon = pSnap.child("longitude").value as? Double ?: 0.0
+                            points.add(LatLng(lat, lon))
+                        }
+                        if (points.isNotEmpty()) {
+                            pathLatLngs = points
+                            Log.d("TrackingService", "Overrode path with approved remote route from Firebase: ${points.size} points")
+                        }
                     }
-                    pathLatLngs = points
-                    Log.d("TrackingService", "Loaded approved path from Firebase: ${points.size} points")
-                } else {
-                    val nodes = db.getAllNodes().filter { it.trailId == trailId }
-                        .map { TrailNode(it.id, it.name, it.latitude, it.longitude, it.isCheckpoint, it.description) }
-                    
-                    if (nodes.isNotEmpty()) {
-                        pathLatLngs = nodes.map { it.toLatLng() }
-                        Log.d("TrackingService", "Falling back to local nodes for path: ${nodes.size} nodes")
-                    }
+                } catch (firebaseEx: Exception) {
+                    Log.w("TrackingService", "Firebase remote route fetch failed, using local baseline: ${firebaseEx.message}")
                 }
                 
                 if (pathLatLngs.isNotEmpty()) {
@@ -181,6 +195,8 @@ class TrackingService : Service() {
                     // Setup geofences for nodes
                     val nodes = db.getAllNodes().filter { it.trailId == trailId && it.isCheckpoint }
                     setupGeofences(nodes.map { TrailNode(it.id, it.name, it.latitude, it.longitude, it.isCheckpoint, it.description) })
+                } else {
+                    Log.e("TrackingService", "CRITICAL: pathLatLngs is empty after both local and remote loading for trail $trailId!")
                 }
             } catch (e: Exception) {
                 Log.e("TrackingService", "Error loading trail data: ${e.message}")
@@ -259,7 +275,7 @@ class TrackingService : Service() {
 
         val intent = Intent(this, GeofenceBroadcastReceiver::class.java)
         val pendingIntent = PendingIntent.getBroadcast(
-            this, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE
+            this, 0, intent, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
         geofencingClient.addGeofences(geofencingRequest, pendingIntent).run {
@@ -268,20 +284,36 @@ class TrackingService : Service() {
         }
     }
 
+    private var lastDeviationAlertTime = 0L
+    private val deviationCooldownMs = 5 * 60 * 1000L // 5 minutes throttle
+
     private fun checkRouteDeviation(currentLocation: Location) {
-        if (currentPath.isEmpty()) return
+        val points = if (pathLatLngs.isNotEmpty()) pathLatLngs else currentPath.map { LatLng(it.latitude, it.longitude) }
+        if (points.isEmpty()) {
+            Log.w("TrackingService", "Route deviation check skipped: pathLatLngs is empty for activeTrailId=$activeTrailId")
+            return
+        }
 
         var minDistance = Double.MAX_VALUE
-        for (node in currentPath) {
-            val results = FloatArray(1)
-            Location.distanceBetween(currentLocation.latitude, currentLocation.longitude, node.latitude, node.longitude, results)
-            if (results[0] < minDistance) {
-                minDistance = results[0].toDouble()
+        val currentLatLng = LatLng(currentLocation.latitude, currentLocation.longitude)
+        for (pt in points) {
+            val dist = SphericalUtil.computeDistanceBetween(currentLatLng, pt)
+            if (dist < minDistance) {
+                minDistance = dist
             }
         }
 
+        Log.d("TrackingService", "Route deviation check: Current dist to nearest trail point = ${minDistance.toInt()}m (Threshold: ${deviationThresholdMeters}m)")
+
         if (minDistance > deviationThresholdMeters) {
-            sendSafetyAlert("Route Deviation Detected! Please stay on the trail.")
+            val currentTime = System.currentTimeMillis()
+            if (currentTime - lastDeviationAlertTime >= deviationCooldownMs) {
+                lastDeviationAlertTime = currentTime
+                Log.w("TrackingService", "Route deviation detected! Distance: ${minDistance.toInt()}m off trail. Triggering alert & vibration...")
+                sendSafetyAlert("Route Deviation Detected! You are ${minDistance.toInt()}m off the trail.")
+            } else {
+                Log.d("TrackingService", "Route deviation detected (${minDistance.toInt()}m), but within 5-min cooldown (${(currentTime - lastDeviationAlertTime)/1000}s elapsed).")
+            }
         }
     }
 
@@ -300,11 +332,17 @@ class TrackingService : Service() {
             }
             
             val userId = auth.currentUser?.uid
-            if (userId != null) {
-                val resets = mapOf(
+            if (userId != null && currentStatus != "SOS") {
+                val now = System.currentTimeMillis()
+                currentStatus = "ACTIVE"
+                val resets = mapOf<String, Any>(
                     "isResting" to false,
                     "lastRestingPromptTime" to 0L,
-                    "status" to "ACTIVE"
+                    "status" to "ACTIVE",
+                    "online" to true,
+                    "isOnline" to true,
+                    "lastUpdate" to now,
+                    "lastHeartbeat" to now
                 )
                 database.child("hikers").child(userId).updateChildren(resets)
                 database.child("active_hikes").child(userId).updateChildren(resets)
@@ -325,9 +363,18 @@ class TrackingService : Service() {
                 
                 // Update Firebase Status for Admin Detection
                 val userId = auth.currentUser?.uid
-                if (userId != null) {
-                    database.child("hikers").child(userId).child("status").setValue("STATIONARY_ALERT")
-                    database.child("active_hikes").child(userId).child("status").setValue("STATIONARY_ALERT")
+                if (userId != null && currentStatus != "SOS") {
+                    val now = System.currentTimeMillis()
+                    currentStatus = "STATIONARY_ALERT"
+                    val alertUpdates = mapOf<String, Any>(
+                        "status" to "STATIONARY_ALERT",
+                        "online" to true,
+                        "isOnline" to true,
+                        "lastUpdate" to now,
+                        "lastHeartbeat" to now
+                    )
+                    database.child("hikers").child(userId).updateChildren(alertUpdates)
+                    database.child("active_hikes").child(userId).updateChildren(alertUpdates)
                 }
             }
         }
@@ -359,19 +406,56 @@ class TrackingService : Service() {
         }
     }
 
+    private fun triggerStrongVibration() {
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                val vibratorManager = getSystemService(VIBRATOR_MANAGER_SERVICE) as? VibratorManager
+                vibratorManager?.defaultVibrator?.vibrate(VibrationEffect.createWaveform(longArrayOf(0, 500, 200, 500, 200, 500), -1))
+            } else {
+                @Suppress("DEPRECATION")
+                val vibrator = getSystemService(VIBRATOR_SERVICE) as? Vibrator
+                @Suppress("DEPRECATION")
+                vibrator?.vibrate(longArrayOf(0, 500, 200, 500, 200, 500), -1)
+            }
+        } catch (e: Exception) {
+            Log.e("TrackingService", "Vibration failed: ${e.message}")
+        }
+    }
+
     private fun sendSafetyAlert(message: String) {
         val notification = createNotification(message)
         val manager = getSystemService(NotificationManager::class.java)
         manager.notify(NOTIFICATION_ID, notification)
+        triggerStrongVibration()
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        if (isTracking && intent?.action != "ACTION_START_RECORDING") return START_STICKY 
+        val action = intent?.action
+        if (action == ACTION_PAUSE_TRACKING) {
+            pauseTracking()
+            return START_STICKY
+        } else if (action == ACTION_RESUME_TRACKING) {
+            resumeTracking()
+            return START_STICKY
+        } else if (action == ACTION_SET_STATUS_SOS) {
+            setSosStatus()
+            return START_STICKY
+        }
         
         isRecordingMode = intent?.getBooleanAction("ACTION_START_RECORDING") ?: false
-        activeTrailId = intent?.getStringExtra("trailId")
-        activeTrailName = intent?.getStringExtra("trailName")
-        startTime = intent?.getLongExtra("startTime", System.currentTimeMillis()) ?: System.currentTimeMillis()
+        intent?.getStringExtra("trailId")?.let { activeTrailId = it }
+        intent?.getStringExtra("trailName")?.let { activeTrailName = it }
+        val intentStartTime = intent?.getLongExtra("startTime", 0L) ?: 0L
+        if (intentStartTime > 0) {
+            startTime = intentStartTime
+        } else if (startTime == 0L) {
+            startTime = System.currentTimeMillis()
+        }
+
+        if (currentStatus != "SOS") {
+            currentStatus = "ACTIVE"
+        }
+        isPaused = false
         
         if (isRecordingMode) {
             resetRecordingStats()
@@ -396,11 +480,6 @@ class TrackingService : Service() {
             return START_NOT_STICKY
         }
 
-        val userId = auth.currentUser?.uid
-        if (userId != null) {
-            database.child("active_hikes").child(userId).onDisconnect().removeValue()
-        }
-
         loadActiveTrail(activeTrailId)
         activeTrailId?.let { 
             startSafetyMonitoring(it)
@@ -411,7 +490,210 @@ class TrackingService : Service() {
         startLocationUpdates(interval)
         
         isTracking = true
+        publishInitialActiveHike()
+        startHeartbeatLoop()
         return START_STICKY
+    }
+
+    private fun setSosStatus() {
+        currentStatus = "SOS"
+        isPaused = false
+        val user = auth.currentUser ?: return
+        val userId = user.uid
+        val now = System.currentTimeMillis()
+
+        val updates = mapOf<String, Any>(
+            "status" to "SOS",
+            "online" to true,
+            "isOnline" to true,
+            "lastUpdate" to now,
+            "lastHeartbeat" to now,
+            "timestamp" to now
+        )
+
+        database.child("active_hikes").child(userId).updateChildren(updates)
+            .addOnFailureListener { e -> Log.e("TrackingService", "Failed to update active_hikes SOS: ${e.message}") }
+        database.child("hikers").child(userId).updateChildren(updates)
+            .addOnFailureListener { e -> Log.e("TrackingService", "Failed to update hikers SOS: ${e.message}") }
+
+        broadcastUpdateState("SOS")
+    }
+
+    private fun pauseTracking() {
+        isPaused = true
+        currentStatus = "PAUSED"
+        val user = auth.currentUser ?: return
+        val userId = user.uid
+        val now = System.currentTimeMillis()
+
+        val updates = mapOf<String, Any>(
+            "status" to "PAUSED",
+            "online" to false,
+            "isOnline" to false,
+            "lastUpdate" to now,
+            "lastHeartbeat" to now,
+            "timestamp" to now
+        )
+
+        database.child("active_hikes").child(userId).updateChildren(updates)
+            .addOnFailureListener { e -> Log.e("TrackingService", "Failed to set active_hikes paused: ${e.message}") }
+        database.child("hikers").child(userId).updateChildren(updates)
+            .addOnFailureListener { e -> Log.e("TrackingService", "Failed to set hikers paused: ${e.message}") }
+
+        broadcastUpdateState("PAUSED")
+    }
+
+    private fun resumeTracking() {
+        isPaused = false
+        currentStatus = "ACTIVE"
+        val user = auth.currentUser ?: return
+        val userId = user.uid
+        val now = System.currentTimeMillis()
+
+        val updates = mapOf<String, Any>(
+            "status" to "ACTIVE",
+            "online" to true,
+            "isOnline" to true,
+            "lastUpdate" to now,
+            "lastHeartbeat" to now,
+            "timestamp" to now
+        )
+
+        database.child("active_hikes").child(userId).updateChildren(updates)
+            .addOnFailureListener { e -> Log.e("TrackingService", "Failed to set active_hikes resumed: ${e.message}") }
+        database.child("hikers").child(userId).updateChildren(updates)
+            .addOnFailureListener { e -> Log.e("TrackingService", "Failed to set hikers resumed: ${e.message}") }
+
+        broadcastUpdateState("ACTIVE")
+        startHeartbeatLoop()
+    }
+
+    private fun broadcastUpdateState(statusState: String) {
+        val intent = Intent(ACTION_TRACKING_UPDATE).apply {
+            putExtra("status", statusState)
+            putExtra("isPaused", isPaused)
+        }
+        sendBroadcast(intent)
+    }
+
+    @SuppressLint("MissingPermission")
+    private fun publishInitialActiveHike() {
+        val user = auth.currentUser ?: return
+        val userId = user.uid
+        val now = System.currentTimeMillis()
+
+        try {
+            fusedLocationProviderClient.lastLocation.addOnSuccessListener { loc ->
+                if (loc != null) lastLocation = loc
+                val lat = loc?.latitude ?: 14.6800
+                val lon = loc?.longitude ?: 120.4500
+                val elevation = loc?.altitude?.toInt() ?: 0
+
+                val hikeMap = ActiveHikeHelper.buildActiveHikeMap(
+                    user = user,
+                    trailId = activeTrailId,
+                    trailName = activeTrailName,
+                    lat = lat,
+                    lon = lon,
+                    elevation = elevation,
+                    status = currentStatus,
+                    online = !isPaused,
+                    isOnline = !isPaused,
+                    startTime = startTime,
+                    lastUpdate = now,
+                    lastHeartbeat = now,
+                    lastLocationUpdate = if (loc != null) now else 0L,
+                    distanceCovered = 0,
+                    totalDistance = totalDistance.toInt(),
+                    estimatedFinish = "Calculating...",
+                    responderPhone = responderPhone
+                )
+
+                database.child("hikers").child(userId).updateChildren(hikeMap)
+                val activeRef = database.child("active_hikes").child(userId)
+                activeRef.updateChildren(hikeMap)
+                val offlineData = mapOf<String, Any>(
+                    "online" to false,
+                    "isOnline" to false,
+                    "status" to "OFFLINE"
+                )
+                activeRef.onDisconnect().updateChildren(offlineData)
+            }.addOnFailureListener { e ->
+                Log.e("TrackingService", "Failed to fetch last location for initial publish: ${e.message}")
+                writeFallbackInitialHike(user, now)
+            }
+        } catch (se: SecurityException) {
+            Log.e("TrackingService", "Security exception during initial publish: ${se.message}")
+            writeFallbackInitialHike(user, now)
+        }
+    }
+
+    private fun writeFallbackInitialHike(user: FirebaseUser, now: Long) {
+        val userId = user.uid
+        val hikeMap = ActiveHikeHelper.buildActiveHikeMap(
+            user = user,
+            trailId = activeTrailId,
+            trailName = activeTrailName,
+            lat = 14.6800,
+            lon = 120.4500,
+            status = currentStatus,
+            online = !isPaused,
+            isOnline = !isPaused,
+            startTime = startTime,
+            lastUpdate = now,
+            lastHeartbeat = now,
+            lastLocationUpdate = 0L,
+            responderPhone = responderPhone
+        )
+        database.child("hikers").child(userId).updateChildren(hikeMap)
+        val activeRef = database.child("active_hikes").child(userId)
+        activeRef.updateChildren(hikeMap)
+        val offlineData = mapOf<String, Any>(
+            "online" to false,
+            "isOnline" to false,
+            "status" to "OFFLINE"
+        )
+        activeRef.onDisconnect().updateChildren(offlineData)
+    }
+
+    private fun startHeartbeatLoop() {
+        heartbeatJob?.cancel()
+        heartbeatJob = serviceScope.launch {
+            while (isActive) {
+                if (isTracking && !isPaused) {
+                    sendHeartbeatToFirebase()
+                }
+                delay(30000L) // Periodic 30s heartbeat
+            }
+        }
+    }
+
+    private fun sendHeartbeatToFirebase() {
+        val user = auth.currentUser ?: return
+        val userId = user.uid
+        val now = System.currentTimeMillis()
+
+        val heartbeatMap = mutableMapOf<String, Any>(
+            "status" to (if (isPaused) "PAUSED" else currentStatus),
+            "online" to !isPaused,
+            "isOnline" to !isPaused,
+            "lastUpdate" to now,
+            "lastHeartbeat" to now,
+            "timestamp" to now
+        )
+
+        lastLocation?.let { loc ->
+            heartbeatMap["lat"] = loc.latitude
+            heartbeatMap["lon"] = loc.longitude
+            heartbeatMap["elevation"] = loc.altitude.toInt()
+            heartbeatMap["lastLocationUpdate"] = now
+        }
+
+        database.child("active_hikes").child(userId).updateChildren(heartbeatMap)
+            .addOnSuccessListener { Log.d("TrackingService", "Active hikes heartbeat success for $userId") }
+            .addOnFailureListener { e -> Log.e("TrackingService", "Active hikes heartbeat failed: ${e.message}", e) }
+        database.child("hikers").child(userId).updateChildren(heartbeatMap)
+            .addOnFailureListener { e -> Log.e("TrackingService", "Hikers heartbeat failed: ${e.message}", e) }
     }
 
     private fun Intent.getBooleanAction(action: String): Boolean = this.action == action
@@ -428,16 +710,20 @@ class TrackingService : Service() {
     }
 
     private fun processRecordingPoint(location: Location) {
-        // A) Accuracy Filter (< 10m)
-        if (location.accuracy > 10.0) {
+        // A) Stricter Accuracy Filter (< 8m) to avoid GPS jitter
+        if (location.accuracy > 8.0) {
             Log.d("TrackingService", "Skipping point due to low accuracy: ${location.accuracy}m")
             return
         }
 
-        // Stationary Check (skip if user hasn't moved 3m in 15s)
-        rawLocations.lastOrNull()?.let { last ->
-            if (location.distanceTo(last) < 3.0 && location.time - last.time > 15000) {
-                return
+        // B) Minimum Distance Filter (Must move at least 4 meters from last recorded point to eliminate straight-line zigzags)
+        val latLng = LatLng(location.latitude, location.longitude)
+        if (rawLocations.isNotEmpty()) {
+            val lastLoc = rawLocations.last()
+            val lastLatLng = LatLng(lastLoc.latitude, lastLoc.longitude)
+            val dist = SphericalUtil.computeDistanceBetween(lastLatLng, latLng)
+            if (dist < 4.0) {
+                return // Skip micro-bouncing GPS jitter
             }
         }
 
@@ -517,6 +803,8 @@ class TrackingService : Service() {
             putExtra("gain", elevationGain)
             putExtra("isRecording", isRecordingMode)
             putExtra("waypointsCount", detectedWaypoints.size)
+            putExtra("status", currentStatus)
+            putExtra("isPaused", isPaused)
         }
         sendBroadcast(intent)
     }
@@ -560,31 +848,45 @@ class TrackingService : Service() {
         
         val distanceCovered = calculateDistanceCovered(location)
         val estimatedFinish = calculateETA(location, distanceCovered)
+        val now = System.currentTimeMillis()
 
-        val hikerData = mutableMapOf(
-            "fullname" to (user.displayName ?: "Active Hiker"),
-            "trailName" to (activeTrailName ?: "Unknown Trail"),
-            "lat" to location.latitude,
-            "lon" to location.longitude,
-            "elevation" to location.altitude.toInt(),
-            "startTime" to startTime,
-            "distanceCovered" to distanceCovered.toInt(),
-            "totalDistance" to totalDistance.toInt(),
-            "estimatedFinish" to estimatedFinish,
-            "status" to "ACTIVE",
-            "profileImageUrl" to (user.photoUrl?.toString() ?: ""),
-            "timestamp" to ServerValue.TIMESTAMP,
-            "role" to "active_user",
-            "responderPhone" to responderPhone
+        val pathList = rawLocations.map { mapOf<String, Any>("lat" to it.latitude, "lon" to it.longitude, "timestamp" to it.time) }
+
+        val hikerData = ActiveHikeHelper.buildActiveHikeMap(
+            user = user,
+            trailId = activeTrailId,
+            trailName = activeTrailName,
+            lat = location.latitude,
+            lon = location.longitude,
+            elevation = location.altitude.toInt(),
+            status = if (isPaused) "PAUSED" else currentStatus,
+            online = !isPaused,
+            isOnline = !isPaused,
+            startTime = startTime,
+            lastUpdate = now,
+            lastHeartbeat = now,
+            lastLocationUpdate = now,
+            distanceCovered = distanceCovered.toInt(),
+            totalDistance = totalDistance.toInt(),
+            estimatedFinish = estimatedFinish,
+            responderPhone = responderPhone,
+            pathPoints = pathList
         )
-        
-        activeTrailId?.let { hikerData["trailId"] = it }
 
         database.child("hikers").child(userId).updateChildren(hikerData)
+            .addOnFailureListener { e -> Log.e("TrackingService", "Failed to update hikers location: ${e.message}", e) }
         
         val activeRef = database.child("active_hikes").child(userId)
         activeRef.updateChildren(hikerData)
-        activeRef.onDisconnect().removeValue()
+            .addOnFailureListener { e -> Log.e("TrackingService", "Failed to update active_hikes location: ${e.message}", e) }
+
+        // Push breadcrumbs for admin trajectory & "where they are going" tracking
+        val breadcrumb = mapOf(
+            "lat" to location.latitude,
+            "lon" to location.longitude,
+            "timestamp" to now
+        )
+        database.child("hiker_breadcrumbs").child(userId).push().setValue(breadcrumb)
     }
 
     private fun calculateDistanceCovered(location: Location): Double {
@@ -630,6 +932,7 @@ class TrackingService : Service() {
             .setContentIntent(pendingIntent)
             .setOngoing(true)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setVibrate(longArrayOf(0, 300, 200, 300))
             .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
             .build()
     }
@@ -640,7 +943,10 @@ class TrackingService : Service() {
                 CHANNEL_ID,
                 "Tracking Service Channel",
                 NotificationManager.IMPORTANCE_HIGH
-            )
+            ).apply {
+                enableVibration(true)
+                vibrationPattern = longArrayOf(0, 300, 200, 300)
+            }
             val manager = getSystemService(NotificationManager::class.java)
             manager.createNotificationChannel(serviceChannel)
         }
@@ -649,16 +955,35 @@ class TrackingService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onDestroy() {
-        val userId = auth.currentUser?.uid ?: return
+        heartbeatJob?.cancel()
+        val userId = auth.currentUser?.uid
         
-        activeTrailId?.let {
-            logActivity("hike_completed", mapOf("trailId" to it, "distance" to totalDistance))
-        }
+        if (userId != null) {
+            activeTrailId?.let {
+                logActivity("hike_completed", mapOf("trailId" to it, "distance" to totalDistance))
+            }
 
-        database.child("active_hikes").child(userId).removeValue()
-        database.child("hikers").child(userId).child("status").get().addOnSuccessListener { 
-            if (it.value != "SOS") {
-                database.child("hikers").child(userId).child("status").setValue("COMPLETED")
+            val now = System.currentTimeMillis()
+            val finishUpdates = mapOf<String, Any>(
+                "status" to "COMPLETED",
+                "online" to false,
+                "isOnline" to false,
+                "lastUpdate" to now,
+                "lastHeartbeat" to now,
+                "timestamp" to now
+            )
+
+            database.child("hikers").child(userId).child("status").get().addOnSuccessListener { snapshot ->
+                val currentStat = snapshot.value?.toString()
+                if (currentStat != "SOS") {
+                    database.child("hikers").child(userId).updateChildren(finishUpdates)
+                }
+            }
+
+            val activeRef = database.child("active_hikes").child(userId)
+            activeRef.onDisconnect().cancel()
+            activeRef.updateChildren(finishUpdates).addOnCompleteListener {
+                activeRef.removeValue()
             }
         }
 
@@ -666,5 +991,6 @@ class TrackingService : Service() {
         serviceScope.cancel()
         fusedLocationProviderClient.removeLocationUpdates(locationCallback)
         isTracking = false
+        isPaused = false
     }
 }

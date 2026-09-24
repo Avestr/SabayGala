@@ -4,7 +4,7 @@ import android.content.Context
 import android.util.Log
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
-import com.example.sabaygala.services.EasySendSmsGateway
+import com.example.sabaygala.services.SmsDispatcher
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.FirebaseDatabase
 import com.google.firebase.database.ServerValue
@@ -24,10 +24,9 @@ class EmergencyWorker(context: Context, params: WorkerParameters) : CoroutineWor
         val userId = user?.uid ?: "anonymous"
         val userName = user?.displayName ?: "A Hiker"
 
-        // 1. Log to Firebase for LGU Web Dashboard
+        // Log to Firebase for LGU Web Dashboard
         val firebaseDb = FirebaseDatabase.getInstance("https://sabaygala-default-rtdb.asia-southeast1.firebasedatabase.app/").reference
         
-        // FIXED: Flat structure to match SosAlert model and MapFragment reporting
         val alertData = mapOf(
             "userId" to userId,
             "userName" to userName,
@@ -39,23 +38,17 @@ class EmergencyWorker(context: Context, params: WorkerParameters) : CoroutineWor
         )
         
         try {
-            // Push to Firebase first
+            // Push to Firebase
             firebaseDb.child("sos_alerts").child(userId).setValue(alertData).await()
             
-            // 2. Send via Easy Send SMS API
-            sendSosViaEasySendSms(userName, type, mapsLink)
+            // Dispatch SMS to all registered responders from Firebase (/responders)
+            val message = "🚨 SABAYGALA SOS!\nHiker: $userName\nIssue: $type\nLocation: $mapsLink"
+            SmsDispatcher.dispatchSosToAllResponders(message)
             
             Result.success()
         } catch (e: Exception) {
             Log.e("EmergencyWorker", "SOS failed: ${e.message}")
             if (runAttemptCount < 3) Result.retry() else Result.failure()
         }
-    }
-
-    private fun sendSosViaEasySendSms(userName: String, type: String, mapsLink: String) {
-        val toNumber = "09707643545" // Your Responder/Admin number
-        val message = "🚨 SABAYGALA SOS!\nHiker: $userName\nIssue: $type\nLocation: $mapsLink"
-        
-        EasySendSmsGateway.sendSms(toNumber, message)
     }
 }

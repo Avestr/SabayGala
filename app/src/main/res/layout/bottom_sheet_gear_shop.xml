@@ -67,4 +67,15 @@
         app:chipSpacingVertical="4dp"
         app:singleLine="false" />
 
+    <Button
+        android:id="@+id/btn_shop_directions"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="20dp"
+        android:text="Get Directions &amp; Contact"
+        android:backgroundTint="@color/forest_green"
+        android:textColor="@android:color/white"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
 </LinearLayout>

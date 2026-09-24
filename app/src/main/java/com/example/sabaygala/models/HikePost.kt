@@ -22,7 +22,11 @@ data class HikePost(
     val participants: Map<String, Boolean> = emptyMap(),
     val likes: Map<String, Boolean> = emptyMap(),
     val comments: Map<String, Any>? = emptyMap(),
-    val timestamp: Any? = null
+    val timestamp: Any? = null,
+    val distanceKm: Double = 0.0,
+    val elevationGain: Int = 0,
+    val durationMinutes: Long = 0L,
+    val encodedPolyline: String = ""
 ) {
     // Firebase needs this no-arg constructor which is provided by default values above
     

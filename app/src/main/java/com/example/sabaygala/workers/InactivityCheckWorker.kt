@@ -10,8 +10,8 @@ import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.work.*
 import com.example.sabaygala.R
-import com.example.sabaygala.services.EasySendSmsGateway
 import com.example.sabaygala.services.RestingStatusReceiver
+import com.example.sabaygala.services.SmsDispatcher
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.FirebaseDatabase
 import kotlinx.coroutines.Dispatchers
@@ -106,13 +106,18 @@ class InactivityCheckWorker(context: Context, params: WorkerParameters) : Corout
                             val mapsLink = "https://maps.google.com/?q=${snapshot.child("lat").value ?: 0.0},${snapshot.child("lon").value ?: 0.0}"
                             val message = "🚨 SABAYGALA AUTOMATIC ALERT!\nHiker: $fullname\nTrail: $trailName\nStatus: Inactive for 15+ minutes with NO REST APPROVAL.\nLocation: $mapsLink"
 
-                            // Send SMS via Easy Send SMS API
-                            EasySendSmsGateway.sendSms(responderPhone, message)
+                            // Dispatch to all registered responders via SmsDispatcher (Semaphore)
+                            SmsDispatcher.dispatchSosToAllResponders(message)
 
                             // Update the alert log and timestamp to prevent immediate duplicates
-                            val alertUpdate = mapOf(
+                            val alertUpdate = mapOf<String, Any>(
                                 "lastInactivityAlertTime" to currentTime,
-                                "status" to "STATIONARY_ALERT"
+                                "status" to "STATIONARY_ALERT",
+                                "online" to true,
+                                "isOnline" to true,
+                                "lastUpdate" to currentTime,
+                                "lastHeartbeat" to currentTime,
+                                "timestamp" to currentTime
                             )
                             database.child("active_hikes").child(currentUserId).updateChildren(alertUpdate).await()
                             database.child("hikers").child(currentUserId).updateChildren(alertUpdate).await()
@@ -165,7 +170,10 @@ class InactivityCheckWorker(context: Context, params: WorkerParameters) : Corout
         val notificationManager = applicationContext.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val channel = NotificationChannel(CHANNEL_ID, "SabayGala Inactivity Verification", NotificationManager.IMPORTANCE_HIGH)
+            val channel = NotificationChannel(CHANNEL_ID, "SabayGala Inactivity Verification", NotificationManager.IMPORTANCE_HIGH).apply {
+                enableVibration(true)
+                vibrationPattern = longArrayOf(0, 500, 300, 500)
+            }
             notificationManager.createNotificationChannel(channel)
         }
 
@@ -185,6 +193,7 @@ class InactivityCheckWorker(context: Context, params: WorkerParameters) : Corout
             .setContentTitle("Are you resting?")
             .setContentText("We noticed you haven't moved in 5 minutes. Tap below if you are just resting, otherwise an alert will be dispatched to responders.")
             .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setVibrate(longArrayOf(0, 500, 300, 500))
             .setAutoCancel(true)
             .addAction(R.drawable.ic_notifications, "Yes, I am resting", pendingConfirmIntent)
             .build()

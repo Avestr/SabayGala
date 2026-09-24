@@ -22,8 +22,9 @@ class AdminTrailValidationWorker(context: Context, params: WorkerParameters) : C
             val trailWithData = db.trailDao().getTrailWithNodesAndEdgesById(trailId) ?: return Result.failure()
             val user = auth.currentUser
             
-            // Requirement: Critical Route Rule - Store as pending submission
+            // Requirement: Critical Route Rule - Store as pending submission and pending_trails for admin dashboard
             val submissionRef = firebaseDb.child("trail_submissions").child(trailId)
+            val pendingTrailRef = firebaseDb.child("pending_trails").child(trailId)
             
             val recordedPath = trailWithData.nodes.sortedBy { it.sequenceIndex }.map { node ->
                 mapOf(
@@ -40,16 +41,27 @@ class AdminTrailValidationWorker(context: Context, params: WorkerParameters) : C
                 "userId" to (user?.uid ?: "anonymous"),
                 "userName" to (user?.displayName ?: "Anonymous Hiker"),
                 "trailName" to trailWithData.trail.name,
+                "name" to trailWithData.trail.name,
                 "description" to trailWithData.trail.description,
                 "status" to "PENDING",
                 "submittedAt" to System.currentTimeMillis(),
                 "updatedAt" to System.currentTimeMillis(),
                 "distance" to trailWithData.trail.distanceKm,
+                "distanceKm" to trailWithData.trail.distanceKm,
                 "elevation" to trailWithData.trail.elevation,
-                "recordedPath" to recordedPath
+                "elevationGain" to trailWithData.trail.elevation,
+                "surfaceType" to trailWithData.trail.surfaceType,
+                "hazards" to trailWithData.trail.hazards,
+                "waterAccess" to trailWithData.trail.waterAccess,
+                "isValidated" to false,
+                "creatorId" to (user?.uid ?: "anonymous"),
+                "creatorName" to (user?.displayName ?: "Anonymous Hiker"),
+                "recordedPath" to recordedPath,
+                "nodes" to recordedPath
             )
             
             submissionRef.setValue(submission).await()
+            pendingTrailRef.setValue(submission).await()
             
             // Log Activity Event
             val eventId = "event_${System.currentTimeMillis()}"

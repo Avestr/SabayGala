@@ -21,6 +21,11 @@ import com.google.firebase.auth.FirebaseUser
 import com.google.firebase.auth.GoogleAuthProvider
 import com.google.firebase.database.FirebaseDatabase
 import kotlinx.coroutines.launch
+import timber.log.Timber
+import androidx.activity.result.contract.ActivityResultContracts
+import com.google.android.gms.auth.api.signin.GoogleSignIn
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions
+import com.google.android.gms.common.api.ApiException
 
 class LoginActivity : AppCompatActivity() {
 
@@ -35,11 +40,6 @@ class LoginActivity : AppCompatActivity() {
         setContentView(R.layout.activity_login)
 
         auth = FirebaseAuth.getInstance()
-        
-        // Check if user is already logged in
-        if (auth.currentUser != null) {
-            checkUserRoleAndNavigate(auth.currentUser!!.uid)
-        }
 
         val emailInput = findViewById<EditText>(R.id.login_email)
         val passwordInput = findViewById<EditText>(R.id.login_password)
@@ -89,6 +89,46 @@ class LoginActivity : AppCompatActivity() {
         }
     }
 
+    @Suppress("DEPRECATION")
+    private val googleSignInLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        setLoading(false)
+        if (result.resultCode == RESULT_OK) {
+            val task = GoogleSignIn.getSignedInAccountFromIntent(result.data)
+            try {
+                val account = task.getResult(ApiException::class.java)
+                val idToken = account.idToken
+
+                if (idToken != null) {
+                    setLoading(true)
+                    firebaseAuthWithGoogle(idToken)
+                } else {
+                    showErrorDialog("Google Sign-In Error", "Missing ID token. Please verify your Web Client ID in Firebase.")
+                }
+            } catch (e: ApiException) {
+                Timber.e(e, "Google Sign-In ApiException status code: ${e.statusCode}")
+                val tip = if (e.statusCode == 10) " (Developer Error: Ensure your debug SHA-1 fingerprint is added to Firebase Console)" else ""
+                showErrorDialog("Google Sign-In Error", "Code ${e.statusCode}${tip}: ${e.message}")
+            }
+        } else {
+            Timber.d("Google Sign-In canceled or result code: ${result.resultCode}")
+        }
+    }
+
+    @Suppress("DEPRECATION")
+    private fun launchStandardGoogleSignIn() {
+        try {
+            val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+                .requestIdToken(getString(R.string.default_web_client_id))
+                .requestEmail()
+                .build()
+            val googleSignInClient = GoogleSignIn.getClient(this, gso)
+            googleSignInLauncher.launch(googleSignInClient.signInIntent)
+        } catch (e: Exception) {
+            setLoading(false)
+            Toast.makeText(this, "Google Sign-In error: ${e.message}", Toast.LENGTH_SHORT).show()
+        }
+    }
+
     private fun triggerGoogleSignIn() {
         val credentialManager = CredentialManager.create(this)
 
@@ -112,12 +152,11 @@ class LoginActivity : AppCompatActivity() {
                     val idToken = googleIdTokenCredential.idToken
                     firebaseAuthWithGoogle(idToken)
                 } else {
-                    setLoading(false)
-                    Toast.makeText(this@LoginActivity, "Unexpected credential type", Toast.LENGTH_SHORT).show()
+                    launchStandardGoogleSignIn()
                 }
             } catch (e: Exception) {
-                setLoading(false)
-                Toast.makeText(this@LoginActivity, "Google Sign-In failed: ${e.message}", Toast.LENGTH_SHORT).show()
+                Timber.d("Credential Manager One Tap failed (${e.message}), falling back to GoogleSignInClient")
+                launchStandardGoogleSignIn()
             }
         }
     }
@@ -131,40 +170,65 @@ class LoginActivity : AppCompatActivity() {
     }
 
     private fun firebaseAuthWithGoogle(idToken: String) {
-        val credential = GoogleAuthProvider.getCredential(idToken, null)
-        auth.signInWithCredential(credential).addOnCompleteListener(this) { task ->
-            if (task.isSuccessful) {
-                val user = auth.currentUser
-                if (user != null) {
-                    // Check if they have a database profile in hikers node
-                    val database = FirebaseDatabase.getInstance(DB_URL).reference
-                    database.child("hikers").child(user.uid).get().addOnSuccessListener { userSnap ->
-                        if (userSnap.exists()) {
-                            // Fully onboarded user, go to main
-                            navigateToMain()
-                        } else {
-                            // New Google user: Redirect to SignupActivity to complete personal information
-                            val intent = Intent(this, SignupActivity::class.java).apply {
-                                putExtra("IS_GOOGLE_ONBOARDING", true)
-                                putExtra("GOOGLE_EMAIL", user.email)
-                                putExtra("GOOGLE_NAME", user.displayName)
-                                putExtra("GOOGLE_PHOTO", user.photoUrl?.toString())
+        try {
+            val credential = GoogleAuthProvider.getCredential(idToken, null)
+            auth.signInWithCredential(credential).addOnCompleteListener(this) { task ->
+                try {
+                    if (task.isSuccessful) {
+                        val user = auth.currentUser
+                        if (user != null) {
+                            Timber.d("Google auth successful for: ${user.email}")
+                            
+                            val database = FirebaseDatabase.getInstance(DB_URL).reference
+                            val profileCheck = database.child("hikers").child(user.uid).get()
+                            
+                            profileCheck.addOnSuccessListener { userSnap ->
+                                Timber.d("Profile check completed. Exists: ${userSnap.exists()}")
+                                
+                                if (userSnap.exists()) {
+                                    Timber.d("Returning user, navigating to MainActivity")
+                                    navigateToMain()
+                                } else {
+                                    Timber.d("New user, redirecting to account creation form")
+                                    setLoading(false)
+                                    
+                                    val intent = Intent(this, SignupActivity::class.java).apply {
+                                        putExtra("IS_GOOGLE_ONBOARDING", true)
+                                        putExtra("GOOGLE_EMAIL", user.email ?: "")
+                                        putExtra("GOOGLE_NAME", user.displayName ?: "")
+                                        putExtra("GOOGLE_PHOTO", user.photoUrl?.toString())
+                                    }
+                                    startActivity(intent)
+                                    finish()
+                                }
+                            }.addOnFailureListener { e ->
+                                Timber.e(e, "Database error during profile check")
+                                setLoading(false)
+                                showErrorDialog("Database Error", "Failed to check profile: ${e.message}")
                             }
-                            startActivity(intent)
-                            finish()
                         }
-                    }.addOnSuccessListener {
-                        // Handled above
-                    }.addOnFailureListener {
+                    } else {
+                        Timber.e(task.exception, "Firebase auth failed")
                         setLoading(false)
-                        Toast.makeText(this, "Database error. Please try again.", Toast.LENGTH_SHORT).show()
+                        showErrorDialog("Auth Error", "Authentication failed: ${task.exception?.message}")
                     }
+                } finally {
+                    // Let async callbacks handle resetting loading when network operations complete
                 }
-            } else {
-                setLoading(false)
-                Toast.makeText(this, "Authentication Failed: ${task.exception?.message}", Toast.LENGTH_SHORT).show()
             }
+        } catch (e: Exception) {
+            Timber.e(e, "Exception in firebaseAuthWithGoogle")
+            setLoading(false)
+            showErrorDialog("Error", "An unexpected error occurred: ${e.message}")
         }
+    }
+
+    private fun showErrorDialog(title: String, message: String) {
+        AlertDialog.Builder(this)
+            .setTitle(title)
+            .setMessage(message)
+            .setPositiveButton("OK", null)
+            .show()
     }
 
     private fun checkUserRoleAndNavigate(userId: String) {

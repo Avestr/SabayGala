@@ -294,9 +294,21 @@ class TrailRepository(private val context: Context) {
             // Overwrite all nodes for this trail to replace messy old points
             firebaseDb.child("trail_nodes").child(trailId).setValue(trailWithNodes.nodes).await()
             
+            // Also push the route array expected by the Admin Web Dashboard Trail Route Editor
+            val sortedNodes = trailWithNodes.nodes.sortedBy { it.sequenceIndex }
+            val routeList = sortedNodes.map { node ->
+                mapOf(
+                    "latitude" to node.latitude,
+                    "longitude" to node.longitude,
+                    "altitude" to node.elevation.toDouble()
+                )
+            }
+            firebaseDb.child("trails").child(trailId).child("route").setValue(routeList).await()
+            firebaseDb.child("trails").child(trailId).child("routeUpdatedAt").setValue(System.currentTimeMillis()).await()
+            
             // Mark as synced locally
             trailDao.updateTrailSyncStatus(trailId, true)
-            Log.d("TrailRepository", "Successfully pushed high-density path for $trailId to Firebase.")
+            Log.d("TrailRepository", "Successfully pushed high-density path & web route for $trailId to Firebase.")
         } catch (e: Exception) {
             Log.e("TrailRepository", "Failed to push $trailId to Firebase: ${e.message}")
         }

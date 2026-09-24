@@ -10,14 +10,13 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.sabaygala.app"
+        applicationId = "com.example.sabaygala"
         minSdk = 24
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        buildConfigField("String", "EASY_SEND_SMS_API_KEY", "\"eoatavgcxi5xeiacx5w4wdyvydrbddfn\"")
     }
 
     buildTypes {
@@ -29,11 +28,11 @@ android {
                 "proguard-rules.pro"
             )
             resValue("string", "google_maps_key", "AIzaSyCDjWfmvTE3eZerzfiLn8PIiT_oPFOHfOY")
-            resValue("string", "semaphore_api_key", "e6b70256ce31cddd88ff747dec3aafa5")
+            resValue("string", "unisms_api_key", "sk_0AyweaY-dVyvcTVOxSWDZVkSj6pEIMml-cXjcaX5hGpI3-puQExhJLPIl5XajLLTkU9svLo4OLBXF__HT5rN3g-2315")
         }
         debug {
             resValue("string", "google_maps_key", "AIzaSyCDjWfmvTE3eZerzfiLn8PIiT_oPFOHfOY")
-            resValue("string", "semaphore_api_key", "e6b70256ce31cddd88ff747dec3aafa5")
+            resValue("string", "unisms_api_key", "sk_0AyweaY-dVyvcTVOxSWDZVkSj6pEIMml-cXjcaX5hGpI3-puQExhJLPIl5XajLLTkU9svLo4OLBXF__HT5rN3g-2315")
         }
     }
     compileOptions {
@@ -101,6 +100,7 @@ dependencies {
     implementation("androidx.credentials:credentials:1.3.0")
     implementation("androidx.credentials:credentials-play-services-auth:1.3.0")
     implementation("com.google.android.libraries.identity.googleid:googleid:1.1.1")
+    implementation("com.jakewharton.timber:timber:5.0.1")
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)

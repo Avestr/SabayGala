@@ -39,6 +39,10 @@ interface TrailDao {
     @Query("SELECT * FROM trails WHERE isSynced = 0")
     suspend fun getUnsyncedTrails(): List<TrailWithNodesAndEdges>
 
+    @Transaction
+    @Query("SELECT * FROM trails WHERE isValidated = 0")
+    suspend fun getUnvalidatedTrails(): List<TrailWithNodesAndEdges>
+
     @Query("UPDATE trails SET isSynced = :status WHERE id = :trailId")
     suspend fun updateTrailSyncStatus(trailId: String, status: Boolean)
 

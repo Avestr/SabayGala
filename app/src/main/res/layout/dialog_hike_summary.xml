@@ -179,6 +179,7 @@
             android:autofillHints="none" />
 
         <TextView
+            android:id="@+id/tv_label_share_visibility"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"

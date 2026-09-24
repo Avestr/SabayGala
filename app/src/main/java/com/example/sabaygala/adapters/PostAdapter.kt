@@ -13,6 +13,7 @@ import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.bumptech.glide.load.engine.DiskCacheStrategy
 import com.example.sabaygala.R
 import com.example.sabaygala.models.HikePost
 import com.google.firebase.auth.FirebaseAuth
@@ -68,6 +69,12 @@ class PostAdapter(
         private val llLike: LinearLayout = itemView.findViewById(R.id.llLike)
         private val llComment: LinearLayout = itemView.findViewById(R.id.llComment)
         private val llShare: LinearLayout = itemView.findViewById(R.id.llShare)
+        private val llActivityMetricsContainer: View = itemView.findViewById(R.id.llActivityMetricsContainer)
+        private val tvPostDistance: TextView = itemView.findViewById(R.id.tvPostDistance)
+        private val tvPostElevation: TextView = itemView.findViewById(R.id.tvPostElevation)
+        private val tvPostDuration: TextView = itemView.findViewById(R.id.tvPostDuration)
+        private val mapRoutePreviewContainer: View = itemView.findViewById(R.id.mapRoutePreviewContainer)
+        private val ivMapRoutePreview: ImageView = itemView.findViewById(R.id.ivMapRoutePreview)
 
         fun bind(post: HikePost) {
             tvUserName.text = post.userName
@@ -80,6 +87,30 @@ class PostAdapter(
             }
 
             tvContent.text = post.getDisplayContent()
+
+            // Strava-like Activity Metrics & Map Route Preview
+            if (post.distanceKm > 0.0 || post.elevationGain > 0 || post.durationMinutes > 0) {
+                llActivityMetricsContainer.visibility = View.VISIBLE
+                tvPostDistance.text = "%.2f km".format(post.distanceKm)
+                tvPostElevation.text = "+%d m".format(post.elevationGain)
+                tvPostDuration.text = formatDuration(post.durationMinutes)
+
+                if (post.encodedPolyline.isNotEmpty()) {
+                    mapRoutePreviewContainer.visibility = View.VISIBLE
+                    val apiKey = itemView.context.getString(R.string.google_maps_key)
+                    val staticMapUrl = "https://maps.googleapis.com/maps/api/staticmap?size=600x300&path=enc:${post.encodedPolyline}&key=$apiKey"
+                    Glide.with(itemView.context)
+                        .load(staticMapUrl)
+                        .placeholder(R.drawable.ic_trail_placeholder)
+                        .into(ivMapRoutePreview)
+                    
+                    mapRoutePreviewContainer.setOnClickListener { onPostClick(post) }
+                } else {
+                    mapRoutePreviewContainer.visibility = View.GONE
+                }
+            } else {
+                llActivityMetricsContainer.visibility = View.GONE
+            }
 
             // Click image to maximize
             heroImageContainer.setOnClickListener { onPostClick(post) }
@@ -94,6 +125,9 @@ class PostAdapter(
                 Glide.with(itemView.context)
                     .load(post.userAvatar)
                     .placeholder(R.drawable.ic_avatar_placeholder)
+                    .error(R.drawable.ic_avatar_placeholder)
+                    .diskCacheStrategy(DiskCacheStrategy.NONE)
+                    .skipMemoryCache(true)
                     .circleCrop()
                     .into(ivUserAvatar)
             } else {
@@ -159,6 +193,13 @@ class PostAdapter(
             if (timestamp == 0L) return itemView.context.getString(R.string.just_now)
             val now = System.currentTimeMillis()
             return DateUtils.getRelativeTimeSpanString(timestamp, now, DateUtils.MINUTE_IN_MILLIS).toString()
+        }
+
+        private fun formatDuration(minutes: Long): String {
+            if (minutes <= 0) return "0m"
+            val hours = minutes / 60
+            val mins = minutes % 60
+            return if (hours > 0) "${hours}h ${mins}m" else "${mins}m"
         }
     }
 

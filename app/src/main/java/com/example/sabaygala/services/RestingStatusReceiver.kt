@@ -24,9 +24,15 @@ class RestingStatusReceiver : BroadcastReceiver() {
             val currentUserId = FirebaseAuth.getInstance().currentUser?.uid ?: return
             val database = FirebaseDatabase.getInstance("https://sabaygala-default-rtdb.asia-southeast1.firebasedatabase.app").reference
 
-            val updates = mapOf(
+            val now = System.currentTimeMillis()
+            val updates = mapOf<String, Any>(
                 "isResting" to true,
-                "status" to "RESTING"
+                "status" to "RESTING",
+                "online" to true,
+                "isOnline" to true,
+                "lastUpdate" to now,
+                "lastHeartbeat" to now,
+                "timestamp" to now
             )
 
             // Update Firebase to mark user as safely resting
