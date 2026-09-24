@@ -2,12 +2,15 @@ package com.example.sabaygala
 
 import android.content.Intent
 import android.os.Bundle
+import android.text.InputType
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
 import android.widget.ProgressBar
 import android.widget.Toast
 import android.view.View
+import android.view.ViewGroup
+import android.widget.FrameLayout
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.credentials.CredentialManager
@@ -80,6 +83,11 @@ class LoginActivity : AppCompatActivity() {
         signupLink.setOnClickListener {
             val intent = Intent(this, SignupActivity::class.java)
             startActivity(intent)
+        }
+
+        val forgotPasswordLink = findViewById<TextView>(R.id.forgot_password_link)
+        forgotPasswordLink.setOnClickListener {
+            showForgotPasswordDialog()
         }
 
         val googleBtn = findViewById<Button>(R.id.google_login_btn)
@@ -294,5 +302,57 @@ class LoginActivity : AppCompatActivity() {
             }
             .setNegativeButton("OK", null)
             .show()
+    }
+
+    private fun showForgotPasswordDialog() {
+        val emailInput = findViewById<EditText>(R.id.login_email)
+        val currentEmail = emailInput.text.toString().trim()
+
+        val builder = AlertDialog.Builder(this)
+        builder.setTitle(getString(R.string.reset_password_title))
+        builder.setMessage(getString(R.string.reset_password_msg))
+
+        val input = EditText(this)
+        input.inputType = InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS
+        input.hint = getString(R.string.hint_email)
+        if (currentEmail.isNotEmpty()) {
+            input.setText(currentEmail)
+        }
+
+        val container = FrameLayout(this)
+        val params = FrameLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT
+        )
+        val marginPixels = (20 * resources.displayMetrics.density).toInt()
+        params.leftMargin = marginPixels
+        params.rightMargin = marginPixels
+        input.layoutParams = params
+        container.addView(input)
+        builder.setView(container)
+
+        builder.setPositiveButton(getString(R.string.btn_send_reset_link)) { _, _ ->
+            val email = input.text.toString().trim()
+            if (email.isEmpty()) {
+                Toast.makeText(this, "Please enter your email address", Toast.LENGTH_SHORT).show()
+                return@setPositiveButton
+            }
+
+            setLoading(true)
+            auth.sendPasswordResetEmail(email).addOnCompleteListener { task ->
+                setLoading(false)
+                if (task.isSuccessful) {
+                    AlertDialog.Builder(this)
+                        .setTitle("Email Sent")
+                        .setMessage("Password reset email sent to $email. Please check your inbox or spam folder.")
+                        .setPositiveButton("OK", null)
+                        .show()
+                } else {
+                    showErrorDialog("Reset Failed", "Failed to send reset email: ${task.exception?.message}")
+                }
+            }
+        }
+        builder.setNegativeButton("Cancel", null)
+        builder.show()
     }
 }

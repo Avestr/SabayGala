@@ -46,6 +46,10 @@
     <string name="hint_email">Email</string>
     <string name="hint_password">Password</string>
     <string name="login_btn_text">Login</string>
+    <string name="forgot_password_text">Forgot Password?</string>
+    <string name="reset_password_title">Reset Password</string>
+    <string name="reset_password_msg">Enter your registered email address to receive a password reset link.</string>
+    <string name="btn_send_reset_link">Send Reset Link</string>
     <string name="signup_link_text">New here? Sign up</string>
     <string name="google_sign_in_text">Sign in with Google</string>
     <string name="google_hiker_format">%1$s (Google Hiker)</string>
